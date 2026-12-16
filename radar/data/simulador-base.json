@@ -1,0 +1,64 @@
+{
+ "fuente": "Guía Oficial de Precios CCA",
+ "mes": "2026-12",
+ "versiones": 6136,
+ "procesado": "2026-12-16T04:19:50+00:00",
+ "base": {
+  "pequeno": {
+   "2010_2015": 10100000,
+   "2015_2020": 14400000,
+   "2020_2025": 20900000,
+   "0km": 44700000
+  },
+  "familiar": {
+   "2010_2015": 14000000,
+   "2015_2020": 18300000,
+   "2020_2025": 23500000,
+   "0km": 46700000
+  },
+  "utilitario": {
+   "2010_2015": 12200000,
+   "2015_2020": 15600000,
+   "2020_2025": 23900000,
+   "0km": 44400000
+  },
+  "suv": {
+   "2010_2015": 13000000,
+   "2015_2020": 18300000,
+   "2020_2025": 25000000,
+   "0km": 55700000
+  },
+  "camioneta": {
+   "2010_2015": 23100000,
+   "2015_2020": 27900000,
+   "2020_2025": 41000000,
+   "0km": 67400000
+  }
+ },
+ "modelos": {
+  "pequeno": [
+   "Gol Trend",
+   "208",
+   "Yaris"
+  ],
+  "familiar": [
+   "Cronos",
+   "Corolla"
+  ],
+  "utilitario": [
+   "Kangoo",
+   "Kangoo Ii Express",
+   "Partner"
+  ],
+  "suv": [
+   "Ecosport",
+   "Ecosport Kinetic Design Attraction",
+   "Tracker",
+   "T-Cross"
+  ],
+  "camioneta": [
+   "Hilux Pick - Up",
+   "Amarok Pick - Up"
+  ]
+ }
+}

@@ -1,0 +1,365 @@
+/* =====================================================================
+   Hub Comercial — Tema compartido
+   Mezcla Tu Agencia (acento principal) + The DOM Studio Web (acento premium).
+   Para ajustar la identidad, cambiá SOLO las variables de :root.
+   ===================================================================== */
+
+/* Kit de marca Tu Agencia: rojo var(--x5), blanco, negro, grafito y plata. Tipografía: Montserrat. */
+:root {
+  /* Marca */
+  --x5-silver: linear-gradient(160deg, #ffffff 0%, #c9ced4 35%, #8e959d 55%, #e9ecef 75%, #a7adb4 100%); /* cromado del logo Tu Agencia */
+  --x5: var(--x5);            /* rojo Tu Agencia (acciones, datos) */
+  --x5-strong: var(--x5-strong);
+  --x5-text: var(--x5-text);       /* rojo claro: texto y links sobre fondo oscuro */
+  --x5-soft: color-mix(in srgb, var(--x5) 15%, transparent);
+  --dom: #D6D8DB;           /* plata (acento secundario) */
+  --dom-strong: #9BA0A7;
+  --dom-light: #F2F2F3;
+  --dom-deep: #55595F;
+  --dom-soft: rgba(214, 216, 219, .10);
+  --on-dom: #161618;
+  --gold: #d4af37;          /* oro de la firma The DOM Studio Web (solo la firma) */
+
+  /* Estados */
+  --ok: #2fd18a;   --ok-soft: rgba(47, 209, 138, .13);
+  --warn: #f2b33d; --warn-soft: rgba(242, 179, 61, .14);
+  --bad: #ff7a85;  --bad-soft: rgba(255, 122, 133, .13);
+
+  /* Superficies (modo oscuro por defecto) */
+  --bg: #161618;           /* negro carbón Tu Agencia */
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--x5) 10%, transparent), transparent 60%),
+             radial-gradient(900px 500px at 100% 0%, rgba(214, 216, 219, .05), transparent 60%);
+  --surface: #1B1B1D;
+  --surface-2: #232326;
+  --surface-3: #2C2C30;
+  --line: rgba(255, 255, 255, .08);
+  --line-strong: rgba(255, 255, 255, .16);
+  --text: #F2F2F3;
+  --muted: #A3A7AD;
+  --faint: #6F737A;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  --on-accent: #ffffff;
+  --logo: url("brand/x5-logo-blanco.png");
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font-display: 'Playfair Display', Georgia, serif; /* solo para la firma de The DOM Studio Web */
+  --font: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
+}
+
+/* Modo claro (sigue el ajuste del teléfono; útil a pleno sol) */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F2F2F3;
+    --bg-glow: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--x5) 7%, transparent), transparent 60%);
+    --surface: #ffffff;
+    --surface-2: #F7F7F8;
+    --surface-3: #E8E9EB;
+    --line: rgba(22, 22, 24, .09);
+    --line-strong: rgba(22, 22, 24, .18);
+    --text: #161618;
+    --muted: #55595F;
+    --faint: #8A8E95;
+    --shadow: 0 8px 24px rgba(22, 22, 24, .08);
+    --x5-text: var(--x5); --x5-soft: color-mix(in srgb, var(--x5) 9%, transparent);
+    --dom: #55595F; --dom-strong: #3E4247; --dom-light: #6F737A; --dom-soft: rgba(85, 89, 95, .10); --on-dom: #ffffff;
+    --ok: #12a066; --warn: #c98a0e; --bad: #C4121F; --bad-soft: rgba(196, 18, 31, .10);
+    --gold: #a8841f;
+    --logo: url("brand/x5-logo-rojo.png");
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #F2F2F3; --surface: #fff; --surface-2: #F7F7F8; --surface-3: #E8E9EB;
+  --line: rgba(22,22,24,.09); --line-strong: rgba(22,22,24,.18);
+  --text: #161618; --muted: #55595F; --faint: #8A8E95; --shadow: 0 8px 24px rgba(22,22,24,.08);
+  --x5-text: var(--x5); --x5-soft: color-mix(in srgb, var(--x5) 9%, transparent);
+  --dom: #55595F; --dom-strong: #3E4247; --dom-light: #6F737A; --dom-soft: rgba(85,89,95,.10); --on-dom: #fff;
+  --bad: #C4121F; --gold: #a8841f; --logo: url("brand/x5-logo-rojo.png"); color-scheme: light;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg-glow), var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 100vh;
+  line-height: 1.45;
+}
+a { color: var(--x5-text); }
+button { font-family: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ── Barra superior común ─────────────────────────────────────────── */
+.x5-top {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 12px;
+  padding: calc(10px + var(--safe-top)) 16px 10px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.x5-back {
+  width: 38px; height: 38px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--text); text-decoration: none;
+}
+.x5-back svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+.x5-top h1 { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: .2px; }
+.x5-top .sub { font-size: .72rem; color: var(--muted); letter-spacing: .3px; }
+.x5-top .spacer { flex: 1; }
+
+.brandmark { font-weight: 800; letter-spacing: 1.5px; }
+.brandmark b { font-weight: 800; color: var(--x5); }
+.brandmark i { color: var(--dom); font-style: normal; }
+
+/* ── Contenedores ─────────────────────────────────────────────────── */
+.x5-wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px calc(32px + var(--safe-bottom)); }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.card + .card { margin-top: 14px; }
+.card-title {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 0 0 14px; font-size: .78rem; font-weight: 700;
+  letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted);
+}
+.card-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--x5); display: inline-block; margin-right: 8px; }
+
+/* ── Formularios ──────────────────────────────────────────────────── */
+.field { margin-bottom: 12px; }
+.field label, .lbl {
+  display: block; margin-bottom: 6px;
+  font-size: .72rem; font-weight: 600; letter-spacing: .6px;
+  text-transform: uppercase; color: var(--muted);
+}
+.hint { display: block; margin-top: 5px; font-size: .72rem; color: var(--faint); }
+input, select, textarea {
+  width: 100%; padding: 12px 14px;
+  font: inherit; font-size: 16px; /* evita zoom en iPhone */
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color .2s, box-shadow .2s;
+  -webkit-appearance: none; appearance: none;
+}
+select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--x5); box-shadow: 0 0 0 3px var(--x5-soft);
+}
+textarea { resize: vertical; min-height: 70px; }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; min-width: 0; }
+.money { position: relative; }
+.money::before { content: '$'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.money input { padding-left: 28px; }
+
+/* ── Botones ──────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 14px 18px;
+  font-size: .95rem; font-weight: 700; letter-spacing: .2px;
+  border: 1px solid transparent; border-radius: 12px;
+  background: var(--x5); color: var(--on-accent);
+  cursor: pointer; text-decoration: none;
+  transition: transform .12s, filter .2s, opacity .2s;
+}
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-dom { background: linear-gradient(135deg, var(--dom-light), var(--dom) 55%, var(--dom-strong)); color: var(--on-dom); }
+.btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--line-strong); }
+.btn-wsp { background: #1fb855; color: #fff; }
+.btn-danger { background: var(--bad-soft); color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+.btn-sm { width: auto; padding: 8px 12px; font-size: .8rem; border-radius: 10px; }
+.btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; flex: none; }
+.btn-icon { width: 38px; height: 38px; padding: 0; border-radius: 12px; }
+
+/* ── Chips / badges ───────────────────────────────────────────────── */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: .72rem; font-weight: 600;
+  background: var(--surface-3); color: var(--muted);
+}
+.chip.x5 { background: var(--x5-soft); color: var(--x5-text); }
+.chip.dom { background: var(--dom-soft); color: var(--dom); }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+
+/* ── Segmentado (pestañas de filtro) ──────────────────────────────── */
+.seg { display: flex; padding: 4px; gap: 4px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; }
+.seg button {
+  flex: 1; padding: 9px 8px; border: 0; border-radius: 9px;
+  background: transparent; color: var(--muted); font-weight: 600; font-size: .82rem; cursor: pointer;
+}
+.seg button.active, .seg button.on, .seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--text); color: var(--bg); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.seg button:focus-visible { outline: 2px solid var(--x5); outline-offset: 1px; }
+
+/* ── Toast ────────────────────────────────────────────────────────── */
+.x5-toast-host { position: fixed; left: 0; right: 0; bottom: calc(84px + var(--safe-bottom)); z-index: 9999; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; padding: 0 16px; }
+.x5-toast {
+  max-width: 420px; padding: 11px 16px; border-radius: 12px;
+  background: var(--surface-3); color: var(--text);
+  border: 1px solid var(--line-strong); box-shadow: var(--shadow);
+  font-size: .86rem; font-weight: 600;
+  animation: x5-in .25s ease-out;
+}
+.x5-toast.ok { border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.x5-toast.bad { border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+@keyframes x5-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ── Hoja modal (bottom sheet) ────────────────────────────────────── */
+.x5-sheet-bg { position: fixed; inset: 0; z-index: 900; background: rgba(0,0,0,.6); display: none; align-items: flex-end; justify-content: center; }
+.x5-sheet-bg.open { display: flex; }
+.x5-sheet {
+  width: 100%; max-width: 560px; max-height: 92vh; overflow: auto;
+  background: var(--surface); border-radius: 20px 20px 0 0;
+  border: 1px solid var(--line); padding: 18px 18px calc(18px + var(--safe-bottom));
+  animation: x5-up .25s ease-out;
+}
+@keyframes x5-up { from { transform: translateY(30px); opacity: .6; } to { transform: none; opacity: 1; } }
+
+/* ── Utilidades ───────────────────────────────────────────────────── */
+.muted { color: var(--muted); }
+.center { text-align: center; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.hidden, [hidden] { display: none !important; }
+.empty { text-align: center; padding: 28px 10px; color: var(--muted); font-size: .9rem; }
+.spinner { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--line-strong); border-top-color: var(--x5); animation: x5-spin .8s linear infinite; display: inline-block; }
+@keyframes x5-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Firma DOM Studio */
+.dom-sign { font-family: var(--font-display); font-style: italic; letter-spacing: .3px; color: var(--gold); }
+
+/* Logo oficial: blanco sobre oscuro, rojo sobre claro (cambia con el tema) */
+img.logo { content: var(--logo); display: block; height: auto; }
+.x5-top .logo-mini { width: 30px; flex: none; margin-left: 4px; }
+
+/* ══ Base común de las herramientas (Hub 3.0, etapa 2) ══════════════
+   x5-nav.js agrega la barra de abajo (celular) y el menú lateral (PC).
+   .x5-cta = la acción principal, fija abajo y siempre a mano.          */
+.x5-nav { position: fixed; left: 10px; right: 10px; bottom: calc(10px + var(--safe-bottom)); z-index: 70; height: 66px; max-width: 560px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 22px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
+.x5-nav a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); text-decoration: none; font-size: .68rem; font-weight: 600; }
+.x5-nav a[aria-current] { color: var(--text); font-weight: 700; }
+.x5-nav a[aria-current]::before { content: ''; position: absolute; top: 0; width: 34px; height: 3px; border-radius: 0 0 3px 3px; background: var(--x5); }
+.x5-nav svg, .x5-side svg, .x5-mas-grid svg, #x5-mas .btn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.x5-nav a:focus-visible, .x5-side a:focus-visible, .x5-mas-grid a:focus-visible { outline: 2px solid var(--x5); outline-offset: -2px; border-radius: 14px; }
+.x5-side { display: none; }
+body.x5-con-nav { padding-bottom: calc(92px + var(--safe-bottom)); }
+body.x5-con-nav .x5-top .logo-mini, body.x5-con-nav .x5-salir-propio { display: none; }
+.x5-ini { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--x5); color: #fff; font-weight: 800; font-size: .8rem; }
+.x5-mas-yo { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.x5-mas-yo b { display: block; } .x5-mas-yo span { font-size: .8rem; color: var(--muted); }
+.x5-mas-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.x5-mas-grid a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 76px; padding: 8px 4px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: .74rem; font-weight: 600; text-align: center; }
+
+.x5-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 8px; align-items: center; padding: 10px 16px calc(10px + var(--safe-bottom));
+  background: color-mix(in srgb, var(--surface) 94%, transparent); border-top: 1px solid var(--line-strong); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.x5-cta .btn { flex: 1 1 auto; width: auto; margin: 0; }
+body.x5-con-cta { padding-bottom: calc(96px + var(--safe-bottom)); }
+body.x5-con-nav .x5-cta { left: 10px; right: 10px; bottom: calc(84px + var(--safe-bottom)); max-width: 560px; margin: 0 auto; padding: 8px; border: 1px solid var(--line-strong); border-radius: 18px; box-shadow: var(--shadow); }
+body.x5-con-nav.x5-con-cta { padding-bottom: calc(176px + var(--safe-bottom)); }
+body.x5-con-nav .x5-toast-host { bottom: calc(92px + var(--safe-bottom)); }
+body.x5-con-nav.x5-con-cta .x5-toast-host { bottom: calc(166px + var(--safe-bottom)); }
+
+@media (min-width: 1024px) {
+  body.x5-con-nav { padding-left: 250px; padding-bottom: 24px; }
+  body.x5-con-nav.x5-con-cta { padding-bottom: 96px; }
+  body.x5-con-nav .x5-nav { display: none; }
+  body.x5-con-nav .x5-cta { left: 274px; right: 24px; bottom: 16px; max-width: 760px; }
+  body.x5-con-nav .x5-toast-host { bottom: 24px; left: 250px; }
+  body.x5-con-nav.x5-con-cta .x5-toast-host { bottom: 96px; }
+  .x5-side { display: flex; flex-direction: column; gap: 2px; position: fixed; inset: 0 auto 0 0; width: 250px; box-sizing: border-box; padding: 22px 14px; background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto; z-index: 60; }
+  .x5-side-logo { display: block; margin: 0 8px 18px; } .x5-side-logo img { height: 42px; width: auto; }
+  .x5-side a:not(.x5-side-logo) { display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 12px; color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 600; }
+  .x5-side a:hover { background: var(--surface-2); color: var(--text); }
+  .x5-side a[aria-current] { background: var(--surface-2); color: var(--text); font-weight: 700; box-shadow: inset 3px 0 0 var(--x5); }
+  .x5-side h3 { margin: 16px 12px 6px; font-size: .74rem; color: var(--muted); font-weight: 700; }
+  .x5-yo { margin-top: auto; display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: var(--surface-2); border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .x5-yo b { display: block; font-size: .84rem; } .x5-yo > span > span { font-size: .74rem; color: var(--muted); }
+  body.x5-con-nav .x5-top { padding-left: 24px; padding-right: 24px; }
+}
+
+/* Buscador general (etapa 4) */
+.x5-lupa { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+.x5-lupa svg, .x5-side-buscar svg, .x5-mas-buscar svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; flex: none; }
+.x5-mas-buscar { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin-bottom: 12px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--muted); font: 600 .9rem var(--font); cursor: pointer; text-align: left; }
+.x5-side-buscar { display: flex; align-items: center; gap: 12px; min-height: 42px; margin: 0 0 8px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--muted); font: 600 .86rem var(--font); cursor: pointer; text-align: left; }
+.x5-side-buscar kbd { margin-left: auto; font: 700 .72rem var(--font); padding: 1px 7px; border-radius: 6px; border: 1px solid var(--line-strong); }
+
+/* Revisión de diseño (03/12): encabezado de una línea y objetivos táctiles de 40 px como mínimo */
+.x5-top > div:not(.spacer) { min-width: 0; }
+.x5-top h1, .x5-top .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.x5-top .btn-sm { min-height: 40px; min-width: 40px; }
+.seg button { min-height: 40px; }
+
+
+:root { --on-accent: #ffffff; }
+/* ── Demo neutra: paletas de color (marca.js pone data-paleta en <html>) ─────────────
+   Cada paleta cambia el color principal, sus variantes y el brillo de fondo. Azul es la de arranque. */
+:root, :root[data-paleta="azul"] {
+  --x5: #2563EB; --x5-strong: #1D4ED8; --x5-text: #7AA7FF; --x5-soft: rgba(37, 99, 235, .16);
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, rgba(37, 99, 235, .13), transparent 60%), radial-gradient(900px 500px at 100% 0%, rgba(214, 216, 219, .05), transparent 60%);
+}
+:root[data-paleta="verde"] {
+  --x5: #059669; --x5-strong: #047857; --x5-text: #4ADE9F; --x5-soft: rgba(5, 150, 105, .16);
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, rgba(5, 150, 105, .13), transparent 60%), radial-gradient(900px 500px at 100% 0%, rgba(214, 216, 219, .05), transparent 60%);
+}
+:root[data-paleta="violeta"] {
+  --x5: #7C3AED; --x5-strong: #6D28D9; --x5-text: #B794FF; --x5-soft: rgba(124, 58, 237, .17);
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, rgba(124, 58, 237, .14), transparent 60%), radial-gradient(900px 500px at 100% 0%, rgba(214, 216, 219, .05), transparent 60%);
+}
+:root[data-paleta="naranja"] {
+  --x5: #EA580C; --x5-strong: #C2410C; --x5-text: #FF9A5C; --x5-soft: rgba(234, 88, 12, .16);
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, rgba(234, 88, 12, .12), transparent 60%), radial-gradient(900px 500px at 100% 0%, rgba(214, 216, 219, .05), transparent 60%);
+}
+/* Modo claro: el texto de acento usa el tono fuerte para que se lea sobre blanco */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]), :root[data-paleta]:not([data-theme="dark"]) { --x5-text: var(--x5-strong); --x5-soft: color-mix(in srgb, var(--x5) 10%, transparent); --bg-glow: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--x5) 8%, transparent), transparent 60%); }
+}
+:root[data-theme="light"], :root[data-theme="light"][data-paleta] { --x5-text: var(--x5-strong); --x5-soft: color-mix(in srgb, var(--x5) 10%, transparent); }
+
+/* ── Celeste fuerte + blanco + negro (marca.js además fija el modo: noche = oscuro, día = claro) ── */
+:root[data-paleta="celeste-noche"], :root[data-paleta="celeste-noche"][data-theme] {
+  --x5: #00A8E8; --x5-strong: #0090C8; --x5-text: #4FC8F5; --x5-soft: rgba(0, 168, 232, .16); --on-accent: #050506;
+  --bg: #050506; --surface: #0D0E10; --surface-2: #15171A; --surface-3: #1E2125;
+  --line: rgba(255, 255, 255, .09); --line-strong: rgba(255, 255, 255, .18); --text: #FFFFFF; --muted: #A9AEB5;
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, rgba(0, 168, 232, .16), transparent 60%);
+}
+:root[data-paleta="celeste-dia"], :root[data-paleta="celeste-dia"][data-theme] {
+  --x5: #0099D8; --x5-strong: #0076A8; --x5-text: #0070A0; --x5-soft: rgba(0, 153, 216, .10); --on-accent: #000000;
+  --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F7FA; --surface-3: #E3ECF2;
+  --line: rgba(0, 0, 0, .10); --line-strong: rgba(0, 0, 0, .20); --text: #0A0A0A; --muted: #4A5058;
+  --bg-glow: radial-gradient(1200px 500px at 50% -10%, rgba(0, 153, 216, .10), transparent 60%);
+}
+:root[data-paleta="blanco-negro"], :root[data-paleta="blanco-negro"][data-theme] {
+  --x5: #F5F5F5; --x5-strong: #FFFFFF; --x5-text: #38BDF8; --x5-soft: rgba(56, 189, 248, .15); --on-accent: #000000;
+  --bg: #000000; --surface: #0B0B0C; --surface-2: #141416; --surface-3: #1D1D20;
+  --line: rgba(255, 255, 255, .10); --line-strong: rgba(255, 255, 255, .22); --text: #FFFFFF; --muted: #A3A7AD;
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, rgba(56, 189, 248, .12), transparent 60%);
+}

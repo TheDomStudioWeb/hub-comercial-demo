@@ -1,0 +1,45 @@
+
+:root { --on-accent: #ffffff; }
+/* ── Demo neutra: paletas de color (marca.js pone data-paleta en <html>) ─────────────
+   Cada paleta cambia el color principal, sus variantes y el brillo de fondo. Azul es la de arranque. */
+:root, :root[data-paleta="azul"] {
+  --x5: #2563EB; --x5-strong: #1D4ED8; --x5-text: #7AA7FF; --x5-soft: rgba(37, 99, 235, .16);
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, rgba(37, 99, 235, .13), transparent 60%), radial-gradient(900px 500px at 100% 0%, rgba(214, 216, 219, .05), transparent 60%);
+}
+:root[data-paleta="verde"] {
+  --x5: #059669; --x5-strong: #047857; --x5-text: #4ADE9F; --x5-soft: rgba(5, 150, 105, .16);
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, rgba(5, 150, 105, .13), transparent 60%), radial-gradient(900px 500px at 100% 0%, rgba(214, 216, 219, .05), transparent 60%);
+}
+:root[data-paleta="violeta"] {
+  --x5: #7C3AED; --x5-strong: #6D28D9; --x5-text: #B794FF; --x5-soft: rgba(124, 58, 237, .17);
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, rgba(124, 58, 237, .14), transparent 60%), radial-gradient(900px 500px at 100% 0%, rgba(214, 216, 219, .05), transparent 60%);
+}
+:root[data-paleta="naranja"] {
+  --x5: #EA580C; --x5-strong: #C2410C; --x5-text: #FF9A5C; --x5-soft: rgba(234, 88, 12, .16);
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, rgba(234, 88, 12, .12), transparent 60%), radial-gradient(900px 500px at 100% 0%, rgba(214, 216, 219, .05), transparent 60%);
+}
+/* Modo claro: el texto de acento usa el tono fuerte para que se lea sobre blanco */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]), :root[data-paleta]:not([data-theme="dark"]) { --x5-text: var(--x5-strong); --x5-soft: color-mix(in srgb, var(--x5) 10%, transparent); --bg-glow: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--x5) 8%, transparent), transparent 60%); }
+}
+:root[data-theme="light"], :root[data-theme="light"][data-paleta] { --x5-text: var(--x5-strong); --x5-soft: color-mix(in srgb, var(--x5) 10%, transparent); }
+
+/* ── Celeste fuerte + blanco + negro (marca.js además fija el modo: noche = oscuro, día = claro) ── */
+:root[data-paleta="celeste-noche"], :root[data-paleta="celeste-noche"][data-theme] {
+  --x5: #00A8E8; --x5-strong: #0090C8; --x5-text: #4FC8F5; --x5-soft: rgba(0, 168, 232, .16); --on-accent: #050506;
+  --bg: #050506; --surface: #0D0E10; --surface-2: #15171A; --surface-3: #1E2125;
+  --line: rgba(255, 255, 255, .09); --line-strong: rgba(255, 255, 255, .18); --text: #FFFFFF; --muted: #A9AEB5;
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, rgba(0, 168, 232, .16), transparent 60%);
+}
+:root[data-paleta="celeste-dia"], :root[data-paleta="celeste-dia"][data-theme] {
+  --x5: #0099D8; --x5-strong: #0076A8; --x5-text: #0070A0; --x5-soft: rgba(0, 153, 216, .10); --on-accent: #000000;
+  --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F7FA; --surface-3: #E3ECF2;
+  --line: rgba(0, 0, 0, .10); --line-strong: rgba(0, 0, 0, .20); --text: #0A0A0A; --muted: #4A5058;
+  --bg-glow: radial-gradient(1200px 500px at 50% -10%, rgba(0, 153, 216, .10), transparent 60%);
+}
+:root[data-paleta="blanco-negro"], :root[data-paleta="blanco-negro"][data-theme] {
+  --x5: #F5F5F5; --x5-strong: #FFFFFF; --x5-text: #38BDF8; --x5-soft: rgba(56, 189, 248, .15); --on-accent: #000000;
+  --bg: #000000; --surface: #0B0B0C; --surface-2: #141416; --surface-3: #1D1D20;
+  --line: rgba(255, 255, 255, .10); --line-strong: rgba(255, 255, 255, .22); --text: #FFFFFF; --muted: #A3A7AD;
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, rgba(56, 189, 248, .12), transparent 60%);
+}

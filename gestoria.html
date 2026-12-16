@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="marca.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#161618">
+<title>Gestoría · Tu Agencia</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="x5-theme.css">
+<style>
+  [hidden] { display: none !important; }
+  main { padding: 14px 14px calc(110px + var(--safe-bottom)); max-width: 1180px; margin: 0 auto; }
+  .tabs { margin-bottom: 12px; }
+  .barra { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .barra input { flex: 1; }
+  .filtro { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .filtro button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 7px 13px; font: 600 .78rem var(--font); cursor: pointer; }
+  .filtro button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .ops { display: grid; gap: 8px; }
+  @media (min-width: 760px) { .ops { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .ops { grid-template-columns: 1fr 1fr 1fr; } }
+  .op { text-align: left; width: 100%; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--emp, var(--x5)); border-radius: 14px; padding: 12px 14px; color: var(--text); font: inherit; cursor: pointer; display: grid; gap: 4px; }
+  .op:hover { border-color: var(--line-strong); border-left-color: var(--emp, var(--x5)); }
+  .op .r1 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .op b { font-size: .95rem; }
+  .op .f { font-size: .74rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .op .v { font-size: .84rem; color: var(--muted); }
+  .op .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .op.anulada { opacity: .5; }
+  .op.anulada b { text-decoration: line-through; }
+  .emp-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--emp); margin-right: 6px; }
+  .fab { position: fixed; right: 16px; bottom: calc(84px + var(--safe-bottom)); z-index: 60; display: flex; gap: 8px; }
+  @media (min-width: 900px) { .fab { bottom: 24px; } }
+  .fab .btn { width: auto; box-shadow: 0 10px 26px rgba(0,0,0,.45); }
+
+  /* Formulario */
+  .form-h { display: flex; align-items: center; gap: 10px; margin: 4px 0 12px; }
+  .form-h h2 { margin: 0; font-size: 1.1rem; }
+  .grid2 { display: grid; gap: 0 10px; grid-template-columns: 1fr 1fr; }
+  .grid3 { display: grid; gap: 0 10px; grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 520px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+  .full { grid-column: 1 / -1; }
+  .checks { display: grid; gap: 6px; }
+  @media (min-width: 620px) { .checks.dos { grid-template-columns: 1fr 1fr; } }
+  .chk { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; cursor: pointer; font-size: .88rem; font-weight: 600; background: var(--surface-2); }
+  .chk input { width: 20px; height: 20px; flex: none; accent-color: var(--x5); -webkit-appearance: checkbox; appearance: auto; padding: 0; }
+  .chk:has(input:checked) { border-color: var(--text); }
+  .field label.chk, .field label.inline { display: flex; text-transform: none; letter-spacing: 0; margin-bottom: 0; }
+  .field label.chk { font-size: .88rem; color: var(--text); }
+  .inline { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--muted); margin-top: 6px; }
+  .inline input { width: 18px; height: 18px; -webkit-appearance: checkbox; appearance: auto; padding: 0; accent-color: var(--x5); }
+  .guardar { position: sticky; bottom: calc(70px + var(--safe-bottom)); display: flex; gap: 8px; margin-top: 14px; padding: 10px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-radius: 14px; border: 1px solid var(--line); z-index: 20; }
+  @media (min-width: 900px) { .guardar { bottom: 12px; } }
+  .emp-seg button[data-v="x5"].on { background: var(--x5); color: var(--on-accent, #fff); }
+  .emp-seg button[data-v="motorplan"].on { background: #F58634; color: #fff; }
+
+  /* Operación */
+  .det { display: grid; gap: 14px; }
+  .det > div { min-width: 0; }
+  @media (min-width: 1000px) { .det { grid-template-columns: 380px 1fr; align-items: start; } .det .col-a { position: sticky; top: 76px; } }
+  .resumen dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; font-size: .86rem; }
+  .resumen dt { color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; padding-top: 2px; }
+  .resumen dd { margin: 0; font-weight: 600; word-break: break-word; }
+  .docsel { display: grid; gap: 6px; }
+  .docsel .d { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 10px; background: var(--surface-2); }
+  .docsel .d input { width: 20px; height: 20px; -webkit-appearance: checkbox; appearance: auto; padding: 0; accent-color: var(--x5); flex: none; }
+  .docsel .d span { flex: 1; font-size: .86rem; font-weight: 600; }
+  .docsel .d select { width: auto; padding: 6px 30px 6px 10px; font-size: .8rem; }
+  .acc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .acc .btn { padding: 12px 10px; font-size: .86rem; }
+  .acc .ancho { grid-column: 1 / -1; }
+  .legajo-ok { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--ok-soft); border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent); font-size: .84rem; }
+  .legajo-ok a, .legajo-ok .link-btn { color: var(--ok); font-weight: 700; }
+  .legajo-ok .link-btn { background: none; border: 0; padding: 6px 0; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; min-height: 32px; }
+  .legajo-falta { padding: 10px 12px; border-radius: 12px; background: var(--warn-soft); color: var(--warn); font-size: .84rem; font-weight: 600; margin-bottom: 10px; }
+  .prev-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+  .prev-h b { font-size: .74rem; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+  #escala { width: 100%; overflow: hidden; }
+  #hojas { width: 210mm; transform-origin: top left; }
+  .aviso { font-size: .78rem; color: var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 9px 11px; margin-top: 10px; line-height: 1.45; }
+  .gar { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+  .gar .dias { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+  .gar .dias small { display: block; font-size: .66rem; color: var(--muted); font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+  .foot { text-align: center; color: var(--faint); font-size: .7rem; margin: 26px 0 6px; line-height: 1.6; }
+  textarea.leyenda { min-height: 110px; font-size: .85rem; }
+
+  /* ── Hojas A4 de los documentos (siempre en papel blanco) ── */
+  .gd-hoja { --emp: var(--x5); width: 210mm; height: 297mm; background: #fff; color: #1B1B1D; position: relative; padding: 12mm 16mm 9mm; margin: 0 0 7mm; box-shadow: 0 4px 18px rgba(0,0,0,.35); display: flex; flex-direction: column; font-family: Montserrat, Arial, sans-serif; overflow: hidden; color-scheme: light; }
+  .gd-hoja * { box-sizing: border-box; }
+  .gd-mem { display: flex; justify-content: space-between; align-items: center; gap: 8mm; border-bottom: .7mm solid var(--emp); padding-bottom: 3mm; margin-bottom: 2.5mm; }
+  .gd-logo { height: 17mm; width: auto; display: block; }
+  .gd-motorplan .gd-logo { height: 13mm; }
+  .gd-mem-r { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 1.5mm; max-width: 112mm; }
+  .gd-emp { font-size: 7.6pt; line-height: 1.4; color: #5A5C60; }
+  .gd-emp b { display: block; color: #1B1B1D; font-size: 8.6pt; font-weight: 800; }
+  .gd-ley { font-size: 6.4pt; line-height: 1.35; color: #5A5C60; text-align: justify; }
+  .gd-legal { font-size: 7.6pt; color: #1B1B1D; margin-bottom: 6mm; }
+  .gd-legal b { font-weight: 800; }
+  .gd-tag { display: inline-block; background: var(--emp); color: #fff; font-size: 7pt; font-weight: 800; letter-spacing: .16em; padding: .9mm 2.4mm; }
+  .gd-cuerpo { flex: 1; font-size: 9.6pt; line-height: 1.42; }
+  .gd-cuerpo.carta { font-size: 10.6pt; line-height: 1.6; padding-top: 4mm; }
+  .gd-p { text-align: justify; margin: 0 0 1.6mm; }
+  .gd-garantia .gd-cuerpo { font-size: 9.2pt; line-height: 1.34; }
+  .gd-garantia .gd-p { margin-bottom: 1.1mm; }
+  .gd-garantia .gd-h { margin: 2.2mm 0 1mm; }
+  .gd-garantia .gd-tit { margin: 1mm 0 2.6mm; }
+  .gd-garantia .gd-firmas { margin-top: 4mm; gap: 3mm 8mm; }
+  .gd-garantia .gd-fl.big b { min-height: 10mm; }
+  .carta .gd-p { margin: 0 0 3.6mm; }
+  .gd-fill { font-weight: 700; border-bottom: .25mm solid #8A8C90; padding: 0 .5mm; }
+  .gd-blank { color: #9A9CA0; }
+  .gd-caja { border: .3mm solid #B9BCC0; border-radius: 1.4mm; padding: 3mm 3.5mm; margin-top: 4mm !important; font-size: 9.4pt; }
+  .gd-tit { margin: 2mm 0 4mm; }
+  .gd-tit b { display: block; font-size: 17pt; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; line-height: 1.05; }
+  .gd-tit span { display: block; font-size: 8.4pt; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--emp); margin-top: 1.2mm; }
+  .gd-h { font-size: 8.6pt; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--emp); margin: 2.8mm 0 1.2mm; display: flex; align-items: center; gap: 2mm; }
+  .gd-h::after { content: ""; flex: 1; height: .25mm; background: #D6D8DB; }
+  .gd-lst { list-style: none; margin: 0 0 1.6mm; padding: 0; }
+  .gd-lst li { position: relative; padding-left: 5mm; margin-bottom: .5mm; }
+  .gd-lst.ok li { font-weight: 700; }
+  .gd-lst.ok li::before { content: "✓"; position: absolute; left: .4mm; color: var(--emp); font-weight: 800; }
+  .gd-lst.no li::before { content: "–"; position: absolute; left: .8mm; color: #5A5C60; font-weight: 800; }
+  .gd-grilla { display: grid; border: .3mm solid #D6D8DB; border-radius: 1.2mm; overflow: hidden; }
+  .gd-grilla div { padding: 1.4mm 2.4mm; border-right: .3mm solid #D6D8DB; }
+  .gd-grilla div:last-child { border-right: 0; }
+  .gd-grilla small, .gd-filas small { display: block; font-size: 6.4pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5A5C60; }
+  .gd-grilla b { display: block; font-size: 10.4pt; font-weight: 800; text-transform: uppercase; min-height: 5mm; }
+  .gd-firmas { margin-top: 9mm; display: grid; gap: 4.5mm; max-width: 120mm; }
+  .gd-firmas.dos { grid-template-columns: 1.2fr 1fr; max-width: none; gap: 4mm 8mm; margin-top: 6mm; }
+  .gd-fl { display: flex; align-items: flex-end; gap: 2.5mm; }
+  .gd-fl span { font-size: 7pt; font-weight: 800; letter-spacing: .1em; color: #5A5C60; white-space: nowrap; }
+  .gd-fl b { flex: 1; border-bottom: .3mm solid #1B1B1D; font-size: 10.4pt; font-weight: 700; min-height: 6mm; padding: 0 1mm; }
+  .gd-fl.big b { min-height: 13mm; }
+  .gd-fl b { position: relative; }
+  .gd-firma-img { position: absolute; left: 3mm; bottom: .4mm; height: 15mm; max-width: 80%; object-fit: contain; object-position: left bottom; }
+  .gd-fcap { position: absolute; left: 0; top: 100%; margin-top: .5mm; font-size: 5.6pt; font-style: normal; font-weight: 600; color: #7A7C80; white-space: nowrap; letter-spacing: 0; }
+  /* Firma en pantalla */
+  .firmar-bg { position: fixed; inset: 0; z-index: 950; background: rgba(0,0,0,.7); display: flex; align-items: flex-end; justify-content: center; }
+  @media (min-width: 700px) { .firmar-bg { align-items: center; } }
+  .firmar { width: 100%; max-width: 640px; max-height: 96vh; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 20px 20px 0 0; padding: 18px 16px calc(16px + var(--safe-bottom)); }
+  @media (min-width: 700px) { .firmar { border-radius: 20px; } }
+  .firmar h2 { margin: 0 0 6px; font-size: 1.05rem; }
+  .firmar p { margin: 0 0 12px; font-size: .84rem; color: var(--muted); line-height: 1.45; }
+  .pad { margin-bottom: 14px; }
+  .pad-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+  .pad-h b { font-size: .88rem; }
+  .pad-w { position: relative; border-radius: 14px; overflow: hidden; border: 1.5px dashed var(--line-strong); background: #fff; }
+  .pad-w canvas { display: block; width: 100%; height: 200px; touch-action: none; }
+  /* Firma DOM: pasos, fotos de identidad y código */
+  .fd-pasos { display: flex; gap: 4px; margin: 2px 0 12px; }
+  .fd-pasos i { flex: 1; height: 4px; border-radius: 2px; background: var(--line-strong); }
+  .fd-pasos i.on { background: var(--x5); }
+  .fd-paso { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--x5); margin-bottom: 4px; }
+  .fd-quien { font-size: .9rem; font-weight: 700; margin: 6px 0 8px; }
+  .fd-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .fd-foto { position: relative; aspect-ratio: 4 / 3; border: 1.5px dashed var(--line-strong); border-radius: 12px; display: grid; place-items: center; text-align: center; padding: 8px; font-size: .76rem; color: var(--muted); overflow: hidden; cursor: pointer; background: var(--surface-2); line-height: 1.3; }
+  .fd-foto b { display: block; color: var(--text); font-size: .84rem; margin-bottom: 2px; }
+  .fd-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fd-foto.ok { border-style: solid; border-color: var(--ok); }
+  .fd-foto.mal { border-style: solid; border-color: var(--bad); }
+  .fd-foto.mal::after { content: '!'; position: absolute; top: 6px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--bad); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: .8rem; }
+  .fd-foto.rev::after { content: '…'; position: absolute; top: 6px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--muted); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: .8rem; }
+  .fd-ctl { font-size: .78rem; margin: -6px 0 12px; line-height: 1.4; }
+  .fd-ctl div { margin: 2px 0; }
+  .fd-ctl .si { color: var(--ok); } .fd-ctl .no { color: var(--bad); } .fd-ctl .nd { color: var(--muted); }
+  .fd-foto.ok::after { content: '✓'; position: absolute; top: 6px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--ok); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: .8rem; }
+  .fd-check { display: flex; gap: 10px; align-items: flex-start; font-size: .86rem; line-height: 1.45; padding: 12px; border-radius: 12px; background: var(--surface-2); margin-bottom: 12px; cursor: pointer; }
+  .fd-check input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--x5); }
+  .fd-docs { margin: 0 0 12px; padding-left: 18px; font-size: .86rem; }
+  .fd-cod { font-size: 1.5rem !important; letter-spacing: .35em; text-align: center; font-weight: 800; }
+  .fd-ok { padding: 12px; border-radius: 12px; background: var(--ok-soft); font-size: .84rem; line-height: 1.5; margin-bottom: 12px; word-break: break-word; }
+  .fd-ok code { font-weight: 800; font-size: .95rem; }
+  #fd-volver-firma { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + var(--safe-bottom)); z-index: 960; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+  .pad-w span { position: absolute; left: 24px; right: 24px; bottom: 34px; border-top: 1px solid #d9dde2; padding-top: 4px; text-align: center; color: #a3a9b1; font-size: .74rem; pointer-events: none; }
+  .firmar .row { margin-top: 6px; }
+  .opc { display: grid; gap: 8px; margin: 10px 0 14px; }
+  .opc button { text-align: left; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text); border-radius: 14px; padding: 12px 14px; font: inherit; cursor: pointer; }
+  .opc button b { display: block; font-size: .92rem; }
+  .opc button span { font-size: .78rem; color: var(--muted); }
+  .gd-pie { border-top: .3mm solid #D6D8DB; padding-top: 2.4mm; display: flex; flex-direction: column; align-items: center; gap: 1.4mm; }
+  .gd-pie img { height: 7mm; width: auto; max-width: 150mm; }
+  .gd-pie span { font-size: 7.4pt; font-weight: 800; letter-spacing: .12em; color: var(--emp); }
+  /* Formulario de entrega (remito) */
+  .gd-nofac { text-align: center; font-size: 7pt; font-weight: 800; letter-spacing: .16em; color: #5A5C60; margin-bottom: 1.5mm; }
+  .gd-rcab { display: grid; grid-template-columns: 1fr 22mm 1fr; border: .4mm solid #1B1B1D; border-radius: 1.4mm; overflow: hidden; margin-bottom: 3mm; }
+  .gd-rcab-l { padding: 3mm 3.5mm; display: flex; flex-direction: column; gap: 2mm; border-right: .4mm solid #1B1B1D; }
+  .gd-rcab-l .gd-logo { height: 13mm; align-self: flex-start; }
+  .gd-motorplan .gd-rcab-l .gd-logo, .gd-rcab.gd-motorplan .gd-logo { height: 10mm; }
+  .gd-x { display: grid; place-items: center; font-size: 34pt; font-weight: 800; border-right: .4mm solid #1B1B1D; }
+  .gd-rcab-r { padding: 3mm 3.5mm; display: flex; flex-direction: column; gap: 1.6mm; align-items: flex-start; }
+  .gd-rcab-r .gd-tag { align-self: flex-end; }
+  .gd-rt { font-size: 9pt; font-weight: 800; letter-spacing: .06em; color: var(--emp); }
+  .gd-rcab-r div:not(.gd-rt) { display: flex; gap: 2mm; align-items: baseline; width: 100%; }
+  .gd-rcab-r small { font-size: 6.6pt; font-weight: 800; letter-spacing: .1em; color: #5A5C60; min-width: 18mm; }
+  .gd-rcab-r b { flex: 1; font-size: 11pt; font-weight: 800; border-bottom: .25mm solid #8A8C90; min-height: 5mm; }
+  .gd-filas { border: .3mm solid #B9BCC0; border-radius: 1.4mm; overflow: hidden; }
+  .gd-fila { display: flex; border-bottom: .3mm solid #B9BCC0; }
+  .gd-fila:last-child { border-bottom: 0; }
+  .gd-fila > div { padding: 1.5mm 2.6mm; border-right: .3mm solid #B9BCC0; min-width: 0; }
+  .gd-fila > div:last-child { border-right: 0; }
+  .gd-fila b { display: block; font-size: 10pt; font-weight: 700; min-height: 5mm; }
+  .gd-fila b.g { font-size: 13pt; font-weight: 800; }
+  .gd-cap { font-weight: 800; font-size: 9.6pt; margin: 4mm 0 1.6mm; }
+  .gd-unid { border: .3mm solid #B9BCC0; border-radius: 1.4mm; overflow: hidden; }
+  .gd-unid-h, .gd-unid-b { display: grid; grid-template-columns: 22mm 1fr; }
+  .gd-unid-h { background: #F1F1F2; font-size: 6.6pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5A5C60; }
+  .gd-unid-h span { padding: 1.4mm 2.6mm; }
+  .gd-unid-h span:first-child, .gd-unid-b .c { border-right: .3mm solid #B9BCC0; }
+  .gd-unid-b .c { display: grid; place-items: center; font-size: 16pt; font-weight: 800; }
+  .gd-unid-b > div:last-child { padding: 2mm 2.6mm; }
+  .gd-unid .ln { padding: .7mm 0; border-bottom: .2mm dashed #D6D8DB; font-size: 10pt; }
+  .gd-unid .ln:last-child { border-bottom: 0; }
+  .gd-unid .ln small { color: #5A5C60; font-size: 8.6pt; }
+  .gd-unid .ln b { font-weight: 800; }
+  /* Cartas */
+  .gd-dest { font-weight: 700; line-height: 1.5; margin-bottom: 7mm; }
+  .gd-dest div:first-child { font-weight: 800; }
+  .gd-datos { margin: -1mm 0 4mm; }
+  .gd-datos span { color: #5A5C60; }
+  .gd-fechac { text-align: right; font-weight: 700; margin: 4mm 0 10mm; }
+
+  .captura { position: fixed; left: -10000px; top: 0; width: 210mm; }
+  .captura .gd-hoja { box-shadow: none; margin: 0; }
+  #imprimir { display: none; }
+  @media print {
+    @page { size: A4; margin: 0; }
+    html, body { background: #fff !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: auto !important; }
+    body > *:not(#imprimir) { display: none !important; }
+    #imprimir { display: block !important; }
+    #imprimir .gd-hoja { margin: 0; box-shadow: none; height: 296.5mm; page-break-after: always; break-after: page; }
+    #imprimir .gd-hoja:last-child { page-break-after: auto; break-after: auto; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="x5-top" id="top">
+  <a class="x5-back" href="index.html" id="volver" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a>
+  <img class="logo logo-mini" src="brand/x5-logo-blanco.png" alt="Tu Agencia">
+  <div><h1>Gestoría</h1><div class="sub" id="quien">Cargando…</div></div>
+  <div class="spacer"></div>
+  <button class="btn btn-ghost btn-sm" id="btn-act" title="Actualizar">↻</button>
+</header>
+
+<main id="app">
+  <!-- Lista -->
+  <section id="v-lista">
+    <div class="seg tabs" role="tablist" id="tabs">
+      <button data-tab="ops" class="on">Operaciones</button><button data-tab="gar">Garantías vigentes</button><button data-tab="aj" id="tab-aj" hidden>Ajustes</button>
+    </div>
+    <div id="t-ops">
+      <div class="barra"><input type="search" id="buscar" placeholder="Buscar titular, DNI, dominio, chasis…" autocomplete="off"></div>
+      <div class="filtro" id="filtro">
+        <button data-f="todas" class="on">Todas</button><button data-f="x5">Tu Agencia</button><button data-f="motorplan">Empresa Asociada</button>
+        <button data-f="entrega">Entregas</button><button data-f="rescision">Rescisiones</button><button data-f="sin_legajo">Sin legajo</button><button data-f="anuladas">Anuladas</button>
+      </div>
+      <div class="ops" id="ops"></div>
+    </div>
+    <div id="t-gar" hidden><div class="ops" id="gars"></div></div>
+    <div id="t-aj" hidden></div>
+    <div class="foot">Gestoría v5 · Desarrollado por <span class="dom-sign">The DOM Studio Web</span> · WhatsApp 261-3431216 · thedomstudioweb@gmail.com</div>
+    <div class="fab" id="fab" hidden>
+      <button class="btn btn-ghost" id="nueva-resc">+ Rescisión</button>
+      <button class="btn" id="nueva-ent">+ Entrega</button>
+    </div>
+  </section>
+
+  <!-- Formulario -->
+  <section id="v-form" hidden></section>
+
+  <!-- Operación -->
+  <section id="v-op" hidden></section>
+</main>
+
+<div id="imprimir"></div>
+<dialog id="dlg" class="card" style="max-width:420px;width:calc(100% - 32px);color:var(--text)"></dialog>
+
+<script>
+/* Diagnóstico: si algo falla en el teléfono, se muestra en pantalla en vez de quedar mudo */
+(function () {
+  var mostrar = function (m) { try { var d = document.getElementById('diag'); if (!d) { d = document.createElement('div'); d.id = 'diag'; d.style.cssText = 'position:fixed;left:8px;right:8px;top:70px;z-index:99999;background:var(--x5-strong);color:var(--on-accent, #fff);font:600 13px/1.4 system-ui;padding:10px 12px;border-radius:10px;white-space:pre-wrap'; document.body.appendChild(d); } d.textContent += (d.textContent ? '\n' : '') + 'Error: ' + m; } catch (e) {} };
+  window.addEventListener('error', function (e) { mostrar((e.message || 'desconocido') + (e.filename ? ' · ' + String(e.filename).split('/').pop() + ':' + e.lineno : '')); });
+  window.addEventListener('unhandledrejection', function (e) { mostrar(e.reason && e.reason.message ? e.reason.message : String(e.reason)); });
+})();
+</script>
+<script src="x5-core.js"></script>
+<script src="gestoria-docs.js?v=3"></script>
+<script src="x5-visor.js"></script>
+<script src="fd-control.js?v=1"></script>
+<script>
+(() => {
+'use strict';
+const SCRIPT_URL = (window.HUB_SCRIPT_URL || '');
+const $ = (id) => document.getElementById(id), esc = X5.esc;
+// Modo ejemplo (gestoria.html?demo=firma): una operación de muestra para mostrar la Firma DOM. No se conecta al servidor ni guarda nada
+const DEMO = new URLSearchParams(location.search).get('demo') === 'firma';
+const memoria = {};
+const store = DEMO ? { get: (k, d) => (k in memoria ? memoria[k] : d), set: (k, v) => { memoria[k] = v; }, del: (k) => { delete memoria[k]; } } : { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+const ses = DEMO ? { token: 'demo', user: { nombre: 'Gestoría Tu Agencia', rol: 'Gestoría' } } : store.get('hd_session', null);
+const token = ses && ses.token, user = (ses && ses.user) || {};
+const VEN = ['Gerente Comercial', 'Gestoría', 'Supervisor', 'Director Comercial General'];
+const ERR = { sin_permiso: 'No tenés permiso para esto.', tipo_invalido: 'Elegí entrega o rescisión.', empresa_invalida: 'Elegí la empresa.', falta_titular: 'Falta el titular.', falta_fecha: 'Falta la fecha.', no_encontrado: 'No se encontró la operación. Actualizá la lista.',
+  anulada: 'La operación está anulada.', demora: 'El servidor no respondió a tiempo (señal débil). Probá de nuevo.', sin_red: 'Sin conexión. Probá de nuevo cuando haya señal.', falta_motivo: 'Escribí el motivo.', no_es_pdf: 'El archivo no es un PDF válido.', muy_grande: 'El PDF es demasiado grande (máximo 20 MB).', accion_invalida: 'Falta cargar el Code.gs nuevo en Apps Script.', archivo_invalido: 'No se pudo leer el archivo.' };
+const EMP = { x5: { n: 'Tu Agencia', c: 'var(--x5)' }, motorplan: { n: 'Empresa Asociada', c: '#F58634' } };
+let D = store.get('hd_gestoria', null);
+if (D && (!D.usuario || D.usuario.nombre !== user.nombre)) D = null; // la copia guardada es de otro usuario
+let tab = 'ops', filtro = 'todas', actual = null, seleccion = null, cargando = false;
+
+// Con señal débil el pedido puede quedar colgado: se corta a los «ms» y se informa, sin trabar la pantalla
+const post = async (b, ms) => {
+  if (DEMO) return demoPost(b);
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms || 45000);
+  try { const r = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ token }, b)), signal: ctl.signal }); return await r.json(); }
+  catch (e) { throw new Error(e && e.name === 'AbortError' ? 'demora' : 'sin_red'); }
+  finally { clearTimeout(t); }
+};
+// Los botones dependen del rol de la sesión, no de la respuesta del servidor (que puede tardar con poca señal)
+const EDITAN = ['Gerente Comercial', 'Gestoría'];
+const edita = () => D && typeof D.edita === 'boolean' ? D.edita : EDITAN.includes(user.rol);
+const ajustes = () => (D && D.ajustes) || { empresas: {}, sucursales: ['Mendoza'] };
+const colorEmp = (id) => GDocs.empresa(ajustes(), id).color;
+const vencida = () => { store.del('hd_session'); X5.toast('Tu sesión venció. Ingresá de nuevo.', 'bad', 4000); setTimeout(() => location.replace('index.html?volver=gestoria.html'), 1500); };
+const fmtDNI = (v) => String(v || '').replace(/\D/g, '').slice(0, 9).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const fmtMiles = (v) => { const n = String(v || '').replace(/\D/g, '').slice(0, 12); return n ? n.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : ''; };
+
+/* ── Modo ejemplo: respuestas simuladas, sin servidor ── */
+const hoyEj = new Date(), zz = (n) => String(n).padStart(2, '0'), fechaEj = `${hoyEj.getFullYear()}-${zz(hoyEj.getMonth() + 1)}-${zz(hoyEj.getDate())}`;
+const DEMO_OP = { id: 'ejemplo', tipo: 'entrega', empresa: 'x5', sucursal: 'Mendoza', fecha: fechaEj, hora: '11:00', titular: 'CLIENTE DE EJEMPLO', dni: '99999999', domicilio: 'Calle de Ejemplo 123, Mendoza', iva: 'Consumidor final', telefono: '',
+  unidad_tipo: 'auto', condicion: '0km', marca: 'Fiat', modelo: 'Cronos Drive 1.3', color: 'Gris', anio: String(hoyEj.getFullYear()), km: '0', chasis: '8AP000000EJEMPLO1', motor: 'EJ000000001', dominio: 'AA000AA', remito: '',
+  contrato: '', valor_nominal: '', garantia_dias: '', garantia_cubre: [], garantia_otra: '', docs: ['certificado', 'manual'], docs_otros: '', docs_nota: '', receptor: '', receptor_dni: '', notas: '', legajo_url: '', legajo_fecha: '', legajo_por: '', anulada: '' };
+async function demoPost(b) {
+  await new Promise(r => setTimeout(r, 350));
+  const a = b.action, verif = (fid) => ((window.HUB_BASE || './') + 'verificar.html?demo=1&id=') + fid;
+  if (a === 'gestoria_datos') return { ok: true, usuario: { nombre: user.nombre, rol: user.rol }, edita: true, operaciones: [Object.assign({}, DEMO_OP)], ajustes: { empresas: {}, sucursales: ['Mendoza'] }, servidor: new Date().toISOString() };
+  if (a === 'gestoria_firma_iniciar') { const fid = `FD-${fechaEj.replace(/-/g, '')}-DEMO01`; return { ok: true, fid, inicio: new Date().toISOString(), verificar: verif(fid) }; }
+  if (a === 'gestoria_firma_codigo') {
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(String(b.email || ''))) return { ok: false, error: 'email_invalido' };
+    setTimeout(() => X5.toast('Es un ejemplo: no se manda ningún mail. El código es 123456.', '', 7000), 300);
+    const [x, d] = String(b.email).split('@'); return { ok: true, enviado: x.slice(0, 2) + '***@' + d };
+  }
+  if (a === 'gestoria_firma_cerrar') {
+    if (b.codigo && b.codigo !== '123456') return { ok: false, error: 'codigo_incorrecto', quedan: 4 };
+    const bytes = Uint8Array.from(atob(String(b.pdf).split(',')[1]), c => c.charCodeAt(0));
+    const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(x => x.toString(16).padStart(2, '0')).join('');
+    try { localStorage.setItem('fd_demo', JSON.stringify({ id: b.fid, hash, documentos: b.documentos.join(' · '), verificacion: b.codigo ? 'Código enviado al mail del cliente' : 'Presencial, con DNI a la vista', firmado: new Date().toLocaleString('es-AR') })); } catch (e) {}
+    return { ok: true, fid: b.fid, hash, url: '', nombre: GDocs.nombreLegajo(DEMO_OP) + '.pdf', fecha: new Date().toISOString(), por: user.nombre, copia: b.codigo ? 'mail (ejemplo)' : '', verificar: verif(b.fid) };
+  }
+  return { ok: true };
+}
+
+/* ── Arranque ── */
+if (!VEN.includes(user.rol)) { document.body.innerHTML = '<div class="empty" style="padding:60px 20px">La Gestoría es para Gerencia, Gestoría, Dirección y Supervisión.<br><br><a class="btn btn-ghost" style="width:auto" href="index.html">Volver al Hub</a></div>'; return; }
+const quien = user.nombre + ' · ' + user.rol + (['Supervisor', 'Director Comercial General'].includes(user.rol) ? ' · solo lectura' : '');
+const estado = (t) => { $('quien').textContent = quien + (t ? ' · ' + t : ''); };
+$('btn-act').onclick = () => cargar(true);
+
+async function cargar(manual) {
+  if (cargando) return; cargando = true;
+  $('btn-act').disabled = true; estado(D ? 'actualizando…' : 'conectando…');
+  try {
+    const r = await post({ action: 'gestoria_datos' }, 30000);
+    if (r.error === 'sesion_vencida') return vencida();
+    if (!r.ok) throw new Error(r.error);
+    D = r; store.set('hd_gestoria', r);
+    if (actual) { const o = D.operaciones.find(x => x.id === actual.id); if (o) actual = o; }
+    estado(''); refrescar(); if (manual) X5.toast('Actualizado', 'ok');
+  } catch (e) {
+    estado(D ? 'última copia guardada' : 'sin conexión');
+    X5.toast(ERR[e.message] || 'No se pudo cargar. Revisá la conexión.', 'bad', 4500); refrescar();
+  } finally { cargando = false; $('btn-act').disabled = false; }
+}
+function refrescar() {
+  $('fab').hidden = !edita(); $('tab-aj').hidden = !edita();
+  if (!$('v-op').hidden && actual) pintarOperacion(); else if ($('v-form').hidden) pintarLista();
+}
+function vista(v) { ['v-lista', 'v-form', 'v-op'].forEach(id => { $(id).hidden = id !== v; }); window.scrollTo(0, 0); if (v === 'v-op') requestAnimationFrame(escalar); }
+
+/* ── Lista ── */
+$('tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.tab; document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b)); pintarLista(); };
+$('filtro').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; filtro = b.dataset.f; document.querySelectorAll('#filtro button').forEach(x => x.classList.toggle('on', x === b)); pintarLista(); };
+$('buscar').oninput = () => pintarLista();
+$('nueva-ent').onclick = () => abrirForm({ tipo: 'entrega' });
+$('nueva-resc').onclick = () => abrirForm({ tipo: 'rescision' });
+
+const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function tarjeta(o) {
+  const e = EMP[o.empresa] || EMP.x5, unidad = o.tipo === 'rescision' ? 'Rescisión' + (o.contrato ? ' · N.º ' + o.contrato : '') + (o.valor_nominal ? ' · $' + o.valor_nominal : '') : [o.marca, o.modelo].filter(Boolean).join(' ') + (o.dominio ? ' · ' + o.dominio.toUpperCase() : ' · dominio en trámite');
+  const chips = [`<span class="chip"><span class="emp-dot"></span>${esc(e.n)}</span>`, `<span class="chip">${o.tipo === 'rescision' ? 'Rescisión' : (o.condicion === 'usado' ? 'Usado' : '0 km')}</span>`];
+  if (o.anulada) chips.push('<span class="chip bad">Anulada</span>');
+  else chips.push(o.legajo_url ? '<span class="chip ok">Legajo en Drive</span>' : '<span class="chip warn">Falta legajo firmado</span>');
+  if (o.sucursal) chips.push(`<span class="chip">${esc(o.sucursal)}</span>`);
+  return `<button class="op${o.anulada ? ' anulada' : ''}" data-id="${esc(o.id)}" style="--emp:${colorEmp(o.empresa)}"><div class="r1"><b>${esc(String(o.titular).toUpperCase())}</b><span class="f">${esc(GDocs.fechaNum(o.fecha))}</span></div><div class="v">${esc(unidad)}</div><div class="chips">${chips.join('')}</div></button>`;
+}
+function pintarLista() {
+  $('t-ops').hidden = tab !== 'ops'; $('t-gar').hidden = tab !== 'gar'; $('t-aj').hidden = tab !== 'aj';
+  if (tab === 'aj') return pintarAjustes();
+  if (!D) { $('ops').innerHTML = $('gars').innerHTML = `<div class="empty"><span class="spinner"></span><p>${cargando ? 'Conectando con el servidor… Mientras tanto podés cargar una operación nueva.' : 'No se pudo traer la lista. Tocá ↻ para reintentar.'}</p></div>`; return; }
+  const ops = D.operaciones || [];
+  if (tab === 'gar') return pintarGarantias(ops);
+  const q = norm($('buscar').value).trim();
+  const lista = ops.filter(o => {
+    if (filtro === 'anuladas') { if (!o.anulada) return false; } else if (o.anulada) return false;
+    if (filtro === 'x5' || filtro === 'motorplan') { if (o.empresa !== filtro) return false; }
+    if (filtro === 'entrega' || filtro === 'rescision') { if (o.tipo !== filtro) return false; }
+    if (filtro === 'sin_legajo' && o.legajo_url) return false;
+    if (!q) return true;
+    return norm([o.titular, o.dni, o.dominio, o.chasis, o.motor, o.marca, o.modelo, o.contrato, o.sucursal].join(' ')).includes(q) || String(o.dni).replace(/\D/g, '').includes(q.replace(/\D/g, '') || '§');
+  });
+  $('ops').innerHTML = lista.length ? lista.map(tarjeta).join('') : `<div class="empty">${ops.length ? 'No hay operaciones con ese filtro.' : 'Todavía no hay operaciones cargadas.' + (edita() ? '<br>Tocá <b>+ Entrega</b> o <b>+ Rescisión</b> para empezar.' : '')}</div>`;
+}
+$('ops').onclick = $('gars').onclick = (e) => { const b = e.target.closest('.op'); if (!b) return; actual = D.operaciones.find(o => o.id === b.dataset.id); if (actual) { seleccion = null; pintarOperacion(); vista('v-op'); } };
+
+function pintarGarantias(ops) {
+  const hoy = X5.hoyISO();
+  const gar = ops.filter(o => !o.anulada && o.tipo === 'entrega' && o.condicion === 'usado' && +o.garantia_dias > 0).map(o => ({ o, vence: GDocs.sumarDias(o.fecha, o.garantia_dias) }));
+  const vig = gar.filter(g => g.vence >= hoy).sort((a, b) => a.vence.localeCompare(b.vence));
+  const dias = (iso) => Math.round((Date.parse(iso + 'T12:00:00') - Date.parse(hoy + 'T12:00:00')) / 864e5);
+  $('gars').innerHTML = vig.length ? vig.map(g => { const d = dias(g.vence), o = g.o;
+    return `<button class="op" data-id="${esc(o.id)}" style="--emp:${colorEmp(o.empresa)}"><div class="gar"><div><b>${esc(String(o.titular).toUpperCase())}</b><div class="v">${esc([o.marca, o.modelo].join(' '))}${o.dominio ? ' · ' + esc(o.dominio.toUpperCase()) : ''}</div><div class="v">Vence el ${esc(GDocs.fechaNum(g.vence))} · ${esc(o.garantia_dias)} días</div></div><div class="dias" style="color:${d <= 7 ? 'var(--warn)' : 'var(--text)'}">${d}<small>${d === 1 ? 'día' : 'días'}</small></div></div></button>`; }).join('')
+    : '<div class="empty">No hay garantías vigentes.</div>';
+}
+
+/* ── Formulario ── */
+function campo(id, label, valor, extra) { return `<div class="field ${extra && extra.cls || ''}" ${extra && extra.wrap || ''}><label for="f-${id}">${label}</label><input id="f-${id}" value="${esc(valor || '')}" ${extra && extra.attr || ''}>${extra && extra.hint ? `<span class="hint">${extra.hint}</span>` : ''}</div>`; }
+function abrirForm(o) {
+  if (!edita()) return;
+  o = Object.assign({ empresa: 'x5', sucursal: ajustes().sucursales[0] || 'Mendoza', fecha: X5.hoyISO(), iva: 'Consumidor final', unidad_tipo: 'auto', condicion: 'usado', garantia_dias: '90', garantia_cubre: ['motor', 'caja', 'embrague'], docs: [] }, o);
+  if (o.tipo === 'rescision' && !o.id) o.empresa = 'motorplan';
+  const nuevo = !o.id, res = o.tipo === 'rescision';
+  const suc = ajustes().sucursales.slice(); if (o.sucursal && !suc.includes(o.sucursal)) suc.push(o.sucursal);
+  const segBtns = (name, opciones, v) => `<div class="seg ${name === 'empresa' ? 'emp-seg' : ''}" data-seg="${name}">${opciones.map(([val, t]) => `<button type="button" data-v="${val}" class="${String(v) === String(val) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  $('v-form').innerHTML = `
+    <div class="form-h"><button class="x5-back" id="f-cancelar" aria-label="Cancelar"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><h2>${nuevo ? 'Nueva' : 'Editar'} ${res ? 'rescisión' : 'entrega'}</h2></div>
+    <form id="frm" autocomplete="off" onsubmit="return false">
+      <div class="card"><div class="card-title"><span><span class="dot"></span>Operación</span></div>
+        <div class="field"><label>Empresa</label>${segBtns('empresa', [['x5', 'Tu Agencia'], ['motorplan', 'Empresa Asociada']], o.empresa)}</div>
+        <div class="grid3">
+          <div class="field"><label for="f-sucursal">Sucursal</label><select id="f-sucursal">${suc.map(s => `<option ${s === o.sucursal ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div>
+          ${campo('fecha', res ? 'Fecha de la carta' : 'Fecha de entrega', o.fecha, { attr: 'type="date" required' })}
+          ${res ? campo('contrato', 'N.º de título / contrato', o.contrato, { hint: 'Opcional' }) : campo('hora', 'Hora', o.hora, { attr: 'type="time"' })}
+        </div>
+        ${res ? '' : campo('remito', 'Remito N.º', o.remito, { hint: 'Opcional' })}
+      </div>
+      <div class="card"><div class="card-title"><span><span class="dot"></span>Titular</span></div>
+        ${campo('titular', 'Apellido y nombres', o.titular, { attr: 'required autocapitalize="words"' })}
+        <div class="grid2">${campo('dni', 'DNI', o.dni, { attr: 'inputmode="numeric"' })}${res ? campo('valor_nominal', 'Valor nominal ($)', o.valor_nominal, { attr: 'inputmode="numeric"' }) : campo('telefono', 'Teléfono', o.telefono, { attr: 'inputmode="tel"', hint: 'Opcional' })}</div>
+        ${res ? '' : `${campo('domicilio', 'Domicilio', o.domicilio, { hint: 'Calle, número y departamento' })}
+        <div class="field"><label for="f-iva">Condición frente al IVA</label><select id="f-iva">${['Consumidor final', 'Responsable inscripto', 'Monotributo', 'Exento'].map(x => `<option ${x === o.iva ? 'selected' : ''}>${x}</option>`).join('')}</select></div>`}
+      </div>
+      ${res ? '' : `
+      <div class="card"><div class="card-title"><span><span class="dot"></span>Unidad</span></div>
+        <div class="grid2"><div class="field"><label>Tipo</label>${segBtns('unidad_tipo', [['auto', 'Auto / camioneta'], ['moto', 'Moto']], o.unidad_tipo)}</div>
+        <div class="field"><label>Condición</label>${segBtns('condicion', [['0km', '0 km'], ['usado', 'Usado']], o.condicion)}</div></div>
+        <div class="grid3">${campo('marca', 'Marca', o.marca, { attr: 'style="text-transform:uppercase"' })}${campo('modelo', 'Modelo / versión', o.modelo, { attr: 'style="text-transform:uppercase"', cls: 'full-sm' })}${campo('color', 'Color', o.color, { attr: 'style="text-transform:uppercase"' })}</div>
+        <div class="grid2">${campo('chasis', 'Chasis', o.chasis, { attr: 'style="text-transform:uppercase" autocapitalize="characters"' })}${campo('motor', 'Motor', o.motor, { attr: 'style="text-transform:uppercase" autocapitalize="characters"' })}</div>
+        <div class="grid3">
+          <div class="field"><label for="f-dominio">Dominio</label><input id="f-dominio" value="${esc(o.dominio || '')}" style="text-transform:uppercase" maxlength="9"><label class="inline"><input type="checkbox" id="f-tramite" ${o.dominio ? '' : 'checked'}> En trámite</label></div>
+          ${campo('anio', 'Año', o.anio, { attr: 'inputmode="numeric" maxlength="4"', wrap: 'data-usado' })}
+          ${campo('km', 'Kilometraje', o.km, { attr: 'inputmode="numeric"', wrap: 'data-usado' })}
+        </div>
+      </div>
+      <div class="card" data-usado><div class="card-title"><span><span class="dot"></span>Garantía de servicio (usados)</span></div>
+        <div class="field"><label>Plazo</label>${segBtns('garantia_dias', [['0', 'Sin garantía'], ['30', '30 días'], ['45', '45'], ['60', '60'], ['90', '90']], o.garantia_dias || '0')}</div>
+        <div data-gar><div class="field"><label>Cubre</label><div class="checks">${GDocs.COBERTURAS.map(c => `<label class="chk"><input type="checkbox" name="cob" value="${c.id}" ${(o.garantia_cubre || []).includes(c.id) ? 'checked' : ''}>${esc(c.txt)}</label>`).join('')}</div></div>
+        ${campo('garantia_otra', 'Otro componente cubierto', o.garantia_otra, { hint: 'Opcional' })}</div>
+      </div>
+      <div class="card"><div class="card-title"><span><span class="dot"></span>Documentación que se entrega</span></div>
+        <div class="checks dos">${GDocs.DOCUMENTACION.map(d => `<label class="chk"><input type="checkbox" name="doc" value="${d.id}" ${(o.docs || []).includes(d.id) ? 'checked' : ''}>${esc(d.txt)}</label>`).join('')}</div>
+        <div style="margin-top:10px">${campo('docs_otros', 'Otros documentos', o.docs_otros, { hint: 'Separados por coma' })}</div>
+        ${campo('docs_nota', 'Observaciones', o.docs_nota, { hint: 'Ej.: el título se entrega cuando salga del registro' })}
+        <label class="inline" style="margin:4px 0 8px"><input type="checkbox" id="f-otro" ${o.receptor && String(o.receptor).toUpperCase() !== String(o.titular || '').toUpperCase() ? 'checked' : ''}> Retira otra persona (no el titular)</label>
+        <div class="grid2" id="f-recep">${campo('receptor', 'Nombre de quien retira', o.receptor)}${campo('receptor_dni', 'DNI de quien retira', o.receptor_dni, { attr: 'inputmode="numeric"' })}</div>
+        <span class="hint">Si marcás algún documento se arma la Constancia de entrega de documentación, con la firma de quien recibe.</span>
+      </div>`}
+      <div class="card"><div class="card-title"><span><span class="dot"></span>Notas internas</span></div><textarea id="f-notas" placeholder="No salen en los documentos">${esc(o.notas || '')}</textarea></div>
+      <div class="guardar"><button type="button" class="btn btn-ghost" id="f-cancelar2" style="flex:0 0 auto;width:auto">Cancelar</button><button type="button" class="btn" id="f-guardar">Guardar ${res ? 'rescisión' : 'entrega'}</button></div>
+    </form>`;
+  const f = $('frm'), st = { empresa: o.empresa, unidad_tipo: o.unidad_tipo, condicion: o.condicion, garantia_dias: String(o.garantia_dias || '0') };
+  const sync = () => {
+    f.querySelectorAll('[data-usado]').forEach(el => { el.hidden = st.condicion !== 'usado'; });
+    const g = f.querySelector('[data-gar]'); if (g) g.hidden = st.garantia_dias === '0';
+    if ($('f-tramite')) { $('f-dominio').disabled = $('f-tramite').checked; if ($('f-tramite').checked) $('f-dominio').value = ''; }
+    if ($('f-recep')) $('f-recep').hidden = !$('f-otro').checked;
+  };
+  f.querySelectorAll('[data-seg]').forEach(s => s.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st[s.dataset.seg] = b.dataset.v; s.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); sync(); }));
+  f.addEventListener('change', sync);
+  f.addEventListener('input', (e) => {
+    const id = e.target.id;
+    if (id === 'f-dni' || id === 'f-receptor_dni') e.target.value = fmtDNI(e.target.value);
+    if (id === 'f-km' || id === 'f-valor_nominal') e.target.value = fmtMiles(e.target.value);
+    if (id === 'f-anio') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+    if (id === 'f-dominio' && e.target.value) $('f-tramite').checked = false;
+  });
+  sync();
+  const cancelar = () => { if (o.id) { pintarOperacion(); vista('v-op'); } else { vista('v-lista'); pintarLista(); } };
+  $('f-cancelar').onclick = $('f-cancelar2').onclick = cancelar;
+  $('f-guardar').onclick = async () => {
+    const val = (k) => $('f-' + k) ? $('f-' + k).value.trim() : '';
+    const op = { id: o.id || '', tipo: o.tipo, empresa: st.empresa, sucursal: val('sucursal'), fecha: val('fecha'), titular: val('titular'), dni: val('dni'), notas: $('f-notas').value.trim() };
+    if (res) Object.assign(op, { contrato: val('contrato'), valor_nominal: val('valor_nominal') });
+    else {
+      Object.assign(op, { hora: val('hora'), remito: val('remito'), telefono: val('telefono'), domicilio: val('domicilio'), iva: val('iva'), unidad_tipo: st.unidad_tipo, condicion: st.condicion,
+        marca: val('marca').toUpperCase(), modelo: val('modelo').toUpperCase(), color: val('color').toUpperCase(), chasis: val('chasis').toUpperCase().replace(/\s/g, ''), motor: val('motor').toUpperCase().replace(/\s/g, ''),
+        dominio: $('f-tramite').checked ? '' : val('dominio').toUpperCase().replace(/[\s-]/g, ''), anio: st.condicion === 'usado' ? val('anio') : '', km: st.condicion === 'usado' ? val('km') : '',
+        garantia_dias: st.condicion === 'usado' ? st.garantia_dias : '0', garantia_cubre: [...f.querySelectorAll('input[name=cob]:checked')].map(i => i.value), garantia_otra: val('garantia_otra'),
+        docs: [...f.querySelectorAll('input[name=doc]:checked')].map(i => i.value), docs_otros: val('docs_otros'), docs_nota: val('docs_nota'),
+        receptor: $('f-otro').checked ? val('receptor') : '', receptor_dni: $('f-otro').checked ? val('receptor_dni') : '' });
+    }
+    const falta = [];
+    if (!op.titular) falta.push(['titular', 'el titular']);
+    if (!op.fecha) falta.push(['fecha', 'la fecha']);
+    if (!res && !op.marca) falta.push(['marca', 'la marca']);
+    if (!res && !op.modelo) falta.push(['modelo', 'el modelo']);
+    if (falta.length) { X5.toast('Falta ' + falta.map(x => x[1]).join(', ') + '.', 'bad', 3500); $('f-' + falta[0][0]).focus(); return; }
+    const b = $('f-guardar'); b.disabled = true; b.textContent = 'Guardando…';
+    try {
+      const r = await post({ action: 'gestoria_guardar', op });
+      if (r.error === 'sesion_vencida') return vencida();
+      if (!r.ok) throw new Error(r.error);
+      if (!D) D = { operaciones: [], ajustes: ajustes(), edita: true, usuario: { nombre: user.nombre, rol: user.rol } };
+      const i = D.operaciones.findIndex(x => x.id === r.operacion.id);
+      if (i >= 0) D.operaciones[i] = r.operacion; else D.operaciones.unshift(r.operacion);
+      store.set('hd_gestoria', D); actual = r.operacion; seleccion = null;
+      X5.toast('Guardado ✓', 'ok'); pintarOperacion(); vista('v-op');
+    } catch (e) { X5.toast(ERR[e.message] || 'No se pudo guardar. Revisá la conexión.', 'bad', 4000); b.disabled = false; b.textContent = 'Guardar'; }
+  };
+  vista('v-form');
+}
+
+/* ── Operación: documentos, vista previa y legajo ── */
+const DOC_ORDEN = ['entrega', 'rc', 'garantia', 'constancia', 'rescision'];
+function disponibles(o) {
+  if (o.tipo === 'rescision') return ['rescision'];
+  return DOC_ORDEN.filter(id => id !== 'rescision' && (id !== 'garantia' || (o.condicion === 'usado' && +o.garantia_dias > 0)));
+}
+function docsElegidos() { return GDocs.documentos(actual, ajustes(), seleccion.ids, seleccion.copias); }
+function faltantesEmpresa(o) {
+  const e = GDocs.empresa(ajustes(), o.empresa), f = [];
+  const ids = seleccion ? seleccion.ids : GDocs.aplicables(o);
+  if (ids.includes('rc') && !e.jurisdiccion) f.push('jurisdicción (carta de responsabilidad civil)');
+  if (ids.includes('rescision')) { if (!e.cuit) f.push('CUIT'); if (!e.producto) f.push('nombre del título o contrato'); if (!e.articulo) f.push('artículo de rescate'); }
+  return f;
+}
+function pintarOperacion() {
+  const o = actual; if (!o) return;
+  if (!seleccion || seleccion.op !== o.id) seleccion = { op: o.id, ids: GDocs.aplicables(o), copias: {} };
+  const e = GDocs.empresa(ajustes(), o.empresa), ro = !edita() || !!o.anulada;
+  const filas = o.tipo === 'rescision'
+    ? [['Empresa', e.nombre], ['Fecha', GDocs.fechaNum(o.fecha)], ['Titular', String(o.titular).toUpperCase()], ['DNI', o.dni], ['Título N.º', o.contrato || '—'], ['Valor nominal', o.valor_nominal ? '$' + o.valor_nominal : '—'], ['Sucursal', o.sucursal]]
+    : [['Empresa', e.nombre], ['Entrega', GDocs.fechaNum(o.fecha) + (o.hora ? ' · ' + o.hora : '')], ['Titular', String(o.titular).toUpperCase()], ['DNI', o.dni || '—'], ['Unidad', [o.marca, o.modelo, o.color].filter(Boolean).join(' ') + ' · ' + (o.condicion === 'usado' ? 'usado' : '0 km')],
+      ['Chasis', o.chasis || '—'], ['Motor', o.motor || '—'], ['Dominio', o.dominio ? o.dominio.toUpperCase() : 'En trámite'], ['Garantía', o.condicion === 'usado' && +o.garantia_dias > 0 ? o.garantia_dias + ' días (vence ' + GDocs.fechaNum(GDocs.sumarDias(o.fecha, o.garantia_dias)) + ')' : '—'], ['Sucursal', o.sucursal]];
+  if (o.notas) filas.push(['Notas', o.notas]);
+  const falta = faltantesEmpresa(o);
+  const app = X5.esApp();
+  $('v-op').innerHTML = `
+    <div class="form-h"><button class="x5-back" id="o-volver" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><h2>${o.tipo === 'rescision' ? 'Rescisión' : 'Entrega'} · ${esc(String(o.titular).toUpperCase())}</h2></div>
+    <div class="det">
+      <div class="col-a">
+        ${o.anulada ? `<div class="card" style="border-color:var(--bad)"><b style="color:var(--bad)">Anulada</b><div class="muted" style="font-size:.84rem;margin-top:4px">${esc(o.anulada_por)} · ${esc(GDocs.fechaNum(o.anulada))}<br>${esc(o.anulada_motivo)}</div></div>` : ''}
+        <div class="card resumen"><div class="card-title"><span><span class="dot" style="background:${e.color}"></span>Datos</span>${ro ? '' : '<button class="btn btn-ghost btn-sm" id="o-editar">Editar</button>'}</div>
+          <dl>${filas.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
+        <div class="card"><div class="card-title"><span><span class="dot"></span>Documentos para firmar</span></div>
+          <div class="docsel" id="docsel">${disponibles(o).map(id => `<label class="d"><input type="checkbox" value="${id}" ${seleccion.ids.includes(id) ? 'checked' : ''}><span>${esc(GDocs.DOCS[id].titulo)}</span><select data-copias="${id}"><option value="1" ${(seleccion.copias[id] || GDocs.DOCS[id].copias) == 1 ? 'selected' : ''}>1 copia</option><option value="2" ${(seleccion.copias[id] || GDocs.DOCS[id].copias) == 2 ? 'selected' : ''}>Original + duplicado</option></select></label>`).join('')}</div>
+          ${falta.length ? `<div class="aviso">Faltan datos de ${esc(e.nombre)}: ${esc(falta.join(', '))}. Salen como línea para completar a mano.${edita() ? ' Cargalos en <b>Ajustes</b>.' : ''}</div>` : ''}
+          <div class="acc">
+            ${ro ? '' : '<button class="btn ancho" id="o-firmar">Firmar en pantalla</button>'}
+            <button class="btn ${ro ? '' : 'btn-ghost '}ancho" id="o-pdf">Descargar PDF</button>
+            <button class="btn btn-ghost" id="o-word">Word</button>
+            <button class="btn btn-ghost" id="o-print" ${app ? 'hidden' : ''}>Imprimir</button>
+            ${app ? '<button class="btn btn-ghost" id="o-compartir">Compartir</button>' : ''}
+          </div>
+        </div>
+        <div class="card"><div class="card-title"><span><span class="dot"></span>Legajo firmado</span></div>
+          ${o.legajo_url ? `<div class="legajo-ok"><span>✓</span><div><b>${esc(GDocs.nombreLegajo(o))}.pdf</b><br><span class="muted">${esc(o.legajo_por)} · ${esc(GDocs.fechaNum(o.legajo_fecha))}</span><br><button type="button" class="link-btn" id="o-legajo-ver">Abrir legajo</button></div></div>` : '<div class="legajo-falta">Todavía no se subió el legajo firmado.</div>'}
+          ${ro ? '' : `<label class="btn ${o.legajo_url ? 'btn-ghost' : ''}" style="margin-top:10px">${o.legajo_url ? 'Reemplazar legajo' : 'Subir legajo firmado'}<input type="file" id="o-legajo" accept="application/pdf,image/*" multiple hidden></label>
+          <span class="hint">Un PDF o fotos de las hojas firmadas (se enderezan con el escáner y se unen en un PDF). Se guarda en Drive como <b>Titular-Auto-Sucursal</b>.</span>`}
+          ${o.tipo === 'entrega' ? '<a class="btn btn-ghost" href="x5check.html" style="margin-top:10px">Checklist de la unidad (Check de Unidades)</a>' : ''}
+        </div>
+        ${ro || o.anulada ? '' : '<button class="btn btn-danger" id="o-anular">Anular operación</button>'}
+      </div>
+      <div>
+        <div class="prev-h"><b>Vista previa</b><span class="muted" style="font-size:.78rem" id="o-hojas"></span></div>
+        <div id="escala"><div id="hojas"></div></div>
+      </div>
+    </div>`;
+  $('o-volver').onclick = () => { actual = null; vista('v-lista'); pintarLista(); };
+  if ($('o-editar')) $('o-editar').onclick = () => abrirForm(Object.assign({}, o));
+  $('docsel').onchange = (ev) => {
+    const t = ev.target;
+    if (t.dataset.copias) seleccion.copias[t.dataset.copias] = +t.value;
+    else seleccion.ids = [...$('docsel').querySelectorAll('input:checked')].map(i => i.value);
+    pintarVista();
+  };
+  $('o-pdf').onclick = () => elegirFirma(false);
+  if ($('o-compartir')) $('o-compartir').onclick = () => elegirFirma(true);
+  if ($('o-firmar')) $('o-firmar').onclick = () => firmarEnPantalla();
+  $('o-word').onclick = hacerWord;
+  $('o-print').onclick = imprimir;
+  if ($('o-legajo-ver')) $('o-legajo-ver').onclick = () => {
+    const o = actual, MSG = { sin_permiso: 'No tenés acceso a este legajo.', no_encontrado: 'El legajo ya no está en Drive.', sin_legajo: 'Esta operación no tiene legajo.', accion_invalida: 'Falta publicar el Code.gs nuevo (v2.33).', sesion_vencida: 'Tu sesión venció: volvé a ingresar al Hub.' };
+    X5Visor.abrir(GDocs.nombreLegajo(o), async () => {
+      let r; try { r = await post({ action: 'gestoria_legajo_ver', id: o.id }, 90000); } catch (e) { return { ok: false, mensaje: e.message === 'demora' ? 'Tardó demasiado. Probá de nuevo con mejor señal.' : 'Sin conexión.' }; }
+      if (r && !r.ok) r.mensaje = MSG[r.error] || 'No se pudo abrir el legajo.';
+      return r;
+    });
+  };
+  if ($('o-legajo')) $('o-legajo').onchange = (ev) => { const fs = [...ev.target.files]; ev.target.value = ''; if (fs.length) subirLegajo(fs); };
+  if ($('o-anular')) $('o-anular').onclick = anular;
+  pintarVista();
+}
+function pintarVista() {
+  const docs = docsElegidos();
+  $('hojas').innerHTML = docs.length ? docs.map(d => GDocs.hojas(d)).join('') : '<div class="empty" style="width:auto">Elegí al menos un documento.</div>';
+  const n = docs.reduce((s, d) => s + d.copias, 0); $('o-hojas').textContent = n ? n + (n === 1 ? ' hoja' : ' hojas') : '';
+  escalar();
+}
+function escalar() {
+  const c = $('escala'), h = $('hojas'); if (!c || !h) return;
+  if (!c.clientWidth) return requestAnimationFrame(escalar); // la vista todavía no se ve: medir en el próximo cuadro
+  const s = Math.min(1, c.clientWidth / (h.offsetWidth || 794)); h.style.transform = 'scale(' + s + ')'; c.style.height = (h.offsetHeight * s) + 'px';
+}
+window.addEventListener('resize', escalar);
+if (document.fonts) document.fonts.ready.then(escalar);
+
+const nombreArchivo = (ext) => GDocs.nombreLegajo(actual) + ' (para firmar).' + ext;
+function cargarScript(src, global) { return new Promise((ok, mal) => { if (window[global]) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => mal(new Error('No se pudo cargar ' + src)); document.head.appendChild(s); }); }
+
+async function hojasPDF(docs, firmas) {
+  await Promise.all([cargarScript('libs/html2canvas.min.js', 'html2canvas'), cargarScript('libs/pdf-lib.min.js', 'PDFLib')]);
+  if (document.fonts) await document.fonts.ready;
+  const cont = document.createElement('div'); cont.className = 'captura'; cont.innerHTML = docs.map(d => GDocs.hojas(d, '', firmas)).join(''); document.body.appendChild(cont);
+  await Promise.all([...cont.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  try {
+    const pdf = await PDFLib.PDFDocument.create();
+    for (const hoja of cont.querySelectorAll('.gd-hoja')) {
+      const canvas = await html2canvas(hoja, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false, windowWidth: 794 });
+      const jpg = await pdf.embedJpg(canvas.toDataURL('image/jpeg', 0.86));
+      const page = pdf.addPage([595.28, 841.89]); page.drawImage(jpg, { x: 0, y: 0, width: 595.28, height: 841.89 });
+    }
+    pdf.setTitle(GDocs.nombreLegajo(actual)); pdf.setProducer('Hub Comercial');
+    return new Blob([await pdf.save()], { type: 'application/pdf' });
+  } finally { cont.remove(); }
+}
+async function hacerPDF(compartir) {
+  const docs = docsElegidos(); if (!docs.length) return X5.toast('Elegí al menos un documento.', 'bad');
+  const t = X5.toast('Armando el PDF…', '', 60000);
+  try {
+    const blob = await hojasPDF(docs), nom = nombreArchivo('pdf');
+    if (compartir) await X5.compartirArchivo(blob, nom, 'Documentos para firmar'); else await X5.guardarArchivo(blob, nom);
+    X5.toast('PDF listo ✓', 'ok');
+  } catch (e) { X5.toast('No se pudo armar el PDF.', 'bad', 4000); console.error(e); } finally { t.remove(); }
+}
+async function hacerWord() {
+  const docs = docsElegidos(); if (!docs.length) return X5.toast('Elegí al menos un documento.', 'bad');
+  const t = X5.toast('Armando el Word…', '', 60000);
+  try {
+    await cargarScript('libs/docx.min.js', 'docx');
+    const bytes = async (u) => new Uint8Array(await (await fetch(u)).arrayBuffer());
+    const img = { x5: await bytes('brand/x5-logo-rojo.png'), motorplan: await bytes('brand/motorplan-logo.png'), marcas: await bytes('brand/x5-marcas.png'), marcasAncho: 1400, marcasAlto: 0 };
+    img.marcasAlto = await new Promise(ok => { const i = new Image(); i.onload = () => { img.marcasAncho = i.naturalWidth; ok(i.naturalHeight); }; i.onerror = () => ok(0); i.src = 'brand/x5-marcas.png'; });
+    const blob = await docx.Packer.toBlob(GDocs.word(docx, docs, img));
+    await X5.guardarArchivo(blob, nombreArchivo('docx')); X5.toast('Word listo ✓', 'ok');
+  } catch (e) { X5.toast('No se pudo armar el Word.', 'bad', 4000); console.error(e); } finally { t.remove(); }
+}
+function imprimir() {
+  const docs = docsElegidos(); if (!docs.length) return X5.toast('Elegí al menos un documento.', 'bad');
+  $('imprimir').innerHTML = docs.map(d => GDocs.hojas(d)).join('');
+  const titulo = document.title; document.title = nombreArchivo('pdf').replace(/\.pdf$/, '');
+  setTimeout(() => { window.print(); document.title = titulo; }, 120);
+}
+
+/* Legajo firmado: un PDF tal cual, o fotos que pasan por el escáner y se unen en un PDF */
+async function subirLegajo(files) {
+  if (actual.legajo_url && !confirm('Esta operación ya tiene legajo. ¿Reemplazarlo?')) return;
+  let blob;
+  try {
+    const pdfs = files.filter(f => f.type === 'application/pdf'), imgs = files.filter(f => /^image\//.test(f.type));
+    if (pdfs.length === 1 && !imgs.length) blob = pdfs[0];
+    else {
+      await Promise.all([cargarScript('libs/pdf-lib.min.js', 'PDFLib'), cargarScript('x5-scanner.js', 'X5Scanner')]);
+      const out = await PDFLib.PDFDocument.create();
+      for (const f of files) {
+        if (f.type === 'application/pdf') { const src = await PDFLib.PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true }); (await out.copyPages(src, src.getPageIndices())).forEach(p => out.addPage(p)); continue; }
+        const canvas = await X5Scanner.abrir(f, { titulo: 'Hoja ' + (out.getPageCount() + 1), filtro: 'documento' });
+        if (!canvas) return; // canceló
+        const jpg = await out.embedJpg(canvas.toDataURL('image/jpeg', 0.82)), w = 595.28, h = w * canvas.height / canvas.width;
+        const pg = out.addPage([w, Math.max(h, 1)]); pg.drawImage(jpg, { x: 0, y: 0, width: w, height: h });
+      }
+      blob = new Blob([await out.save()], { type: 'application/pdf' });
+    }
+  } catch (e) { return X5.toast('No se pudo preparar el archivo.', 'bad', 4000); }
+  await subirBlob(blob);
+}
+async function subirBlob(blob) {
+  if (blob.size > 20 * 1048576) { X5.toast('El PDF supera los 20 MB.', 'bad', 5000); return false; }
+  const t = X5.toast('Guardando el legajo en Drive…', '', 90000);
+  try {
+    const b64 = await new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = mal; r.readAsDataURL(blob); });
+    const r = await post({ action: 'gestoria_legajo', id: actual.id, pdf: b64 }, 150000);
+    if (r.error === 'sesion_vencida') return vencida();
+    if (!r.ok) throw new Error(r.error);
+    Object.assign(actual, { legajo_url: r.url, legajo_fecha: r.fecha, legajo_por: r.por }); store.set('hd_gestoria', D);
+    X5.toast(r.reemplazo ? 'Legajo reemplazado ✓' : 'Legajo guardado en Drive ✓', 'ok', 4000); pintarOperacion();
+    return true;
+  } catch (e) { X5.toast(ERR[e.message] || 'Se cortó la conexión: el legajo no se guardó.', 'bad', 5000); return false; } finally { t.remove(); }
+}
+
+/* ── Firma en pantalla ──────────────────────────────────────────
+   Una copia de cada documento elegido, con la firma dibujada en el celular.
+   El PDF firmado se guarda como legajo en Drive y se puede compartir o descargar. */
+function crearPad(canvas) {
+  const ctx = canvas.getContext('2d'); let dibujando = false, ult = null, medio = null, hay = false, caja = null, dpr = 1;
+  const ajustar = () => { dpr = Math.max(1, window.devicePixelRatio || 1); canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = '#0B1D51'; ctx.lineWidth = 2.4 * dpr; hay = false; caja = null; };
+  const pos = (e) => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * dpr, y: (e.clientY - r.top) * dpr }; };
+  const marcar = (p) => { const m = 6 * dpr; caja = caja ? { x0: Math.min(caja.x0, p.x - m), y0: Math.min(caja.y0, p.y - m), x1: Math.max(caja.x1, p.x + m), y1: Math.max(caja.y1, p.y + m) } : { x0: p.x - m, y0: p.y - m, x1: p.x + m, y1: p.y + m }; };
+  canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); canvas.setPointerCapture(e.pointerId); dibujando = true; ult = medio = pos(e); ctx.beginPath(); ctx.arc(ult.x, ult.y, ctx.lineWidth / 2, 0, Math.PI * 2); ctx.fillStyle = ctx.strokeStyle; ctx.fill(); hay = true; marcar(ult); });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!dibujando) return; e.preventDefault();
+    const p = pos(e), m = { x: (ult.x + p.x) / 2, y: (ult.y + p.y) / 2 };
+    ctx.beginPath(); ctx.moveTo(medio.x, medio.y); ctx.quadraticCurveTo(ult.x, ult.y, m.x, m.y); ctx.stroke();
+    ult = p; medio = m; marcar(p);
+  });
+  const fin = () => { dibujando = false; };
+  canvas.addEventListener('pointerup', fin); canvas.addEventListener('pointercancel', fin);
+  ajustar();
+  return {
+    borrar: () => { ctx.clearRect(0, 0, canvas.width, canvas.height); hay = false; caja = null; },
+    vacia: () => !hay,
+    imagen: () => {
+      if (!hay || !caja) return null;
+      const x0 = Math.max(0, Math.floor(caja.x0)), y0 = Math.max(0, Math.floor(caja.y0)), x1 = Math.min(canvas.width, Math.ceil(caja.x1)), y1 = Math.min(canvas.height, Math.ceil(caja.y1));
+      const c = document.createElement('canvas'); c.width = x1 - x0; c.height = y1 - y0; c.getContext('2d').drawImage(canvas, x0, y0, c.width, c.height, 0, 0, c.width, c.height);
+      return c.toDataURL('image/png');
+    }
+  };
+}
+function cerrarCapa() { const c = document.getElementById('capa'); if (c) c.remove(); }
+function capa(html) { cerrarCapa(); const d = document.createElement('div'); d.id = 'capa'; d.className = 'firmar-bg'; d.innerHTML = '<div class="firmar">' + html + '</div>'; document.body.appendChild(d); return d; }
+
+/* Al descargar o compartir: ¿en papel (original + duplicado) o firmado en pantalla (1 copia, al legajo)? */
+function elegirFirma(compartir) {
+  if (!edita() || actual.anulada) return hacerPDF(compartir);
+  const d = capa(`<h2>¿Cómo se firma?</h2><div class="opc">
+      <button id="e-papel"><b>En papel</b><span>PDF para imprimir, con original y duplicado según lo elegido.</span></button>
+      <button id="e-pantalla"><b>En pantalla, ahora (Firma DOM)</b><span>Una copia firmada en el celular, con fotos del DNI y selfie, código al mail del cliente y constancia verificable. Se guarda como legajo en Drive.</span></button></div>
+    <button class="btn btn-ghost" id="e-no">Cancelar</button>`);
+  d.querySelector('#e-no').onclick = cerrarCapa;
+  d.querySelector('#e-papel').onclick = () => { cerrarCapa(); hacerPDF(compartir); };
+  d.querySelector('#e-pantalla').onclick = () => { cerrarCapa(); firmarEnPantalla(); };
+}
+
+/* ── Firma DOM: firma electrónica con respaldo (v2.35) ──────────────
+   Pasos: 1) lectura y consentimiento · 2) identidad (DNI y selfies de cada firmante) · 3) código al mail
+   del cliente (o verificación presencial con el motivo) · 4) firmas. El servidor pone la hora, guarda el
+   legajo, las fotos de respaldo y la huella SHA-256 del PDF; el cliente recibe la copia y puede verificarla. */
+const FD_FOTOS = [
+  { k: 'dni_frente', t: 'DNI · frente', s: 'Que se lea el código de barras', cap: 'environment' },
+  { k: 'dni_dorso', t: 'DNI · dorso', s: 'Foto clara, sin reflejos', cap: 'environment' },
+  { k: 'selfie', t: 'Selfie de frente', s: 'Mirando a la cámara, quieto', cap: 'user' },
+  { k: 'selfie_mov', t: 'Selfie girando', s: 'Con la cabeza girada a un costado', cap: 'user' }
+];
+const FD_ERR = { firma_vencida: 'Pasaron más de 6 horas: empezá la firma de nuevo.', email_invalido: 'Revisá el mail.', demasiados_envios: 'Ya se mandaron 3 códigos. Usá la verificación presencial.',
+  codigo_incorrecto: 'El código no es correcto.', demasiados_intentos: 'Demasiados códigos incorrectos. Empezá la firma de nuevo.', falta_consentimiento: 'Falta el consentimiento del cliente.',
+  falta_verificacion: 'Falta confirmar la identidad (código o presencial).', faltan_fotos: 'Falta alguna foto de identidad.', accion_invalida: 'Falta publicar el Code.gs nuevo (v2.35) en Apps Script.' };
+// Una foto con control fallido se acepta igual después del segundo intento (mala luz, DNI gastado),
+// salvo que el código del DNI diga otro número: eso hay que corregirlo. En el ejemplo nunca bloquea.
+function fotoAceptada(W, i, k) {
+  const c = W.ctrl[i][k];
+  if (!c || c.ok !== false) return true;
+  if (DEMO) return true;
+  return !c.distinto && (W.intentos[i][k] || 0) >= 2;
+}
+function ctlLinea(W, i, x) {
+  if (W.revisando[i + x.k]) return `<div class="nd">${x.t}: revisando…</div>`;
+  const c = W.ctrl[i][x.k]; if (!c) return '';
+  if (c.ok === true) return `<div class="si">✓ ${esc(x.t)}: ${esc(c.txt)}</div>`;
+  if (c.ok === null) return `<div class="nd">${esc(x.t)}: ${esc(c.txt)}</div>`;
+  const pasa = fotoAceptada(W, i, x.k);
+  return `<div class="no">✗ ${esc(x.t)}: ${esc(c.txt)}${pasa ? ' Se puede seguir igual: queda registrado como no verificado.' : c.distinto ? '' : ' Sacala de nuevo.'}</div>`;
+}
+function fotoComprimida(file, max) {
+  return new Promise((ok, mal) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const e = Math.min(1, (max || 1100) / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * e); c.height = Math.round(im.height * e); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.74)); };
+    im.onerror = () => { URL.revokeObjectURL(url); mal(new Error('foto')); };
+    im.src = url;
+  });
+}
+function ubicacionActual() {
+  return new Promise((ok) => {
+    if (!navigator.geolocation) return ok(null);
+    const t = setTimeout(() => ok(null), 7000);
+    navigator.geolocation.getCurrentPosition((p) => { clearTimeout(t); ok({ lat: p.coords.latitude, lng: p.coords.longitude, precision: p.coords.accuracy }); }, () => { clearTimeout(t); ok(null); }, { enableHighAccuracy: true, timeout: 6500, maximumAge: 60000 });
+  });
+}
+const dispositivoTxt = () => { const u = navigator.userAgent; const so = /Android [\d.]+/.exec(u) || /iPhone OS [\d_]+/.exec(u) || /Windows NT [\d.]+/.exec(u) || /Mac OS X [\d_]+/.exec(u); const nav = /(Chrome|CriOS|Firefox|Safari|Edg)\/[\d.]+/.exec(u); return [so && so[0].replace(/_/g, '.'), nav && nav[0], screen.width + '×' + screen.height].filter(Boolean).join(' · '); };
+
+// Hoja de constancia al final del PDF: qué se firmó, quién, cómo se verificó la identidad y cómo comprobarlo
+async function hojaConstancia(blob, W) {
+  const P = PDFLib, pdf = await P.PDFDocument.load(await blob.arrayBuffer());
+  const f = await pdf.embedFont(P.StandardFonts.Helvetica), fb = await pdf.embedFont(P.StandardFonts.HelveticaBold);
+  const pg = pdf.addPage([595.28, 841.89]), M = 48, gris = P.rgb(.38, .38, .4), rojo = P.rgb(.89, .09, .18);
+  let y = 790;
+  const txt = (t, o) => { o = o || {}; const fu = o.b ? fb : f, s = o.s || 10, ancho = 595.28 - 2 * M - (o.x || 0);
+    const pal = String(t).split(' '); let l = '';
+    const lineas = []; pal.forEach(w => { const p = l ? l + ' ' + w : w; if (fu.widthOfTextAtSize(p, s) > ancho) { lineas.push(l); l = w; } else l = p; }); if (l) lineas.push(l);
+    lineas.forEach(li => { pg.drawText(li, { x: M + (o.x || 0), y, size: s, font: fu, color: o.c || P.rgb(.1, .1, .12) }); y -= s * 1.42; }); y -= o.gap || 0; };
+  const fila = (k, v) => { pg.drawText(k, { x: M, y, size: 9, font: fb, color: gris }); const y0 = y; txt(v, { x: 150, s: 9.5 }); if (y > y0 - 13) y = y0 - 13; y -= 2; };
+  pg.drawRectangle({ x: 0, y: 812, width: 595.28, height: 30, color: rojo });
+  txt('CONSTANCIA DE FIRMA ELECTRÓNICA', { b: true, s: 15, gap: 2 });
+  txt('Firma electrónica (Ley 25.506, art. 5) con respaldo de identidad. Esta hoja forma parte del documento.', { s: 9, c: gris, gap: 10 });
+  fila('Código de firma', W.fid);
+  fila('Operación', `${actual.tipo === 'rescision' ? 'Rescisión' : 'Entrega de unidad'} · ${GDocs.empresa(ajustes(), actual.empresa).nombre} · ${[actual.marca, actual.modelo].filter(Boolean).join(' ')}${actual.dominio ? ' · dominio ' + actual.dominio : ''}`);
+  fila('Documentos firmados', W.docs.map(d => d.titulo).join(', '));
+  W.quienes.forEach((q, i) => fila(i ? 'Firmó también' : 'Firmó', `${q.nombre || '-'}${q.dni ? ' · DNI ' + q.dni : ''} (${q.id === 'receptor' ? 'quien retira' : 'titular'})`));
+  fila('Consentimiento', 'Leyó los documentos y aceptó firmarlos de forma electrónica en este dispositivo.');
+  fila('Identidad', W.presencial ? `Verificada en persona con el DNI a la vista (${W.motivo}). Fotos del DNI y selfies guardadas como respaldo.` : `Código de un solo uso enviado a ${W.enviado} e ingresado por el cliente. Fotos del DNI y selfies guardadas como respaldo.`);
+  if (window.FDControl && W.ctrl) W.quienes.forEach((q, i) => { const t = FDControl.resumen(W.ctrl[i]); if (t) fila(i ? 'Controles (' + (q.nombre || 'firmante') + ')' : 'Controles automáticos', t); });
+  fila('Inicio (servidor)', new Date(W.inicio).toLocaleString('es-AR'));
+  fila('Firma (dispositivo)', new Date().toLocaleString('es-AR'));
+  fila('Atendió', `${user.nombre} · ${user.rol}`);
+  fila('Dispositivo', dispositivoTxt());
+  fila('Ubicación', W.ubic ? `${W.ubic.lat.toFixed(5)}, ${W.ubic.lng.toFixed(5)} (±${Math.round(W.ubic.precision)} m)` : 'No disponible');
+  y -= 6;
+  // Miniaturas de las selfies de frente (las fotos completas quedan en el respaldo, fuera del PDF)
+  let x = M;
+  for (let i = 0; i < W.fotos.length; i++) {
+    const im = await pdf.embedJpg(W.fotos[i].selfie), h = 92, w = im.width * h / im.height;
+    pg.drawImage(im, { x, y: y - h, width: w, height: h }); pg.drawText(W.quienes[i].nombre || '', { x, y: y - h - 11, size: 7.5, font: f, color: gris }); x += w + 14;
+  }
+  y -= 120;
+  txt('Cómo comprobar este documento', { b: true, s: 11, gap: 2 });
+  txt(`Entrá a ${W.verificar.split('?')[0]} y escribí el código ${W.fid}. Si además subís este PDF, la página calcula su huella digital (SHA-256) y la compara con la que se registró al firmar: cualquier cambio en el archivo, por mínimo que sea, hace que no coincida.`, { s: 9.5, gap: 8 });
+  txt('Hub Comercial · Firma DOM by The DOM Studio Web', { s: 8, c: gris });
+  pdf.setTitle(GDocs.nombreLegajo(actual) + ' (firmado ' + W.fid + ')'); pdf.setSubject('Firma electrónica ' + W.fid);
+  pdf.getInfoDict().set(P.PDFName.of('FirmaDOM'), P.PDFString.of(W.fid)); // en texto plano: la página de verificación lo encuentra sola
+  return new Blob([await pdf.save({ useObjectStreams: false })], { type: 'application/pdf' });
+}
+
+async function firmarEnPantalla() {
+  const ids = seleccion.ids.slice(); if (!ids.length) return X5.toast('Elegí al menos un documento.', 'bad');
+  const copias = {}; ids.forEach(id => { copias[id] = 1; });
+  const W = { paso: 1, docs: GDocs.documentos(actual, ajustes(), ids, copias), quienes: GDocs.firmantes(actual, ids), consent: false, presencial: false, motivo: '', email: '', enviado: '', codigo: '' };
+  W.fotos = W.quienes.map(() => ({})); W.ctrl = W.quienes.map(() => ({})); W.intentos = W.quienes.map(() => ({})); W.revisando = {};
+  const t0 = X5.toast('Preparando la firma…', '', 30000);
+  let r; try { r = await post({ action: 'gestoria_firma_iniciar', id: actual.id }); } catch (e) { r = { ok: false, error: e.message }; } finally { t0.remove(); }
+  if (r.error === 'sesion_vencida') return vencida();
+  if (!r.ok) return X5.toast(FD_ERR[r.error] || ERR[r.error] || 'No se pudo empezar la firma.', 'bad', 4500);
+  Object.assign(W, { fid: r.fid, inicio: r.inicio, verificar: r.verificar });
+  const barra = () => `<div class="fd-pasos">${[1, 2, 3, 4].map(n => `<i class="${n <= W.paso ? 'on' : ''}"></i>`).join('')}</div><div class="fd-paso">Paso ${W.paso} de 4 · Firma ${esc(W.fid)}</div>`;
+  const pie = (sig, txtSig) => `<div class="row"><button class="btn btn-ghost" id="w-atras">${W.paso === 1 ? 'Cancelar' : 'Atrás'}</button><button class="btn" id="w-sig" ${sig ? '' : 'disabled'}>${txtSig || 'Seguir'}</button></div>`;
+  const ir = (n) => { W.paso = n; pintar(); };
+  const atras = () => { if (W.paso === 1) { if (confirm('¿Cancelar la firma?')) cerrarCapa(); } else ir(W.paso - 1); };
+
+  function pintar() {
+    let d;
+    if (W.paso === 1) {
+      d = capa(`${barra()}<h2>Antes de firmar</h2>
+        <p>El cliente va a firmar <b>una copia</b> de:</p><ol class="fd-docs">${W.docs.map(x => `<li>${esc(x.titulo)}</li>`).join('')}</ol>
+        <button class="btn btn-ghost" id="w-leer" style="margin-bottom:12px">Ver los documentos</button>
+        <label class="fd-check"><input type="checkbox" id="w-cons" ${W.consent ? 'checked' : ''}><span><b>${esc(W.quienes.map(q => q.nombre || 'El cliente').join(' y '))}:</b> leí los documentos y acepto firmarlos de forma electrónica en este dispositivo. Mis fotos, mi firma y los datos de esta firma quedan registrados como respaldo.</span></label>
+        ${actual.legajo_url ? '<p style="color:var(--warn)">Esta operación ya tiene legajo: el firmado lo reemplaza (el anterior queda 30 días en la papelera de Drive).</p>' : ''}
+        ${pie(W.consent)}`);
+      d.querySelector('#w-cons').onchange = (e) => { W.consent = e.target.checked; d.querySelector('#w-sig').disabled = !W.consent; };
+      d.querySelector('#w-leer').onclick = () => {
+        d.style.display = 'none'; const b = document.createElement('button'); b.className = 'btn'; b.id = 'fd-volver-firma'; b.textContent = 'Volver a la firma';
+        b.onclick = () => { b.remove(); d.style.display = ''; }; document.body.appendChild(b); window.scrollTo(0, 0);
+      };
+    } else if (W.paso === 2) {
+      if (window.FDControl) FDControl.precargar();
+      const listo = W.fotos.every((fo, i) => FD_FOTOS.every(x => fo[x.k] && fotoAceptada(W, i, x.k))) && !Object.keys(W.revisando).length;
+      const estado = (i, k) => { const c = W.ctrl[i][k]; return W.revisando[i + k] ? 'rev' : !W.fotos[i][k] ? '' : !c || c.ok !== false ? 'ok' : 'mal'; };
+      d = capa(`${barra()}<h2>Identidad</h2><p>Sacale las fotos con este celular. Quedan guardadas como respaldo de la firma, fuera del documento. Se revisa que haya una cara en las selfies y se lee el código de barras del DNI.</p>
+        ${W.quienes.map((q, i) => `<div class="fd-quien">${esc(q.nombre || (q.id === 'receptor' ? 'Quien retira' : 'Titular'))}${q.dni ? ' · DNI ' + esc(q.dni) : ''}</div>
+          <div class="fd-fotos">${FD_FOTOS.map(x => `<label class="fd-foto ${estado(i, x.k)}">${W.fotos[i][x.k] ? `<img src="${W.fotos[i][x.k]}" alt="">` : `<span><b>${x.t}</b>${x.s}</span>`}<input type="file" accept="image/*" capture="${x.cap}" data-i="${i}" data-k="${x.k}" hidden></label>`).join('')}</div>
+          <div class="fd-ctl">${FD_FOTOS.map(x => ctlLinea(W, i, x)).join('')}</div>`).join('')}
+        ${pie(listo)}`);
+      d.querySelectorAll('input[type=file]').forEach(inp => inp.onchange = async () => {
+        const fl = inp.files[0]; if (!fl) return;
+        const i = +inp.dataset.i, k = inp.dataset.k, clave = i + k;
+        try { W.fotos[i][k] = await fotoComprimida(fl); } catch (e) { return X5.toast('No se pudo leer la foto. Probá de nuevo.', 'bad'); }
+        delete W.ctrl[i][k];
+        const repintar = () => { if (W.paso !== 2) return; const f = document.querySelector('#capa .firmar'), sc = f ? f.scrollTop : 0; pintar(); const g = document.querySelector('#capa .firmar'); if (g) g.scrollTop = sc; };
+        if (window.FDControl && ['selfie', 'selfie_mov', 'dni_frente'].includes(k)) {
+          W.revisando[clave] = true; repintar();
+          let c; try { c = await FDControl.revisar(k, fl, W.quienes[i].dni); } catch (e) { c = { ok: null, txt: 'No se pudo revisar la foto.' }; }
+          delete W.revisando[clave];
+          if (c) { W.ctrl[i][k] = c; if (c.ok === false) W.intentos[i][k] = (W.intentos[i][k] || 0) + 1; }
+        }
+        repintar();
+      });
+    } else if (W.paso === 3) {
+      const listo = W.presencial ? !!W.motivo.trim() : /^\d{6}$/.test(W.codigo) && !!W.enviado;
+      d = capa(`${barra()}<h2>Confirmar la identidad</h2>
+        ${W.presencial ? `<p>Sin código: confirmás vos, en persona, que el DNI corresponde a quien firma.</p>
+          <div class="field"><label for="w-mot">Motivo</label><input id="w-mot" value="${esc(W.motivo)}" placeholder="Ej.: el cliente no tiene mail; DNI a la vista"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="w-amail" style="margin-bottom:12px">Mejor mandar el código por mail</button>`
+        : `<p>Le mandamos un código de 6 números al mail del cliente. También le llega ahí la copia firmada.</p>
+          <div class="field"><label for="w-mail">Mail del cliente</label><input id="w-mail" type="email" inputmode="email" autocomplete="off" value="${esc(W.email)}" placeholder="nombre@correo.com"></div>
+          <button type="button" class="btn ${W.enviado ? 'btn-ghost' : ''}" id="w-env" style="margin-bottom:12px">${W.enviado ? 'Volver a mandar el código' : 'Mandar el código'}</button>
+          ${W.enviado ? `<p>Enviado a <b>${esc(W.enviado)}</b>. Que el cliente lo busque (también en Spam) y lo escriba acá:</p>
+          <div class="field"><input id="w-cod" class="fd-cod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" value="${esc(W.codigo)}" placeholder="······"></div>` : ''}
+          <button type="button" class="btn btn-ghost btn-sm" id="w-apres" style="margin-bottom:12px">El cliente no tiene mail</button>`}
+        ${pie(listo)}`);
+      const sig = d.querySelector('#w-sig'), chk = () => { sig.disabled = !(W.presencial ? !!W.motivo.trim() : /^\d{6}$/.test(W.codigo) && !!W.enviado); };
+      if (W.presencial) { d.querySelector('#w-mot').oninput = (e) => { W.motivo = e.target.value; chk(); }; d.querySelector('#w-amail').onclick = () => { W.presencial = false; pintar(); }; }
+      else {
+        d.querySelector('#w-mail').oninput = (e) => { W.email = e.target.value.trim(); };
+        d.querySelector('#w-apres').onclick = () => { W.presencial = true; if (!W.motivo) W.motivo = 'El cliente no tiene mail; DNI a la vista'; pintar(); };
+        if (d.querySelector('#w-cod')) d.querySelector('#w-cod').oninput = (e) => { W.codigo = e.target.value.replace(/\D/g, '').slice(0, 6); e.target.value = W.codigo; chk(); };
+        d.querySelector('#w-env').onclick = async (ev) => {
+          const b = ev.target; b.disabled = true; b.textContent = 'Mandando…';
+          let x; try { x = await post({ action: 'gestoria_firma_codigo', fid: W.fid, email: W.email }); } catch (e) { x = { ok: false, error: e.message }; }
+          if (x.error === 'sesion_vencida') return vencida();
+          if (!x.ok) { b.disabled = false; b.textContent = 'Mandar el código'; return X5.toast(FD_ERR[x.error] || ERR[x.error] || 'No se pudo mandar el código.', 'bad', 4500); }
+          W.enviado = x.enviado; W.codigo = ''; pintar(); const c = document.getElementById('w-cod'); if (c) c.focus();
+        };
+      }
+    } else {
+      d = capa(`${barra()}<h2>Firmas</h2><p>Que cada uno firme con el dedo. Al terminar se arma el PDF, se guarda como legajo y queda la constancia de la firma.</p>
+        ${W.quienes.map(q => `<div class="pad" data-q="${q.id}"><div class="pad-h"><b>Firma de ${esc(q.nombre || (q.id === 'receptor' ? 'quien retira' : 'el titular'))}${q.dni ? ' · DNI ' + esc(q.dni) : ''}</b><button type="button" class="btn btn-ghost btn-sm" data-borrar>Borrar</button></div>
+          <div class="pad-w"><canvas></canvas><span>Firmá con el dedo dentro del recuadro</span></div></div>`).join('')}
+        ${pie(true, 'Firmar y guardar')}`);
+      const pads = {};
+      d.querySelectorAll('.pad').forEach(el => { const p = crearPad(el.querySelector('canvas')); pads[el.dataset.q] = p; el.querySelector('[data-borrar]').onclick = p.borrar; });
+      d.querySelector('#w-sig').onclick = () => terminar(d, pads);
+    }
+    d.querySelector('#w-atras').onclick = atras;
+    if (W.paso < 4) d.querySelector('#w-sig').onclick = () => ir(W.paso + 1);
+  }
+
+  async function terminar(d, pads) {
+    const falta = W.quienes.find(q => pads[q.id].vacia());
+    if (falta) return X5.toast('Falta la firma de ' + (falta.nombre || 'quien retira') + '.', 'bad', 3500);
+    const b = d.querySelector('#w-sig'), atr = d.querySelector('#w-atras'); b.disabled = atr.disabled = true; b.textContent = 'Ubicación…';
+    W.ubic = await ubicacionActual();
+    const ahora = new Date(), z = (n) => String(n).padStart(2, '0');
+    const firmas = { cuando: `${z(ahora.getDate())}/${z(ahora.getMonth() + 1)}/${ahora.getFullYear()} ${z(ahora.getHours())}:${z(ahora.getMinutes())}`, ante: `${user.nombre} · Firma ${W.fid}` };
+    W.quienes.forEach(q => { firmas[q.id] = pads[q.id].imagen(); });
+    b.textContent = 'Armando el PDF firmado…';
+    let blob;
+    try { blob = await hojaConstancia(await hojasPDF(W.docs, firmas), W); }
+    catch (e) { console.error(e); b.disabled = atr.disabled = false; b.textContent = 'Firmar y guardar'; return X5.toast('No se pudo armar el PDF firmado.', 'bad', 4000); }
+    b.textContent = 'Guardando y registrando…';
+    const b64 = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(blob); });
+    let r;
+    try {
+      r = await post({ action: 'gestoria_firma_cerrar', id: actual.id, fid: W.fid, consentimiento: W.consent, codigo: W.presencial ? '' : W.codigo, motivo_presencial: W.presencial ? W.motivo : '',
+        firmantes: W.quienes.map(q => ({ rol: q.id === 'receptor' ? 'retira' : 'titular', nombre: q.nombre || '', dni: q.dni || '' })), evidencias: W.fotos, pdf: b64,
+        documentos: W.docs.map(x => x.titulo), dispositivo: dispositivoTxt(), ubicacion: W.ubic,
+        controles: window.FDControl ? W.quienes.map((q, i) => FDControl.resumen(W.ctrl[i])).filter(Boolean).join(' | ') : '' }, 180000);
+    } catch (e) { r = { ok: false, error: e.message }; }
+    if (r.error === 'sesion_vencida') return vencida();
+    if (!r.ok) {
+      b.disabled = atr.disabled = false; b.textContent = 'Firmar y guardar';
+      if (r.error === 'codigo_incorrecto' || r.error === 'faltan_fotos') { X5.toast(FD_ERR[r.error] + (r.quedan != null ? ` Quedan ${r.quedan} intentos.` : ''), 'bad', 4500); return ir(r.error === 'faltan_fotos' ? 2 : 3); }
+      return X5.toast(FD_ERR[r.error] || ERR[r.error] || 'Se cortó la conexión: la firma no se guardó. Probá de nuevo.', 'bad', 5000);
+    }
+    Object.assign(actual, { legajo_url: r.url, legajo_fecha: r.fecha, legajo_por: r.por }); store.set('hd_gestoria', D);
+    const nom = GDocs.nombreLegajo(actual) + ' (firmado).pdf', tel = String(actual.telefono || '').replace(/\D/g, '').replace(/^0/, '');
+    const msg = `Hola ${actual.titular || ''}, te comparto la constancia de la documentación que firmaste hoy. Código de la firma: ${r.fid}. Podés verificarla acá: ${r.verificar}`;
+    const res = capa(`<h2>Firma registrada ✓</h2>
+      <div class="fd-ok">Código: <code>${esc(r.fid)}</code><br>${DEMO ? 'Es un ejemplo: no se guardó nada. En el uso real, el PDF queda como legajo en Drive y la copia le llega al cliente por mail.' : `Legajo guardado en Drive como <b>${esc(r.nombre || nom)}</b>.`}<br>
+      ${DEMO ? '' : r.copia && r.copia.indexOf('mail') === 0 ? 'Copia enviada al mail del cliente.' : 'Sin copia por mail: compartísela por WhatsApp o descargala.'}<br>
+      <span class="muted">Huella SHA-256: ${esc(r.hash.slice(0, 16))}…</span></div>
+      <div class="acc">${tel ? `<a class="btn" id="r-wa" href="https://wa.me/${tel.length === 10 ? '549' + tel : tel}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp al cliente</a>` : ''}<button class="btn ${tel ? 'btn-ghost' : ''}" id="r-comp">Compartir PDF</button><button class="btn btn-ghost" id="r-desc">Descargar el PDF</button><a class="btn btn-ghost" href="${esc(r.verificar)}" target="_blank" rel="noopener">Verificar la firma</a><button class="btn btn-ghost ancho" id="r-listo">Listo</button></div>`);
+    res.querySelector('#r-comp').onclick = () => X5.compartirArchivo(blob, nom, msg);
+    res.querySelector('#r-desc').onclick = () => X5.guardarArchivo(blob, nom);
+    res.querySelector('#r-listo').onclick = () => { cerrarCapa(); pintarOperacion(); };
+  }
+  pintar();
+}
+
+function anular() {
+  const dlg = $('dlg');
+  dlg.innerHTML = `<div class="card-title"><span>Anular operación</span></div><p class="muted" style="font-size:.86rem;margin-top:0">Queda en la lista como anulada, con tu nombre y el motivo. No se borra.</p>
+    <div class="field"><label for="a-mot">Motivo</label><input id="a-mot" placeholder="Ej.: cargada dos veces"></div>
+    <div class="row"><button class="btn btn-ghost" id="a-no">Cancelar</button><button class="btn btn-danger" id="a-si">Anular</button></div>`;
+  dlg.showModal(); $('a-no').onclick = () => dlg.close();
+  $('a-si').onclick = async () => {
+    const motivo = $('a-mot').value.trim(); if (!motivo) return $('a-mot').focus();
+    try {
+      const r = await post({ action: 'gestoria_anular', id: actual.id, motivo });
+      if (r.error === 'sesion_vencida') return vencida();
+      if (!r.ok) throw new Error(r.error);
+      Object.assign(actual, { anulada: X5.hoyISO(), anulada_por: user.nombre, anulada_motivo: motivo }); store.set('hd_gestoria', D);
+      dlg.close(); X5.toast('Operación anulada', 'ok'); pintarOperacion();
+    } catch (e) { X5.toast(ERR[e.message] || 'No se pudo anular.', 'bad'); }
+  };
+}
+
+/* ── Ajustes (Gerencia y Gestoría) ── */
+let ajEmp = 'x5';
+const CAMPOS_AJ = [['razon', 'Razón social'], ['nombre', 'Nombre corto'], ['domicilio', 'Domicilio (remitos y cartas)'], ['ciudad', 'Ciudad'], ['cp', 'Código postal'], ['cuit', 'CUIT'], ['domicilio_legal', 'Domicilio legal (membrete de la rescisión)'], ['tel', 'Teléfono'], ['web', 'Web'],
+  ['tel_reclamos', 'Teléfono de reclamos (garantía)'], ['mail_reclamos', 'Mail de reclamos (garantía)'], ['producto', 'Nombre del título o contrato (rescisión)'], ['producto_contrato', 'Tipo de contrato (rescisión)'], ['articulo', 'Artículo del rescate (rescisión)'], ['jurisdiccion', 'Jurisdicción (resp. civil)'], ['plazo_docs', 'Días para entregar la documentación'], ['color', 'Color de la marca']];
+function pintarAjustes() {
+  if (!edita()) { $('t-aj').innerHTML = ''; return; }
+  const e = GDocs.empresa(ajustes(), ajEmp), base = GDocs.EMPRESAS_BASE[ajEmp];
+  $('t-aj').innerHTML = `<div class="card"><div class="card-title"><span><span class="dot"></span>Datos de cada empresa</span></div>
+    <div class="seg emp-seg" id="aj-emp" style="margin-bottom:12px"><button data-v="x5" class="${ajEmp === 'x5' ? 'on' : ''}">Tu Agencia</button><button data-v="motorplan" class="${ajEmp === 'motorplan' ? 'on' : ''}">Empresa Asociada</button></div>
+    <div class="grid2">${CAMPOS_AJ.map(([k, l]) => `<div class="field ${['razon', 'domicilio_legal', 'producto'].includes(k) ? 'full' : ''}"><label for="aj-${k}">${l}</label><input id="aj-${k}" ${k === 'color' ? 'type="color" style="height:46px;padding:4px"' : ''} value="${esc(e[k] || '')}" placeholder="${esc(base[k] || 'A completar')}"></div>`).join('')}
+    <div class="field full"><label for="aj-leyenda">Leyenda legal (membrete de la rescisión)</label><textarea id="aj-leyenda" class="leyenda">${esc(e.leyenda || '')}</textarea></div></div>
+    <span class="hint">Lo que quede vacío sale en los documentos como línea para completar a mano. El logo de cada empresa es el de la marca; para cambiarlo, pedíselo a The DOM Studio Web.</span></div>
+    <div class="card"><div class="card-title"><span><span class="dot"></span>Sucursales</span></div><textarea id="aj-suc" placeholder="Una por línea">${esc(ajustes().sucursales.join('\n'))}</textarea><span class="hint">Una por línea. Forman parte del nombre del legajo.</span></div>
+    <button class="btn" id="aj-guardar" style="margin-top:14px">Guardar ajustes</button>`;
+  $('aj-emp').onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return; ajEmp = b.dataset.v; pintarAjustes(); };
+  $('aj-guardar').onclick = async () => {
+    const emp = {}; CAMPOS_AJ.forEach(([k]) => { emp[k] = $('aj-' + k).value.trim(); }); emp.leyenda = $('aj-leyenda').value.trim();
+    const sucursales = $('aj-suc').value.split('\n').map(s => s.trim()).filter(Boolean);
+    try {
+      const r = await post({ action: 'gestoria_ajustes', ajustes: { empresas: { [ajEmp]: emp }, sucursales } });
+      if (r.error === 'sesion_vencida') return vencida();
+      if (!r.ok) throw new Error(r.error);
+      if (!D) D = { operaciones: [], edita: true, usuario: { nombre: user.nombre, rol: user.rol } }; D.ajustes = r.ajustes; store.set('hd_gestoria', D); X5.toast('Ajustes guardados ✓', 'ok'); pintarAjustes();
+    } catch (e) { X5.toast(ERR[e.message] || 'No se pudieron guardar.', 'bad'); }
+  };
+}
+
+/* Arranque: al final, cuando todas las funciones y constantes ya existen */
+estado(D ? 'actualizando…' : 'conectando…');
+if (user.rol === 'Gestoría') $('volver').href = 'index.html';
+if (DEMO) {
+  $('volver').hidden = true;
+  const ban = document.createElement('div');
+  ban.style.cssText = 'margin:10px 16px 0;padding:12px 14px;border-radius:14px;background:var(--x5-soft);border:1px solid color-mix(in srgb,var(--x5) 40%,transparent);font-size:.84rem;line-height:1.45';
+  ban.innerHTML = '<b>Ejemplo de Firma DOM.</b> Es una entrega de muestra: no se conecta al sistema, no se guarda nada y no se manda ningún mail. Tocá <b>Firmar en pantalla</b> y seguí los pasos. Las fotos se pueden sacar con cualquier cosa; el código del ejemplo es <b>123456</b>.';
+  $('top').after(ban);
+  const abrir = setInterval(() => { if (D && D.operaciones && D.operaciones.length) { clearInterval(abrir); actual = D.operaciones[0]; seleccion = null; pintarOperacion(); vista('v-op'); } }, 200);
+}
+refrescar();
+cargar(false);
+})();
+</script>
+<script src="x5-nav.js"></script>
+</body>
+</html>

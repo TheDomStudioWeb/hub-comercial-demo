@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="marca.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#161618">
+<title>Armador de Plan · Tu Agencia</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="x5-theme.css">
+<style>
+  .opts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .opts button { flex: 1 1 auto; min-width: 0; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text);
+    border-radius: 12px; padding: 10px 12px; font: 600 .82rem var(--font); cursor: pointer; }
+  .opts button.on { background: var(--x5-soft); border-color: var(--x5); color: var(--x5-text); }
+  .opts.multi button.on::before { content: '✓ '; }
+
+  .poder { text-align: center; padding: 22px 16px; background: linear-gradient(150deg, color-mix(in srgb, var(--x5) 18%, transparent), color-mix(in srgb, var(--x5) 3%, transparent) 65%), var(--surface); border: 1px solid color-mix(in srgb, var(--x5) 45%, transparent); }
+  .poder .k { font-size: .7rem; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .poder .v { font-size: 2.3rem; font-weight: 800; letter-spacing: -1px; margin: 4px 0 2px; }
+  .poder .s { font-size: .78rem; color: var(--muted); line-height: 1.45; }
+
+  .sis { display: grid; gap: 10px; }
+  .s-card { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--surface-2); cursor: pointer; text-align: left; color: var(--text); font: inherit; width: 100%; }
+  .s-card.sel { border-color: var(--x5); box-shadow: 0 0 0 1px var(--x5) inset; }
+  .s-card.off { opacity: .5; cursor: default; }
+  .s-card .t { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; }
+  .s-card .d { font-size: .78rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  .s-card .d b { color: var(--text); font-weight: 600; }
+  .s-card .p { font-size: 1.1rem; font-weight: 800; white-space: nowrap; }
+
+  .desg { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: .82rem; }
+  .desg span { color: var(--muted); }
+  .desg b { text-align: right; font-weight: 600; }
+  .desg .tot { border-top: 1px solid var(--line-strong); padding-top: 8px; margin-top: 2px; }
+  .desg .tot span, .desg .tot b { color: var(--text); font-weight: 800; }
+
+  .cats { width: 100%; border-collapse: collapse; font-size: .76rem; }
+  .cats th { color: var(--muted); font-weight: 600; text-align: right; padding: 6px 4px; font-size: .68rem; }
+  .cats th:first-child, .cats td:first-child { text-align: left; }
+  .cats td { padding: 8px 4px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+  .cats tr.pref td:first-child { color: var(--x5-text); font-weight: 700; }
+  .cats .si { color: var(--ok); font-weight: 700; }
+  .cats .no { color: var(--faint); }
+
+  .canasta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 620px) { .canasta { grid-template-columns: repeat(3, 1fr); } }
+  .u { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface-2); }
+  .u .f { aspect-ratio: 4/3; background: var(--surface-3); display: grid; place-items: center; color: var(--faint); font-size: .7rem; }
+  .u .f img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .u .i { padding: 9px 10px 11px; }
+  .u .n { font-size: .8rem; font-weight: 700; line-height: 1.25; }
+  .u .m { font-size: .7rem; color: var(--muted); margin-top: 2px; }
+  .u .pr { font-size: .9rem; font-weight: 800; margin-top: 5px; }
+
+  details.cfg summary { cursor: pointer; font-weight: 700; font-size: .85rem; list-style: none; }
+  details.cfg summary::-webkit-details-marker { display: none; }
+  details.cfg summary::after { content: ' ⌄'; color: var(--muted); }
+  details.cfg .row { margin-top: 10px; }
+  .aviso { font-size: .72rem; color: var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 8px 10px; margin-top: 10px; line-height: 1.45; }
+  .acciones { display: grid; gap: 8px; }
+  .modo { display: flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 4px; margin-bottom: 14px; }
+  .g-prog { display: flex; gap: 5px; margin-bottom: 14px; }
+  .g-prog i { flex: 1; height: 4px; border-radius: 3px; background: var(--surface-3); }
+  .g-prog i.ok { background: var(--x5); } .g-prog i.act { background: var(--x5-text); }
+  .g-paso { font-size: .7rem; color: var(--muted); letter-spacing: 1.4px; text-transform: uppercase; font-weight: 700; }
+  .g-preg { font-size: 1.15rem; font-weight: 800; line-height: 1.35; margin: 6px 0 4px; }
+  .g-decir { font-size: .82rem; color: var(--muted); line-height: 1.5; margin-bottom: 12px; font-style: italic; }
+  .g-ctrl { display: grid; gap: 8px; margin-bottom: 14px; }
+  .g-ctrl .opts button { padding: 14px 12px; font-size: .9rem; }
+  .g-ctrl .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .g-ctrl .chips button { border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 7px 12px; font: 600 .78rem var(--font); cursor: pointer; }
+  .g-nav { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+  .g-nav .btn { width: auto; }
+  .g-copy { margin-top: 10px; }
+  .foot { margin-top: 26px; text-align: center; font-size: .7rem; color: var(--faint); line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<header class="x5-top">
+  <a class="x5-back" href="index.html" aria-label="Volver al Hub"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a>
+  <img class="logo logo-mini" src="brand/x5-logo-blanco.png" alt="Tu Agencia">
+  <div><h1>Armador de Plan</h1><div class="sub">Calificación, sistema y monto disponible</div></div>
+</header>
+
+<main class="x5-wrap">
+
+  <div class="modo seg" role="tablist" aria-label="Modo de carga">
+    <button data-m="form" class="on">Formulario</button><button data-m="guia">Guiado</button>
+  </div>
+
+  <section class="card" id="guia" hidden></section>
+
+  <section class="card" id="form-card">
+    <div class="card-title"><span><span class="dot"></span>Datos del cliente</span></div>
+    <div class="field"><label for="cliente">Nombre (opcional)</label><input id="cliente" autocomplete="off" placeholder="Para el resumen"></div>
+
+    <div class="field"><label>¿Qué busca?</label>
+      <div class="opts" id="o-tipo"><button data-v="auto" class="on">Auto o camioneta</button><button data-v="moto">Moto</button></div></div>
+
+    <div class="field"><label>¿Para qué lo quiere?</label>
+      <div class="opts multi" id="o-uso"><button data-v="trabajo">Trabajo</button><button data-v="familia">Familia</button><button data-v="ciudad">Ciudad</button><button data-v="ruta">Ruta o campo</button></div></div>
+
+    <div class="row">
+      <div class="field"><label for="usado">Usado que entrega</label><div class="money"><input id="usado" inputmode="numeric" placeholder="0"></div><span class="hint">Valor estimado. 0 si no tiene.</span></div>
+      <div class="field"><label for="efectivo">Efectivo disponible</label><div class="money"><input id="efectivo" inputmode="numeric" placeholder="0"></div></div>
+    </div>
+
+    <div class="field"><label for="cuota">¿Cuánto puede pagar por mes?</label><div class="money"><input id="cuota" inputmode="numeric" placeholder="200.000"></div>
+      <span class="hint">Lo que destina al plan por mes.</span></div>
+
+    <div class="field"><label>Anticipos por mes</label>
+      <div class="opts" id="o-ritmo"><button data-v="1" class="on">1 por mes</button><button data-v="2">2 juntos</button></div>
+      <span class="hint">Normal: 1 por mes. «2 juntos» paga dos anticipos del mismo plan por mes y llega antes a negociar.</span></div>
+
+    <div class="field" style="margin-bottom:0"><label>¿Para cuándo lo necesita?</label>
+      <div class="opts" id="o-urg"><button data-v="ya">Urgente (menos de 1 mes)</button><button data-v="medio" class="on">1 a 5 meses</button><button data-v="tiempo">Tiene tiempo</button></div></div>
+  </section>
+
+  <div id="salida"></div>
+
+  <section class="card" id="crm-box" hidden>
+    <div class="card-title"><span><span class="dot"></span>Guardar en el CRM</span><span class="muted" id="crm-quien" style="font-size:.7rem;text-transform:none;letter-spacing:0"></span></div>
+    <div id="crm-form">
+      <div class="row">
+        <div class="field"><label for="crm-tel">Teléfono</label><input id="crm-tel" type="tel" inputmode="tel" placeholder="261xxxxxxx" autocomplete="off"></div>
+        <div class="field"><label for="crm-origen">Origen</label><select id="crm-origen"><option value="">Origen…</option><option>Meta Ads</option><option>Web Tu Agencia</option><option>Referido</option><option>Redes Asesor</option><option>Salón / Espontáneo</option></select></div>
+      </div>
+      <div class="field"><label>Próximo paso</label>
+        <div class="opts" id="o-paso"><button data-v="esperando_horario" class="on">Esperando horario</button><button data-v="en_seguimiento">Seguimiento</button><button data-v="entrevista_pactada">Entrevista pactada</button></div>
+        <span class="hint">«Esperando horario»: se le mandó el mensaje de calificación. El CRM avisa cuándo toca cada recordatorio.</span></div>
+      <button class="btn btn-x5" id="b-crm" style="background:var(--x5);color:var(--on-accent, #fff)">Guardar como lead calificado</button>
+      <span class="hint">Queda en tu lista de leads con el sistema y el monto disponible. Sin señal, se envía solo cuando vuelva.</span>
+    </div>
+    <div id="crm-login" hidden class="muted" style="font-size:.84rem">Para guardar, primero ingresá al <a href="crm.html" style="color:var(--x5-text)">Mini CRM</a> con tu usuario en este teléfono.</div>
+  </section>
+
+  <section class="card">
+    <details class="cfg">
+      <summary>Parámetros de los planes</summary>
+      <div class="row">
+        <div class="field"><label for="p10min">Anticipo mínimo</label><div class="money"><input id="p10min" inputmode="numeric"></div></div>
+        <div class="field"><label for="cuotaMax">Anticipo máximo por contrato</label><div class="money"><input id="cuotaMax" inputmode="numeric"></div><span class="hint">Si paga más, se hacen 2 contratos o más.</span></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="p5min">5 anticipos: anticipo desde</label><div class="money"><input id="p5min" inputmode="numeric"></div><span class="hint">Y capital por encima del mínimo de abajo.</span></div>
+        <div class="field"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="cap5">5 anticipos: capital desde</label><div class="money"><input id="cap5" inputmode="numeric"></div><span class="hint">Por debajo va a 10 anticipos.</span></div>
+        <div class="field"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="progCap">Programado: capital desde</label><div class="money"><input id="progCap" inputmode="numeric"></div></div>
+        <div class="field"><label for="progContrato">valor de contrato desde</label><div class="money"><input id="progContrato" inputmode="numeric"></div><span class="hint">Los 5 anticipos juntos. Plan especial: puede quedar fuera del vector.</span></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="admision">Gastos de admisión % del valor del bien</label><input id="admision" type="number" inputmode="decimal" step="0.5"><span class="hint">Según contrato (cláusula 2.ª c). Se descuentan por dentro: no se muestran.</span></div>
+        <div class="field"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="intUsado">Integración mínima usados y motos %</label><input id="intUsado" type="number" inputmode="decimal" step="1"><span class="hint">Contrato, cláusula 3.ª a.1. 50% = hasta el doble.</span></div>
+        <div class="field"><label for="int0km">Integración mínima 0 km %</label><input id="int0km" type="number" inputmode="decimal" step="1"><span class="hint">35% = hasta 2,85 veces lo integrado.</span></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="intMoto">Motos: integración para retirar %</label><input id="intMoto" type="number" inputmode="decimal" step="1"><span class="hint">60% del valor de la moto integrado; se financia hasta el 40%. Retiro siempre desde el anticipo 10.</span></div>
+        <div class="field"><label for="motoMin">Motos: mínimo para negociar</label><div class="money"><input id="motoMin" inputmode="numeric"></div><span class="hint">Entre anticipos y capital, sin gastos de admisión.</span></div>
+      </div>
+      <div class="field"><label for="vector">Vector de anticipos (anticipo y sellado, uno por renglón)</label>
+        <textarea id="vector" rows="7" style="font-family:ui-monospace,monospace;font-size:.8rem"></textarea>
+        <span class="hint">Solo se ofrecen estos valores de anticipo. Los pagos 1 y 2 llevan el sellado sumado. Se puede pegar desde la lista de precios.</span></div>
+      <div class="reglas-eq">
+        <p class="hint" id="rg-estado">Estos valores se guardan en este teléfono.</p>
+        <div class="row"><button type="button" class="btn btn-ghost" id="rg-usar">Volver a las reglas del equipo</button><button type="button" class="btn" id="rg-guardar" hidden>Guardar para todo el equipo</button></div>
+      </div>
+      <div class="aviso">Uso interno. El monto disponible ya descuenta los gastos de admisión; en pantalla y en los mensajes solo aparece el monto final.</div>
+    </details>
+  </section>
+
+  <footer class="foot">Herramienta interna · Tu Agencia<br>Desarrollado por <span class="dom-sign">The DOM Studio Web</span> · thedomstudioweb.github.io</footer>
+</main>
+
+<script src="x5-core.js"></script>
+<script src="x5-datos.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const esc = X5.esc, M = X5.money, MS = X5.moneyShort;
+  const r100k = (n) => Math.round(n / 1e5) * 1e5;
+  const num = (el) => +String(el.value).replace(/\D/g, '') || 0;
+  const fmt = (el) => { const n = num(el); el.value = n ? n.toLocaleString('es-AR') : ''; };
+  const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+  // ── Parámetros (editables y guardados en el teléfono) ──
+  const DEF = { p10min: 90000, cuotaMax: 700000, p5min: 350000, cap5: 6000000, progCap: 10000000, progContrato: 3500000, admision: 4, intUsado: 50, int0km: 35, intMoto: 60, motoMin: 2000000,
+    vector: '90000 40000\n130000 50000\n200000 50000\n250000 50000\n300000 55000\n350000 55000\n400000 65000\n450000 65000\n500000 65000\n550000 65000\n600000 100000\n700000 150000' };
+  const MONEY_P = ['p10min', 'cuotaMax', 'p5min', 'cap5', 'progCap', 'progContrato', 'motoMin'];
+  Object.keys(DEF).forEach(k => {
+    const v = lsGet('hd_armador.' + k) ?? DEF[k];
+    $(k).value = MONEY_P.includes(k) ? (+v).toLocaleString('es-AR') : v;
+  });
+  // Reglas del equipo: las define gerencia y llegan desde Apps Script (un cambio llega a todos). DEF son los valores de base.
+  // Cada teléfono puede cambiarlas para sí (se guarda acá); «Volver a las reglas del equipo» borra esos cambios.
+  let EQUIPO = null;
+  const valorDe = (k) => lsGet('hd_armador.' + k) ?? (EQUIPO && EQUIPO[k] != null ? EQUIPO[k] : DEF[k]);
+  const ponerValores = () => Object.keys(DEF).forEach(k => { const v = valorDe(k); $(k).value = MONEY_P.includes(k) ? (+v).toLocaleString('es-AR') : v; });
+  const leerValores = () => { const o = {}; Object.keys(DEF).forEach(k => { o[k] = MONEY_P.includes(k) ? num($(k)) : String($(k).value).trim(); }); return o; };
+  const propios = () => Object.keys(DEF).some(k => lsGet('hd_armador.' + k) != null);
+  function pintarReglas() {
+    const s = (() => { try { return JSON.parse(localStorage.getItem('hd_session') || 'null'); } catch (e) { return null; } })();
+    $('rg-guardar').hidden = !(s && s.user && s.user.rol === 'Gerente Comercial');
+    $('rg-estado').textContent = propios() ? 'Estás usando valores propios de este teléfono.' : EQUIPO ? 'Estás usando las reglas del equipo.' : 'Estos valores se guardan en este teléfono.';
+  }
+  X5Datos.reglasArmador().then(R => { if (R) { EQUIPO = R; ponerValores(); calcular(); } pintarReglas(); });
+  $('rg-usar').onclick = () => { Object.keys(DEF).forEach(k => { try { localStorage.removeItem('hd_armador.' + k); } catch (e) {} }); ponerValores(); calcular(); pintarReglas(); X5.toast('Reglas del equipo aplicadas', 'ok'); };
+  $('rg-guardar').onclick = async (e) => {
+    const b = e.target; b.disabled = true;
+    try { const v = leerValores(); await X5Datos.guardarReglasArmador(v); EQUIPO = v; Object.keys(DEF).forEach(k => { try { localStorage.removeItem('hd_armador.' + k); } catch (x) {} }); pintarReglas(); X5.toast('Guardado: todo el equipo usa estos valores', 'ok', 3500); }
+    catch (x) { X5.toast(/sin_permiso/.test(x.message) ? 'Solo gerencia puede cambiar las reglas del equipo.' : 'No se pudo guardar. Revisá la conexión.', 'bad', 3500); }
+    finally { b.disabled = false; }
+  };
+  // Vector de cuotas: cada renglón «adelanto sellado» (acepta $, puntos y texto en el medio, como la lista de precios)
+  function leerVector(txt) {
+    return String(txt).split(/\n/).map(l => (l.match(/\$?\s?\d[\d.]{3,}/g) || []).map(x => +x.replace(/\D/g, '')).filter(n => n >= 10000))
+      .filter(n => n.length).map(n => ({ cuota: n[0], sellado: n[1] || 0 })).sort((a, b) => a.cuota - b.cuota);
+  }
+  const P = () => ({
+    p10min: num($('p10min')), cuotaMax: num($('cuotaMax')), p5min: num($('p5min')),
+    cap5: num($('cap5')), progCap: num($('progCap')), progContrato: num($('progContrato')),
+    ga: (+$('admision').value || 0) / 100, iu: (+$('intUsado').value || 50) / 100, i0: (+$('int0km').value || 35) / 100, im: (+$('intMoto').value || 60) / 100, motoMin: num($('motoMin')) || 2000000,
+    vector: leerVector($('vector').value),
+  });
+
+  // ── Opciones (botones) ──
+  const sel = { tipo: 'auto', urg: 'medio', ritmo: '1', uso: new Set() };
+  const bindOpts = (id, key, multi) => $(id).addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (multi) { sel.uso.has(b.dataset.v) ? sel.uso.delete(b.dataset.v) : sel.uso.add(b.dataset.v); b.classList.toggle('on'); }
+    else { sel[key] = b.dataset.v; [...$(id).children].forEach(x => x.classList.toggle('on', x === b)); }
+    elegido = null; calcular();
+  });
+  sel.paso = 'esperando_horario';
+  $('o-paso').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; sel.paso = b.dataset.v; [...$('o-paso').children].forEach(x => x.classList.toggle('on', x === b)); });
+  bindOpts('o-tipo', 'tipo'); bindOpts('o-ritmo', 'ritmo'); bindOpts('o-urg', 'urg'); bindOpts('o-uso', 'uso', true);
+
+  // ── Monto total disponible ──
+  // Contrato: para negociar hay que integrar al menos el 35% del precio (0 km) o el 50% (usados y motos) — cláusula 3.ª a.1.
+  // Lo integrado = adelantos − gastos de admisión (4% del valor del bien, cláusula 2.ª c) + capital.
+  // Valor máximo T: adelantos + capital − ga·T = i·T  →  T = (adelantos + capital) / (i + ga).
+  // Los gastos no se muestran en pantalla ni en los mensajes: solo el monto final.
+  const tope = (bruto, capital, i, p) => r100k((bruto + capital) / (i + p.ga));
+  const disponible = (bruto, capital, p) => tope(bruto, capital, p.iu, p);
+  const disponible0 = (bruto, capital, p) => sel.tipo === 'moto' ? null : tope(bruto, capital, p.i0, p);
+
+  // ── Sistemas ──
+  // Plan por cuotas (10 o 5 adelantos): 1 o 2 cuotas por mes del mismo plan. Si la cuota supera el máximo, se hacen 2 contratos del mismo monto.
+  // Un solo contrato del valor que puede pagar; 2 contratos o más solo si supera la cuota máxima del vector.
+  // Lo que define 5 o 10 adelantos es el capital (anexo de cuota 5), no el valor de la cuota.
+  function planCuotas(id, nombre, n, min, max, mes, K, p, urg) {
+    if (mes < min) return { id, nombre, n, ok: false, motivo: `Necesita un anticipo de al menos ${M(min)}` };
+    const ritmo = sel.ritmo === '2' && mes / 2 >= min ? 2 : 1;
+    let objetivo = mes / ritmo;
+    const contratos = objetivo > max ? Math.ceil(objetivo / max) : 1;
+    objetivo = objetivo / contratos;
+    // Se toma el valor del vector más alto que entre en lo que puede pagar, dentro del rango
+    const v = p.vector.filter(x => x.cuota >= min && x.cuota <= max && x.cuota <= objetivo).pop();
+    if (!v) return { id, nombre, n, ok: false, motivo: `No hay valor de anticipo del vector entre ${M(min)} y ${M(Math.min(max, objetivo))}` };
+    const cuota = v.cuota, sellado = v.sellado;
+    const bruto = n * cuota * contratos;
+    const meses = n / ritmo;
+    return { id, nombre, n, ok: true, ritmo, contratos, cuota, sellado, bruto, capital: K, meses,
+      poder: disponible(bruto, K, p), poder0: disponible0(bruto, K, p),
+      plazo: meses <= 2.5 ? '45 a 60 días' : `${Math.ceil(meses)} meses`,
+      detalle: `${n} anticipos de ${M(cuota)}${contratos > 1 ? ` en ${contratos} contratos iguales` : ''} · ${ritmo === 2 ? '2 anticipos por mes' : '1 anticipo por mes'}`
+        + (sellado ? ` · pagos 1 y 2: ${M(cuota + sellado)}${contratos > 1 ? ' c/u' : ''} (con sellado)` : '') };
+  }
+  // Entrega programada (plan especial): capital alto y contrato de 5 adelantos (1.º como seña + 4 juntos) desde el valor mínimo.
+  // Se arma con el contrato más bajo válido. Se paga con el efectivo y, si no alcanza, con lo que pone por fuera ese mes.
+  function programado(usado, efectivo, mes, p) {
+    const K = usado + efectivo, base = { id: 'prog', nombre: 'Entrega programada', n: 5 };
+    if (sel.tipo === 'moto') return { ...base, ok: false, motivo: 'Solo autos y camionetas' };
+    if (K < p.progCap) return { ...base, ok: false, motivo: `Necesita capital de al menos ${M(p.progCap)}` };
+    const enVector = p.vector.find(x => x.cuota * 5 >= p.progContrato);
+    const cuota = enVector ? enVector.cuota : Math.ceil(p.progContrato / 5 / 1e4) * 1e4, bruto = cuota * 5;
+    if (efectivo + mes < bruto) return { ...base, ok: false, motivo: `Necesita poder pagar el contrato de ${M(bruto)} (efectivo + lo que paga por mes)` };
+    const delCapital = Math.min(efectivo, bruto), resto = K - delCapital;
+    return { ...base, ok: true, ritmo: 5, contratos: 1, cuota, bruto, capital: resto, delCapital, meses: .8,
+      poder: disponible(bruto, resto, p), poder0: disponible0(bruto, resto, p), plazo: '20 a 25 días',
+      detalle: `Contrato de ${M(bruto)}: 1.º anticipo de ${M(cuota)} como seña + 4 juntos (${M(cuota * 4)})` };
+  }
+
+  function recomendar(L) {
+    const ok = L.filter(s => s.ok);
+    if (!ok.length) return null;
+    const by = (id) => ok.find(s => s.id === id);
+    if (sel.urg === 'ya') return by('prog') || by('p5') || by('p10');
+    if (sel.urg === 'medio') return by('p5') || by('prog') || by('p10');
+    return ok.reduce((a, b) => b.poder > a.poder ? b : a);
+  }
+
+  // ── Datos de referencia: guía por categoría y stock del Radar ──
+  let BASE = null, STOCK = null;
+  fetch('radar/data/simulador-base.json', { cache: 'no-store' }).then(r => r.json()).then(d => { BASE = d; calcular(); }).catch(() => {});
+  X5Datos.json('radar/data/stock.json').then(d => { STOCK = d; calcular(); }).catch(() => {});
+
+  // Precio Tu Agencia con la misma regla del Radar (lee sus parámetros si están guardados en este teléfono)
+  function precioX5(a) {
+    const rp = (k, d) => { const v = lsGet('hd_radar.' + k); return v != null && v !== '' ? +v : d; };
+    const usd = rp('usd', 1540), pct = rp('pct', 20) / 100, corte = rp('corte', 30000000), pb = rp('pbajo', 20) / 100, pa = rp('palto', 10) / 100;
+    const costo = a.precio == null ? null : (a.moneda === 'USD' ? a.precio * usd : a.precio);
+    const ref = a.guia ? (a.guia.mejor?.valor ?? a.guia.med) : null;
+    const cero = a.anio >= new Date().getFullYear();
+    const g = ref != null ? r100k(cero ? ref : ref * (1 + pct)) : null;
+    const ag = costo != null ? r100k(costo * (1 + (costo < corte ? pb : pa))) : null;
+    return g == null ? ag : ag == null ? g : Math.max(g, ag);
+  }
+
+  // ── Validación contra el vehículo más económico ──
+  // Si el monto no llega al usado más barato del Radar, se calcula desde qué cuota llega (misma regla del contrato).
+  // Si el monto 0 km no llega al 0 km más barato, no se informa 0 km.
+  const MAX_CUOTA = 84;
+  function minimos() {
+    let usado = null, cero = null;
+    const anio = new Date().getFullYear();
+    (STOCK?.autos || []).forEach(a => {
+      const x = precioX5(a); if (!x) return;
+      if (a.anio >= anio) cero = cero == null ? x : Math.min(cero, x);
+      else usado = usado == null ? x : Math.min(usado, x);
+    });
+    Object.values(BASE?.base || {}).forEach(c => { if (c?.['0km']) cero = cero == null ? c['0km'] : Math.min(cero, c['0km']); });
+    return { usado, cero };
+  }
+  function ajustarAlMinimo(L, p) {
+    const m = minimos();
+    L.filter(x => x.ok).forEach(x => {
+      x.minU = m.usado;
+      if (m.usado && x.poder < m.usado && x.id !== 'prog') {
+        const porCuota = x.cuota * x.contratos;
+        const k = Math.max(x.n + 1, Math.ceil(((p.iu + p.ga) * m.usado - x.capital) / porCuota));
+        if (k > MAX_CUOTA) { x.noLlega = true; x.poder0 = null; return; }
+        x.k = k; x.meses = k / x.ritmo;
+        x.poder = tope(k * porCuota, x.capital, p.iu, p);
+        x.poder0 = sel.tipo === 'moto' ? null : tope(k * porCuota, x.capital, p.i0, p);
+        x.plazo = `el anticipo ${k} (${Math.ceil(x.meses)} meses)`;
+        x.nombre = 'Plan de financiación Tu Agencia';
+        x.detalle = `Anticipo de ${M(x.cuota)}${x.contratos > 1 ? ` en ${x.contratos} contratos iguales` : ''} · ${x.ritmo === 2 ? '2 anticipos por mes' : '1 anticipo por mes'}`
+          + (x.sellado ? ` · pagos 1 y 2: ${M(x.cuota + x.sellado)}${x.contratos > 1 ? ' c/u' : ''} (con sellado)` : '');
+      }
+      if (x.poder0 && (!m.cero || x.poder0 < m.cero)) x.poder0 = null; // 0 km: solo si llega al más económico
+    });
+  }
+
+  // ── Motos: valores de referencia (promedio de mercado). El catálogo de motos aún no está cargado ──
+  const MOTOS = [['110 cc', 2000000, 3500000], ['125 cc', 3000000, 4500000], ['150 cc', 3000000, 4000000], ['200 cc o más', 4500000, null]];
+  // Motos: retiro siempre desde la cuota 10; se integra el 60% del valor (se financia hasta el 40%) y se necesita un mínimo
+  // absoluto de $2.000.000 entre cuotas y capital (sin gastos de admisión). Los gastos se descuentan por dentro, como en vehículos.
+  function ajustarMoto(L, p) {
+    L.filter(x => x.ok).forEach(x => {
+      const porCuota = x.cuota * x.contratos;
+      const k = Math.max(10, Math.ceil((p.motoMin - x.capital) / porCuota));
+      x.poder0 = null; x.moto = true;
+      if (k > MAX_CUOTA) { x.noLlega = true; return; }
+      x.k = k; x.meses = k / x.ritmo; x.integrado = k * porCuota + x.capital;
+      x.poder = tope(k * porCuota, x.capital, p.im, p);
+      x.plazo = `el anticipo ${k} (${Math.ceil(x.meses)} meses)`;
+      x.nombre = 'Plan de financiación Tu Agencia';
+      x.detalle = `Anticipo de ${M(x.cuota)}${x.contratos > 1 ? ` en ${x.contratos} contratos iguales` : ''} · ${x.ritmo === 2 ? '2 anticipos por mes' : '1 anticipo por mes'}`
+        + (x.sellado ? ` · pagos 1 y 2: ${M(x.cuota + x.sellado)}${x.contratos > 1 ? ' c/u' : ''} (con sellado)` : '');
+    });
+  }
+
+  const CATS = { pequeno: 'Auto chico', familiar: 'Familiar / sedán', utilitario: 'Utilitario', suv: 'SUV', camioneta: 'Camioneta' };
+  const USO_CATS = { trabajo: ['utilitario', 'camioneta'], familia: ['familiar', 'suv'], ciudad: ['pequeno'], ruta: ['camioneta', 'suv'] };
+  const RANGOS = [['2010_2015', '2010-15'], ['2015_2020', '2015-20'], ['2020_2025', '2020-25'], ['0km', '0 km']];
+
+  let elegido = null, ultimo = null;
+
+  function calcular() {
+    const p = P(), usado = num($('usado')), efectivo = num($('efectivo')), mes = num($('cuota')), K = usado + efectivo;
+    if (!mes) { $('crm-box').hidden = true; $('salida').innerHTML = '<section class="card"><div class="empty muted" style="text-align:center;padding:12px;font-size:.85rem">Cargá cuánto puede pagar por mes para ver el sistema y el monto disponible.</div></section>'; ultimo = null; return; }
+
+    const L = [planCuotas('p10', '10 anticipos', 10, p.p10min, p.cuotaMax, mes, K, p, sel.urg)];
+    if (sel.tipo === 'moto') L.push({ id: 'p5', nombre: '5 anticipos', n: 5, ok: false, motivo: 'Para motos solo hay plan de 10 anticipos' }, { id: 'prog', nombre: 'Entrega programada', n: 5, ok: false, motivo: 'Solo autos y camionetas' });
+    else L.push(K > p.cap5 ? planCuotas('p5', '5 anticipos', 5, p.p5min, p.cuotaMax, mes, K, p, sel.urg)
+      : { id: 'p5', nombre: '5 anticipos', n: 5, ok: false, motivo: `Necesita capital de más de ${M(p.cap5)}` }, programado(usado, efectivo, mes, p));
+
+    if (sel.tipo === 'moto') ajustarMoto(L, p); else ajustarAlMinimo(L, p);
+    const rec = recomendar(L);
+    const s = L.find(x => x.id === elegido && x.ok) || rec;
+    ultimo = s ? { s, rec, K, usado, efectivo, mes } : null;
+
+    let h = '';
+    if (s) {
+      h += `<section class="card poder"><div class="k">Monto total disponible</div><div class="v num">${M(s.poder)}</div>
+        ${s.poder0 ? `<div class="s" style="margin-bottom:6px">en usados · <b style="color:var(--text)">hasta ${M(s.poder0)} en 0 km</b></div>` : ''}
+        <div class="s">${s.noLlega && s.moto ? `Con este anticipo no llega al mínimo de ${M(p.motoMin)} para negociar una moto en un plazo razonable. Conviene subir el anticipo o sumar capital.`
+          : s.noLlega ? `Con este anticipo no llega al usado más económico (${M(s.minU)}) en un plazo razonable. Conviene subir el anticipo o sumar capital.`
+          : s.k ? `Su plan permite retirar a partir del <b>anticipo ${s.k}</b> (unos ${Math.ceil(s.meses)} meses), con anticipo de <b>${M(s.cuota)}</b>${s.contratos > 1 ? ` en ${s.contratos} contratos` : ''}.`
+          : `Con <b>${esc(s.nombre)}</b> negocia desde <b>${s.plazo}</b>.`}<br>Papeles aparte. Sujeto a aprobación crediticia.</div>
+        ${s.k ? `<div class="aviso" style="text-align:left;font-size:.78rem;margin-top:12px">💡 <b>¿Lo quiere antes?</b> Puede subir el valor del anticipo o sumar capital cuando quiera (ahorros, un usado, un aguinaldo) y así adelantar la entrega a un anticipo anterior.</div>` : ''}</section>`;
+    } else {
+      h += `<section class="card"><div class="card-title"><span><span class="dot"></span>Sin sistema posible</span></div><div class="muted" style="font-size:.85rem">Con ${M(mes)} por mes no llega al anticipo mínimo (${M(p.p10min)}). Revisar si puede sumar algo más por mes.</div></section>`;
+    }
+
+    h += `<section class="card"><div class="card-title"><span><span class="dot"></span>Sistemas</span><span class="muted" style="font-size:.7rem;text-transform:none;letter-spacing:0">tocá para comparar</span></div><div class="sis">` +
+      L.map(x => x.ok
+        ? `<button class="s-card${s && x.id === s.id ? ' sel' : ''}" data-id="${x.id}"><div class="t"><span>${esc(x.nombre)} ${rec && x.id === rec.id ? '<span class="chip x5">Recomendado</span>' : ''}</span><span class="p num">${MS(x.poder)}${x.poder0 ? `<small style="display:block;font-size:.66rem;color:var(--muted);font-weight:600;text-align:right">0 km ${MS(x.poder0)}</small>` : ''}</span></div>
+            <div class="d">${esc(x.detalle)}<br>${x.noLlega ? `<b style="color:var(--warn)">${x.moto ? 'No llega al mínimo para motos' : 'No llega al usado más económico'}</b>` : x.k ? `Retira desde <b>${x.plazo}</b>` : `Negocia desde <b>${x.plazo}</b>`}</div></button>`
+        : `<div class="s-card off"><div class="t"><span>${esc(x.nombre)}</span><span class="chip">No aplica</span></div><div class="d">${esc(x.motivo)}</div></div>`).join('') + '</div></section>';
+
+    if (s) {
+      h += `<section class="card"><div class="card-title"><span><span class="dot"></span>Cómo se arma</span></div><div class="desg">
+        <span>${s.k ? 'Anticipos pagos al retirar' : 'Anticipos del plan'}</span><b class="num">${s.contratos > 1 ? s.contratos + ' × ' : ''}${s.k || s.n} × ${M(s.cuota)}</b>
+        <span>Capital que aporta${s.id === 'prog' && s.delCapital ? ' (además de los anticipos)' : ''}</span><b class="num">${M(s.capital)}</b>
+        <span class="tot">Disponible en ${sel.tipo === 'moto' ? 'motos' : 'usados'}</span><b class="tot num">${M(s.poder)}</b>
+        ${s.poder0 ? `<span class="tot" style="border:0;padding-top:0">Disponible en 0 km</span><b class="tot num" style="border:0;padding-top:0">${M(s.poder0)}</b>` : ''}</div></section>`;
+      h += canasta(s.poder, s.poder0);
+      h += `<section class="card acciones">
+        <button class="btn btn-wsp" id="b-calif"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>Mensaje de calificación</button>
+        <span class="hint" style="margin-top:-2px">Sin montos ni detalle del plan: busca pactar la llamada o la visita.</span>
+        <button class="btn btn-ghost" id="b-wsp">Mensaje con el detalle del plan</button>
+        <button class="btn btn-ghost" id="b-neg">Copiar cómo se armó (consulta interna)</button></section>`;
+    }
+    $('salida').innerHTML = h;
+    $('crm-box').hidden = !s;
+    document.querySelectorAll('.s-card[data-id]').forEach(b => b.onclick = () => { elegido = b.dataset.id; calcular(); });
+    if (s) { $('b-calif').onclick = mensajeCalificacion; $('b-wsp').onclick = mensajeCliente; $('b-neg').onclick = resumenInterno; }
+  }
+
+  function canasta(poder, poder0) {
+    if (sel.tipo === 'moto') return `<section class="card"><div class="card-title"><span><span class="dot"></span>¿A qué moto llega?</span><span class="muted" style="font-size:.7rem;text-transform:none;letter-spacing:0">referencia de mercado</span></div>
+      <table class="cats"><tr><th>Cilindrada</th><th>Desde</th><th>Hasta</th></tr>` +
+      MOTOS.map(([n, d, h]) => `<tr><td>${n}</td><td class="${d <= poder ? 'si' : 'no'}">${d <= poder ? '✓ ' : ''}${MS(d)}</td><td class="${h && h <= poder ? 'si' : 'no'}">${h ? (h <= poder ? '✓ ' : '') + MS(h) : 'en adelante'}</td></tr>`).join('') +
+      `</table><span class="hint">Valores promedio. El catálogo de motos todavía no está cargado: el asesor arma las opciones hasta ${M(poder)}. Retira integrando el 60% del valor de la moto; el resto se financia.</span></section>`;
+    let h = '';
+    const pref = new Set([...sel.uso].flatMap(u => USO_CATS[u] || []));
+    if (BASE?.base) {
+      const filas = Object.keys(CATS).sort((a, b) => pref.has(b) - pref.has(a));
+      h += `<section class="card"><div class="card-title"><span><span class="dot"></span>¿A qué llega?</span><span class="muted" style="font-size:.7rem;text-transform:none;letter-spacing:0">guía ${esc(BASE.mes || '')} + recargo</span></div>
+        <table class="cats"><tr><th>Categoría</th>${RANGOS.map(r => `<th>${r[1]}</th>`).join('')}</tr>` +
+        filas.map(c => `<tr class="${pref.has(c) ? 'pref' : ''}"><td>${CATS[c]}</td>${RANGOS.map(([k]) => {
+          const v = BASE.base[c]?.[k]; if (!v) return '<td class="no">—</td>';
+          const precio = k === '0km' ? v : v * 1.2, lim = k === '0km' ? poder0 : poder; // usados a guía + 20% (tope usados); 0 km a valor de guía (tope 0 km)
+          return `<td class="${precio <= lim ? 'si' : 'no'}">${precio <= lim ? '✓ ' : ''}${MS(precio)}</td>`; }).join('')}</tr>`).join('') +
+        `</table><span class="hint">Valores de referencia promedio por categoría. En verde, lo que entra en su monto disponible.</span></section>`;
+    }
+    if (STOCK?.autos) {
+      const vistos = new Set();
+      const L = STOCK.autos.map(a => ({ a, x5: precioX5(a) })).filter(x => x.x5 && x.x5 <= poder && x.x5 >= poder * .45)
+        .sort((x, y) => y.x5 - x.x5).filter(({ a }) => { const k = (a.marca + a.modelo).toLowerCase(); if (vistos.has(k)) return false; vistos.add(k); return true; }).slice(0, 6);
+      h += `<section class="card"><div class="card-title"><span><span class="dot"></span>Opciones en stock (Radar)</span><span class="muted" style="font-size:.7rem;text-transform:none;letter-spacing:0">${L.length ? 'hasta ' + MS(poder) : ''}</span></div>` +
+        (L.length ? `<div class="canasta">${L.map(({ a, x5 }) => `<div class="u"><div class="f">${a.fotos?.[0] ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(a.fotos[0])}" alt="${esc(a.modelo)}" onerror="this.remove()">` : 'Sin foto'}</div>
+          <div class="i"><div class="n">${esc(a.marca)} ${esc(a.modelo)} ${a.anio}</div><div class="m">${a.km != null ? a.km.toLocaleString('es-AR') + ' km · ' : ''}${esc(a.caja || '')}</div><div class="pr num">${MS(x5)}</div></div></div>`).join('')}</div>
+          <span class="hint">Distintos modelos dentro de su rango. El detalle completo está en el Radar de Usados.</span>`
+        : '<div class="muted" style="font-size:.82rem">No hay unidades del Radar en este rango hoy.</div>') + '</section>';
+    }
+    return h;
+  }
+
+  const nombre = () => $('cliente').value.trim();
+  // Teléfono en formato WhatsApp Argentina (549 + área + número); vacío si no hay
+  const telWA = (t) => { let d = String(t || '').replace(/\D/g, ''); if (d.startsWith('54')) { d = d.slice(2); if (d.startsWith('9')) d = d.slice(1); } if (d.startsWith('0')) d = d.slice(1); return d.length === 10 ? '549' + d : ''; };
+  const abrirWA = (t) => { const w = telWA($('crm-tel').value); window.open(`https://wa.me/${w}?text=` + encodeURIComponent(t), '_blank', 'noopener'); };
+  // Primer mensaje: buena noticia y una sola pregunta fácil (sin montos para evitar que salga a comparar)
+  function mensajeCalificacion() {
+    const { s } = ultimo; const n = nombre().split(' ')[0];
+    const que = sel.tipo === 'moto' ? 'motos' : sel.uso.has('familia') ? 'vehículos para tu familia' : sel.uso.has('trabajo') ? 'vehículos para tu trabajo' : 'vehículos';
+    const t = [s.noLlega
+        ? `¡Gracias por tu consulta${n ? ', ' + n : ''}! 😊 Con lo que me contaste, armemos juntos la mejor forma de llegar a tu vehículo.`
+        : `¡Buenísimo${n ? ', ' + n : ''}! 🎉 Con lo que me contaste, *calificás para un plan Tu Agencia*: hay opciones de ${que} que se ajustan a lo que podés pagar por mes.`, '',
+      'Para mostrarte los modelos y armarte la propuesta a medida, ¿cuándo te queda cómodo que te contactemos?',
+      '1️⃣ Llamada hoy por la tarde', '2️⃣ Llamada mañana por la mañana', '3️⃣ Visita en tu casa o trabajo', '4️⃣ Pasar por nuestra oficina (Av. Principal 1234, Ciudad)', '',
+      'Respondé con el número y lo agendamos 🙌'].join('\n');
+    abrirWA(t);
+  }
+  function mensajeCliente() {
+    const { s } = ultimo; const n = nombre();
+    const t = [`Hola${n ? ' ' + n : ''}! Te paso lo que charlamos 👇`, '',
+      ...(s.k
+        ? ['📋 *Plan de financiación Tu Agencia*', `Con tu anticipo de ${M(s.cuota)}${s.contratos > 1 ? ` (${s.contratos} contratos)` : ''} podés retirar tu ${sel.tipo === 'moto' ? 'moto' : 'vehículo'} a partir del *anticipo ${s.k}*.`, s.sellado ? `Los pagos 1 y 2 son de ${M(s.cuota + s.sellado)}${s.contratos > 1 ? ' c/u' : ''} (incluyen el sellado).` : '', '']
+        : [`📋 *Plan ${s.nombre}*`, s.detalle, `⏱ Podés negociar tu vehículo desde ${s.plazo}`, '']),
+      s.poder0 ? `🚗 Con lo que tenés y lo que vas pagando, llegás a usados de hasta *${M(s.poder)}* y a 0 km de hasta *${M(s.poder0)}*.`
+        : sel.tipo === 'moto' ? `🛵 Con lo que tenés y lo que vas pagando, llegás a motos de hasta *${M(s.poder)}*. Integrás el 60% y financiamos el resto.`
+        : `🚗 Con lo que tenés y lo que vas pagando, llegás a usados de hasta *${M(s.poder)}*.`,
+      ...(s.k ? ['', '💡 *¿Lo querés antes?* Podés subir el valor de tu anticipo o sumar capital cuando quieras (ahorros, un usado, un aguinaldo) y así adelantar la entrega.', ''] : []),
+      'La opción final la elegís con el asesor según lo que más te convenga.', '',
+      '_Valores estimados. La financiación está sujeta a aprobación crediticia. Papeles aparte._', '', 'Tu Agencia'].join('\n');
+    abrirWA(t);
+  }
+  // Consulta interna del negocio: por si alguien pregunta cómo se armó el plan
+  async function resumenInterno() {
+    const { s, usado, efectivo, mes } = ultimo; const p = P();
+    const t = [`ARMADOR DE PLAN · ${nombre() || 'Cliente'} · ${X5.fechaLarga(X5.hoyISO())}`,
+      `Busca: ${sel.tipo === 'moto' ? 'moto' : 'auto o camioneta'}${sel.uso.size ? ' · uso: ' + [...sel.uso].join(', ') : ''} · urgencia: ${{ ya: 'menos de 1 mes', medio: '1 a 5 meses', tiempo: 'tiene tiempo' }[sel.urg]}`,
+      `Capital: usado ${M(usado)} + efectivo ${M(efectivo)} · paga ${M(mes)} por mes`,
+      `Sistema: ${s.nombre} · ${s.detalle} · negocia desde ${s.plazo}`,
+      `MONTO TOTAL DISPONIBLE: usados ${M(s.poder)}${s.poder0 ? ' · 0 km ' + M(s.poder0) : ''} (sujeto a crédito)`].join('\n');
+    try { await navigator.clipboard.writeText(t); X5.toast('Resumen copiado', 'ok'); } catch (e) { prompt('Copiá el resumen:', t); }
+  }
+
+  // ── Guardar en el Mini CRM (misma sesión y misma cola sin señal que el CRM) ──
+  const SCRIPT_URL = (window.HUB_SCRIPT_URL || '');
+  const lsJSON = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const sesion = () => { const x = lsJSON('hd_session', null); return x && x.user && x.token ? x : null; };
+  const SOLO_LECTURA = ['Supervisor', 'Director Comercial General', 'Control'];
+  const normTel = (t) => String(t || '').replace(/\D/g, '').slice(-10);
+  const URG_TXT = { ya: 'Urgente', medio: '1 a 5 meses', tiempo: 'Tiene tiempo' };
+  function pintarSesion() {
+    const x = sesion(), puede = x && !SOLO_LECTURA.includes(x.user.rol);
+    $('crm-form').hidden = !puede; $('crm-login').hidden = !!puede;
+    if (x && !puede) $('crm-login').textContent = 'Tu usuario es de solo lectura: no puede cargar leads.';
+    $('crm-quien').textContent = puede ? x.user.nombre : '';
+  }
+  pintarSesion();
+  window.addEventListener('focus', pintarSesion);
+
+  async function guardarLead() {
+    const x = sesion(); if (!x || !ultimo) return pintarSesion();
+    const { s, K } = ultimo, cliente = nombre(), tel = $('crm-tel').value.trim();
+    if (!cliente) { X5.toast('Falta el nombre del cliente (arriba de todo)', 'bad'); $('cliente').focus(); return; }
+    if (normTel(tel).length < 10) { X5.toast('Revisá el teléfono: 261xxxxxxx', 'bad'); $('crm-tel').focus(); return; }
+    const dup = (lsJSON('hd_db', {}).leads || []).find(l => normTel(l.telefono) === normTel(tel));
+    if (dup && !confirm(`Ya hay un lead con ese teléfono: ${dup.cliente} (${dup.asignado_a}). ¿Guardarlo igual?`)) return;
+    const busca = (sel.tipo === 'moto' ? 'Moto' : 'Auto o camioneta') + (sel.uso.size ? ' (' + [...sel.uso].join(', ') + ')' : '');
+    const item = {
+      id: Date.now().toString(), cliente, telefono: tel, interes: busca, origen: $('crm-origen').value,
+      asignado_a: x.user.nombre, fecha_asignacion: X5.hoyISO(), hora_limite: '', estado: sel.paso, resultado: '', hora_contacto: 0, recordatorios: 0,
+      notas: `Armador: ${s.nombre} · ${s.detalle}${s.k ? ' · retira desde el anticipo ' + s.k : ''} · capital ${MS(K)} · ${URG_TXT[sel.urg]} · disponible usados ${MS(s.poder)}${s.poder0 ? ' · 0 km ' + MS(s.poder0) : ''}`,
+      calif_sistema: s.nombre, calif_cuota: s.cuota, calif_capital: K, calif_urgencia: URG_TXT[sel.urg], calif_usado: s.poder, calif_0km: s.poder0 || ''
+    };
+    const b = $('b-crm'); b.disabled = true; b.textContent = 'Guardando…';
+    let enviado = false;
+    try {
+      const r = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'add', tabla: 'Leads', data: item, token: x.token }) })).json();
+      if (r && r.error === 'sesion_vencida') { X5.toast('Tu sesión venció: entrá al Mini CRM y volvé a guardar', 'bad', 4000); b.disabled = false; b.textContent = 'Guardar como lead calificado'; return; }
+      if (r && r.error) throw new Error(r.error);
+      enviado = !!(r && r.ok);
+    } catch (e) { if (String(e.message) === 'sin_permiso') { X5.toast('Sin permiso para cargar este lead', 'bad'); b.disabled = false; b.textContent = 'Guardar como lead calificado'; return; } }
+    // Copia local para que el CRM lo muestre al instante; sin señal, queda en la cola del CRM
+    const db = lsJSON('hd_db', null);
+    if (db && Array.isArray(db.leads)) { db.leads.push(item); lsSet('hd_db', JSON.stringify(db)); }
+    if (!enviado) { const ob = lsJSON('hd_outbox', []); ob.push({ action: 'add', tabla: 'Leads', data: item, t: Date.now() }); lsSet('hd_outbox', JSON.stringify(ob)); }
+    X5.toast(enviado ? 'Lead calificado guardado en el CRM' : 'Sin señal: se envía al abrir el CRM', enviado ? 'ok' : '', 3500);
+    b.textContent = '✓ Guardado'; setTimeout(() => { b.disabled = false; b.textContent = 'Guardar como lead calificado'; }, 2500);
+    $('crm-tel').value = '';
+  }
+  $('b-crm').onclick = guardarLead;
+
+  // ── Modo guiado: una pregunta por pantalla, completa el formulario; todo opcional ──
+  // "decir" es la frase sugerida para el cliente (también se copia para pegar en Messenger, WhatsApp o Instagram)
+  const clickOpt = (grupo, v) => { const b = document.querySelector(`#${grupo} button[data-v="${v}"]`); if (b) b.click(); };
+  const setMoney = (id, n) => { $(id).value = n ? (+n).toLocaleString('es-AR') : ''; calcular(); };
+  const PASOS = [
+    { k: 'nombre', preg: '¿Cómo se llama?', decir: '¡Hola! Para armarte una propuesta a tu medida, ¿me decís tu nombre?', tipo: 'texto', campo: 'cliente', ph: 'Nombre del cliente' },
+    { k: 'tipo', preg: '¿Qué está buscando?', decir: '¿Estás buscando un auto o camioneta, o una moto?', tipo: 'opc', grupo: 'o-tipo', ops: [['auto', 'Auto o camioneta'], ['moto', 'Moto']] },
+    { k: 'uso', preg: '¿Para qué lo va a usar?', decir: '¿Para qué lo usarías principalmente? Trabajo, familia, ciudad, ruta… puede ser más de uno.', tipo: 'multi', grupo: 'o-uso', ops: [['trabajo', 'Trabajo'], ['familia', 'Familia'], ['ciudad', 'Ciudad'], ['ruta', 'Ruta o campo']] },
+    { k: 'usado', preg: '¿Tiene un usado para entregar?', decir: '¿Tenés algún vehículo para entregar como parte de pago? Si querés, decime cuál es y más o menos cuánto vale.', tipo: 'plata', campo: 'usado', no: 'No tiene' },
+    { k: 'efectivo', preg: '¿Cuenta con algo de efectivo?', decir: 'Además, ¿contás con algún ahorro o efectivo para sumar? No hace falta que sea mucho.', tipo: 'plata', campo: 'efectivo', no: 'No tiene' },
+    { k: 'cuota', preg: '¿Cuánto puede pagar por mes?', decir: 'Pensando en tu presupuesto, ¿cuánto te quedaría cómodo pagar por mes sin ajustarte?', tipo: 'plata', campo: 'cuota', chips: [100000, 150000, 200000, 250000, 300000, 400000, 500000, 700000] },
+    { k: 'urg', preg: '¿Para cuándo lo necesita?', decir: '¿Para cuándo lo necesitás? ¿Es urgente o tenés unos meses para verlo con tranquilidad?', tipo: 'opc', grupo: 'o-urg', ops: [['ya', 'Urgente (menos de 1 mes)'], ['medio', '1 a 5 meses'], ['tiempo', 'Tiene tiempo']] },
+    { k: 'ritmo', preg: '¿Podría pagar 2 anticipos juntos?', decir: 'Si te interesa llegar antes, ¿podrías pagar dos anticipos juntos algunos meses?', tipo: 'opc', grupo: 'o-ritmo', ops: [['1', 'No, 1 por mes'], ['2', 'Sí, 2 juntos']] },
+  ];
+  let paso = 0;
+  function valorPaso(p) {
+    if (p.tipo === 'texto') return $(p.campo).value.trim();
+    if (p.tipo === 'plata') return num($(p.campo));
+    if (p.tipo === 'multi') return sel.uso.size ? [...sel.uso] : null;
+    return document.querySelector(`#${p.grupo} button.on`)?.dataset.v;
+  }
+  function pintarGuia() {
+    const p = PASOS[paso], fin = paso >= PASOS.length;
+    let h = `<div class="g-prog">${PASOS.map((_, i) => `<i class="${i < paso ? 'ok' : i === paso ? 'act' : ''}"></i>`).join('')}</div>`;
+    if (fin) {
+      h += `<div class="g-paso">Listo</div><div class="g-preg">Calificación completa</div>
+        <div class="g-decir">Abajo está el sistema recomendado, el monto disponible y el botón para guardarlo en el CRM.</div>
+        <div class="g-nav"><button class="btn btn-ghost btn-sm" data-g="atras">‹ Atrás</button><span></span><button class="btn btn-ghost btn-sm" data-g="reiniciar">Nuevo cliente</button></div>`;
+      $('guia').innerHTML = h; bindGuia();
+      const out = $('salida').firstElementChild; if (out) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    h += `<div class="g-paso">Pregunta ${paso + 1} de ${PASOS.length} · opcional</div><div class="g-preg">${esc(p.preg)}</div><div class="g-decir">“${esc(p.decir)}”</div><div class="g-ctrl">`;
+    const actual = valorPaso(p);
+    if (p.tipo === 'texto') h += `<input id="g-in" autocomplete="off" placeholder="${esc(p.ph)}" value="${esc(actual || '')}">`;
+    if (p.tipo === 'plata') {
+      h += `<div class="money"><input id="g-in" inputmode="numeric" placeholder="0" value="${actual ? actual.toLocaleString('es-AR') : ''}"></div>`;
+      if (p.chips) h += `<div class="chips">${p.chips.map(c => `<button data-chip="${c}">${MS(c)}</button>`).join('')}</div>`;
+      if (p.no) h += `<div class="opts"><button data-no="1">${esc(p.no)}</button></div>`;
+    }
+    if (p.tipo === 'opc' || p.tipo === 'multi') {
+      const on = (v) => p.tipo === 'multi' ? sel.uso.has(v) : actual === v;
+      h += `<div class="opts${p.tipo === 'multi' ? ' multi' : ''}">${p.ops.map(([v, t]) => `<button data-op="${v}" class="${on(v) ? 'on' : ''}">${esc(t)}</button>`).join('')}</div>`;
+    }
+    h += `</div><div class="g-nav"><button class="btn btn-ghost btn-sm" data-g="atras" ${paso ? '' : 'disabled'}>‹ Atrás</button>
+      <button class="btn btn-ghost btn-sm" data-g="saltar" style="justify-self:center">Saltar</button>
+      <button class="btn btn-sm" data-g="sig" style="background:var(--x5);color:var(--on-accent, #fff)">Siguiente ›</button></div>
+      <button class="btn btn-ghost btn-sm g-copy" data-g="copiar" style="width:100%">Copiar pregunta para el chat</button>`;
+    $('guia').innerHTML = h; bindGuia();
+    const inp = $('g-in'); if (inp) setTimeout(() => inp.focus(), 50);
+  }
+  function bindGuia() {
+    const p = PASOS[paso];
+    const inp = $('g-in');
+    if (inp && p) inp.oninput = () => {
+      if (p.tipo === 'plata') { fmt(inp); setMoney(p.campo, num(inp)); }
+      else { $(p.campo).value = inp.value; }
+    };
+    if (inp) inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); ir(1); } };
+    $('guia').querySelectorAll('[data-chip]').forEach(b => b.onclick = () => { setMoney(p.campo, +b.dataset.chip); ir(1); });
+    $('guia').querySelectorAll('[data-no]').forEach(b => b.onclick = () => { setMoney(p.campo, 0); ir(1); });
+    $('guia').querySelectorAll('[data-op]').forEach(b => b.onclick = () => {
+      if (p.tipo === 'multi') { clickOpt(p.grupo, b.dataset.op); b.classList.toggle('on', sel.uso.has(b.dataset.op)); }
+      else { clickOpt(p.grupo, b.dataset.op); ir(1); }
+    });
+    $('guia').querySelectorAll('[data-g]').forEach(b => b.onclick = async () => {
+      const g = b.dataset.g;
+      if (g === 'atras') ir(-1);
+      else if (g === 'saltar' || g === 'sig') ir(1);
+      else if (g === 'reiniciar') nuevoCliente();
+      else if (g === 'copiar') { try { await navigator.clipboard.writeText(p.decir); X5.toast('Pregunta copiada: pegala en el chat', 'ok'); } catch (e) { prompt('Copiá la pregunta:', p.decir); } }
+    });
+  }
+  function ir(d) { paso = Math.max(0, Math.min(PASOS.length, paso + d)); pintarGuia(); }
+  function nuevoCliente() {
+    ['cliente', 'usado', 'efectivo', 'cuota', 'crm-tel'].forEach(id => $(id).value = '');
+    [...sel.uso].forEach(u => clickOpt('o-uso', u));
+    clickOpt('o-tipo', 'auto'); clickOpt('o-urg', 'medio'); clickOpt('o-ritmo', '1');
+    paso = 0; calcular(); pintarGuia(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function ponerModo(m) {
+    document.querySelectorAll('.modo button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    $('guia').hidden = m !== 'guia'; $('form-card').hidden = m === 'guia';
+    if (m === 'guia') pintarGuia();
+    lsSet('hd_armador.modo', m);
+  }
+  document.querySelectorAll('.modo button').forEach(b => b.onclick = () => ponerModo(b.dataset.m));
+  ponerModo(lsGet('hd_armador.modo') === 'guia' ? 'guia' : 'form');
+
+  // ── Eventos ──
+  ['usado', 'efectivo', 'cuota', ...MONEY_P].forEach(id => $(id).addEventListener('input', () => { fmt($(id)); if (MONEY_P.includes(id)) { lsSet('hd_armador.' + id, num($(id))); pintarReglas(); } calcular(); }));
+  $('vector').addEventListener('input', () => { lsSet('hd_armador.vector', $('vector').value); pintarReglas(); calcular(); });
+  ['admision', 'intUsado', 'int0km', 'intMoto'].forEach(id => $(id).addEventListener('input', () => { lsSet('hd_armador.' + id, $(id).value); pintarReglas(); calcular(); }));
+  $('cliente').addEventListener('input', () => {});
+  calcular();
+})();
+</script>
+<script src="x5-nav.js"></script>
+</body>
+</html>

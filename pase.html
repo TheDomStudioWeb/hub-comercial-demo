@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="marca.js"></script>
+<link rel="stylesheet" href="paletas.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="var(--x5)">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pase Tu Agencia">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Mi pase · Padrinos Tu Agencia</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,700;0,800;1,500&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+  :root { --red: var(--x5); --graphite: #1B1B1D; --steel: #55595F; --silver: #D6D8DB; --smoke: #F2F2F3; --coal: #161618; --ok: #1B7A43; --gold: #a8841f;
+    --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--smoke); color: var(--graphite); font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+  .app { max-width: 480px; margin: 0 auto; min-height: 100vh; background: #fff; padding: calc(16px + var(--safe-top)) 20px calc(28px + var(--safe-bottom)); }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .top img { width: 64px; height: auto; display: block; }
+  .chip { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--steel); border: 1px solid var(--silver); border-radius: 999px; padding: 4px 10px; letter-spacing: .4px; }
+  .ttl { display: flex; align-items: center; gap: 12px; margin: 14px 0 2px; }
+  .ttl::before { content: ""; width: 8px; height: 34px; background: var(--red); transform: skewX(-20deg); border-radius: 1px; flex: none; }
+  .ttl h1 { margin: 0; font-size: 26px; line-height: 1.1; font-weight: 800; text-transform: uppercase; }
+  .ttl h2 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 800; text-transform: uppercase; }
+  .sub { color: var(--steel); font-size: 13px; margin: 2px 0 16px; text-transform: uppercase; font-weight: 500; }
+  .card { background: var(--coal); color: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .card .h { display: flex; justify-content: space-between; align-items: flex-start; padding: 18px 20px 10px; position: relative; }
+  .card .h::after { content: ""; position: absolute; right: -32px; top: -46px; width: 120px; height: 210px; background: var(--red); transform: skewX(-20deg); }
+  .card .who { position: relative; z-index: 1; }
+  .card .who small, .card .pts small { display: block; color: #C9CBCF; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .card .who strong { display: block; font-size: 21px; font-weight: 800; text-transform: uppercase; margin: 2px 0 8px; }
+  .lv { display: inline-block; background: var(--red); color: var(--on-accent, #fff); font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; }
+  .card .cod { position: relative; z-index: 1; text-align: right; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+  .card .cod b { display: block; font-size: 15px; letter-spacing: .1em; }
+  .card .pts { display: flex; gap: 26px; padding: 6px 20px 14px; }
+  .card .pts b { font-size: 34px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .card .pts .pend b { font-size: 22px; color: #C9CBCF; }
+  .card .lvl { padding: 0 20px 18px; }
+  .bar { height: 10px; border-radius: 999px; background: #3A3C40; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--red); border-radius: 999px; width: 0; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+  .card .lvl p { margin: 8px 0 0; font-size: 13px; color: #E6E7E9; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 0; border-radius: 999px; padding: 14px 16px; font: inherit; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .02em; text-decoration: none; cursor: pointer; margin-top: 16px; }
+  .btn.wa { background: #1fb855; color: #fff; }
+  .btn.line { background: #fff; color: var(--graphite); border: 1px solid var(--silver); margin-top: 8px; }
+  .bday { background: var(--red); color: var(--on-accent, #fff); border-radius: 18px; padding: 14px 16px; margin-top: 16px; display: flex; gap: 12px; align-items: center; font-size: 13px; }
+  .bday b { text-transform: uppercase; font-weight: 800; display: block; font-size: 14px; }
+  .block { border: 1px solid var(--silver); border-radius: 18px; padding: 16px; margin-top: 16px; background: #fff; }
+  .block h3 { font-size: 13px; font-weight: 800; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .04em; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--smoke); font-size: 14px; }
+  .row:first-of-type { border-top: 0; }
+  .row small { display: block; color: var(--steel); font-size: 12px; }
+  .row .v { font-weight: 800; white-space: nowrap; }
+  .ok { color: var(--ok); }
+  .ref { padding: 12px 0; border-top: 1px solid var(--smoke); }
+  .ref:first-of-type { border-top: 0; }
+  .ref .t { display: flex; justify-content: space-between; align-items: center; }
+  .ref .t b { text-transform: uppercase; font-weight: 800; font-size: 14px; }
+  .ref .t span { font-weight: 800; font-size: 13px; }
+  .steps { display: flex; gap: 4px; margin-top: 10px; }
+  .steps div { flex: 1; text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--steel); }
+  .steps div i { display: block; height: 6px; border-radius: 999px; background: var(--silver); margin-bottom: 6px; }
+  .steps div.on i { background: var(--red); }
+  .steps div.on { color: var(--graphite); }
+  .ref.baja { opacity: .5; }
+  .prize { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--smoke); }
+  .prize:first-of-type { border-top: 0; }
+  .prize .ic { width: 38px; height: 38px; border-radius: 999px; background: var(--red); flex: none; display: grid; place-items: center; }
+  .prize .ic svg { width: 19px; height: 19px; stroke: #fff; fill: none; stroke-width: 2; }
+  .prize .tx { flex: 1; } .prize .tx b { display: block; font-size: 14px; font-weight: 700; } .prize .tx small { color: var(--steel); font-size: 12px; }
+  .prize .p { font-weight: 800; font-size: 14px; white-space: nowrap; }
+  .note { background: var(--smoke); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--steel); margin-bottom: 8px; }
+  .quote { border: 1px solid var(--silver); border-radius: 18px; padding: 14px 16px; font-style: italic; font-weight: 500; margin-top: 16px; }
+  .empty { color: var(--steel); font-size: 13px; padding: 6px 0; }
+  .estado { text-align: center; padding: 60px 10px; }
+  .estado h1 { font-size: 20px; text-transform: uppercase; font-weight: 800; margin: 16px 0 8px; }
+  .estado p { color: var(--steel); }
+  .spin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--silver); border-top-color: var(--red); animation: g .8s linear infinite; display: inline-block; }
+  @keyframes g { to { transform: rotate(360deg); } }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--steel); margin-bottom: 6px; }
+  .field input, .field select, .field textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--silver); border-radius: 12px; background: #fff; color: var(--graphite); -webkit-appearance: none; appearance: none; }
+  .field textarea { min-height: 70px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--x5) 12%, transparent); }
+  .chk { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; margin: 4px 0 6px; }
+  .chk input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--red); flex: none; }
+  .btn.red { background: var(--red); color: var(--on-accent, #fff); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .msg-err { background: #fdecee; color: #a8101f; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin: 8px 0; }
+  .ok-box { text-align: center; padding: 26px 10px 10px; }
+  .ok-box .ic { width: 64px; height: 64px; border-radius: 999px; background: #1fb855; display: grid; place-items: center; margin: 0 auto 12px; }
+  .view { display: none; }
+  .view.on { display: block; animation: in .35s ease both; }
+  .atajo { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--silver); border-radius: 18px; padding: 14px 16px; margin-top: 16px; font: inherit; color: var(--graphite); cursor: pointer; }
+  .atajo .n { width: 44px; height: 44px; border-radius: 999px; background: var(--red); color: var(--on-accent, #fff); display: grid; place-items: center; font-weight: 800; font-size: 18px; flex: none; }
+  .atajo b { display: block; text-transform: uppercase; font-weight: 800; font-size: 14px; }
+  .atajo small { color: var(--steel); font-size: 12px; }
+  .atajo .go { margin-left: auto; color: var(--steel); font-size: 22px; }
+  nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; border-top: 1px solid var(--silver); display: flex; padding: 6px 8px calc(6px + var(--safe-bottom)); z-index: 10; }
+  nav button { flex: 1; background: none; border: 0; padding: 8px 4px; font: inherit; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--steel); display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+  nav button svg { width: 22px; height: 22px; }
+  nav button.on { color: var(--red); }
+  .app.con-nav { padding-bottom: calc(96px + var(--safe-bottom)); }
+  footer { text-align: center; font-size: 12px; color: var(--steel); margin-top: 28px; line-height: 1.6; }
+  footer .web { font-weight: 700; color: var(--graphite); }
+  .dom-sign { font-family: 'Playfair Display', Georgia, serif; font-style: italic; color: var(--gold); }
+  .fade { animation: in .45s ease both; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .fade, .spin { animation: none; } .bar i { transition: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><img src="brand/x5-logo-rojo.png" alt="Tu Agencia"><span class="chip">Padrinos Tu Agencia</span></div>
+
+  <div id="cargando" class="estado"><span class="spin"></span><p>Cargando tu pase…</p></div>
+  <div id="error" class="estado" hidden><h1 id="e-t"></h1><p id="e-p"></p></div>
+
+  <div id="pase" hidden>
+    <!-- MI PASE -->
+    <section class="view on" id="v-pase">
+      <div class="ttl"><h1 id="hola"></h1></div>
+      <p class="sub">Sumá puntos cada vez que alguien que recomendás saca su plan.</p>
+      <div class="card">
+        <div class="h">
+          <div class="who"><small>Padrino Tu Agencia</small><strong id="c-nom"></strong><span class="lv" id="c-lv"></span></div>
+          <div class="cod">TU CÓDIGO<b id="c-cod"></b></div>
+        </div>
+        <div class="pts">
+          <div><small>Disponibles</small><b id="c-av">0</b></div>
+          <div class="pend"><small>Pendientes</small><b id="c-pe">0</b></div>
+        </div>
+        <div class="lvl"><div class="bar"><i id="c-bar"></i></div><p id="c-next"></p><p id="c-vence" style="color:#FFB3BC;font-weight:600"></p></div>
+      </div>
+      <div id="bday"></div>
+      <a class="btn wa" id="recomendar" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Recomendar a un amigo</a>
+      <button class="btn red" data-ir="cargar">+ Cargar un referido</button>
+      <button class="atajo" data-ir="referidos"><span class="n" id="a-n">0</span><span><b>Tus referidos</b><small id="a-t">Mirá cómo avanzan</small></span><span class="go">›</span></button>
+      <div class="block"><h3>Tu plan</h3><div id="own"></div></div>
+      <p style="font-size:12px;color:var(--steel);text-align:center;margin-top:16px">Guardá esta página en la pantalla de inicio de tu teléfono para tenerla siempre a mano.<br><a href="#como" data-ir="como" style="color:var(--steel)">Bases y condiciones</a></p>
+    </section>
+
+    <!-- REFERIDOS -->
+    <section class="view" id="v-referidos">
+      <div class="ttl"><h2>Tus referidos</h2></div>
+      <p class="sub">Así avanzan las personas que recomendaste.</p>
+      <div class="block" style="margin-top:0"><div id="refs"></div></div>
+      <p style="font-size:12px;color:var(--steel);margin-top:12px">Los puntos de la firma quedan pendientes y se liberan cuando tu referido paga la cuota 3.</p>
+      <button class="btn red" data-ir="cargar">+ Cargar un referido</button>
+      <button class="btn line" data-ir="pase">Volver a mi pase</button>
+    </section>
+
+    <!-- PREMIOS -->
+    <section class="view" id="v-premios">
+      <div class="ttl"><h2>Premios</h2></div>
+      <p class="sub">Canjeá tus puntos disponibles.</p>
+      <div class="note" id="canje-nota"></div>
+      <div class="block" style="margin-top:8px"><div class="row"><div><b>Tus puntos disponibles</b><small id="pv-txt"></small></div><div class="v ok" id="pm-av">0</div></div></div>
+      <div class="block"><div id="premios"></div></div>
+      <div class="block"><h3>Tus canjes</h3><div id="mis-canjes"></div></div>
+    </section>
+
+    <!-- CÓMO SUMO -->
+    <section class="view" id="v-como">
+      <div class="ttl"><h2>Cómo sumás</h2></div>
+      <p class="sub">Puntos por cada paso de tu referido.</p>
+      <div class="block" style="margin-top:0">
+        <div class="row"><div>Tu referido hace la entrevista</div><div class="v">+10</div></div>
+        <div class="row"><div>Firma su plan<small>Quedan pendientes hasta que paga la cuota 3</small></div><div class="v">+100 ×</div></div>
+        <div class="row"><div>Paga la cuota 3<small>Se liberan tus puntos</small></div><div class="v">+50 ×</div></div>
+        <div class="row"><div>Retira su vehículo</div><div class="v">+100</div></div>
+        <p style="font-size:12px;color:var(--steel);margin:8px 0 0">× según su plan: 10 adelantos ×1 · 5 adelantos ×1,5 · entrega programada ×2.</p>
+      </div>
+      <div class="block">
+        <h3>Por tu propio plan</h3>
+        <div class="row"><div>Bienvenida</div><div class="v">+20</div></div>
+        <div class="row"><div>Cada 6 cuotas al día</div><div class="v">+30</div></div>
+        <div class="row"><div>Retirás tu vehículo<small>Y subís un nivel</small></div><div class="v">+150</div></div>
+        <div class="row"><div>Tu cumpleaños</div><div class="v">+50</div></div>
+        <div class="row"><div>Reseña en Google con foto de tu entrega</div><div class="v">+20</div></div>
+      </div>
+      <div class="block">
+        <h3>Niveles</h3>
+        <div class="row"><div><b>Cliente Tu Agencia</b><small>Al sumarte al club</small></div></div>
+        <div class="row"><div><b>Padrino</b><small>1 referido con la cuota 3 paga</small></div></div>
+        <div class="row"><div><b>Padrino Oro</b><small>3 referidos · ×1,25 en los nuevos</small></div></div>
+        <div class="row"><div><b>Embajador Tu Agencia</b><small>6 referidos · ×1,5 y premio anual</small></div></div>
+      </div>
+      <div class="block">
+        <h3>Vencimiento y cumpleaños</h3>
+        <div class="row"><div>Tus puntos vencen a los 12 meses de ganados<small>Cuando canjeás, se usan primero los más viejos</small></div></div>
+        <div class="row"><div>En el mes de tu cumpleaños lo que ganás vale doble<small>Y ese día te regalamos 50 puntos</small></div></div>
+      </div>
+      <div class="block" id="bases">
+        <h3>Bases y condiciones</h3>
+        <ol style="margin:0;padding-left:18px;font-size:13px;color:var(--steel);line-height:1.55">
+          <li>Padrinos Tu Agencia es un programa de Tu Agencia para clientes con un plan vigente. Participar es gratis y voluntario.</li>
+          <li>Los puntos se suman cuando la persona recomendada avanza: entrevista, firma de su plan, pago de la cuota 3 y retiro de su vehículo. Los puntos de la firma quedan pendientes hasta que se paga la cuota 3.</li>
+          <li>No suman las personas que ya estaban en contacto con Tu Agencia, ni referirse a uno mismo. Cada persona cuenta para un solo padrino: el primero que la recomienda.</li>
+          <li>Si la persona recomendada se da de baja antes de la cuota 3, los puntos pendientes se anulan.</li>
+          <li>Los puntos vencen a los 12 meses de ganados, no se transfieren y no se canjean por dinero.</li>
+          <li>Los canjes se piden desde esta tarjeta y los aprueba Tu Agencia. Los premios están sujetos a disponibilidad y pueden cambiar.</li>
+          <li>Al cargar a una persona, confirmás que le avisaste que la va a contactar un asesor de Tu Agencia.</li>
+          <li>Tu Agencia puede modificar o finalizar el programa avisando en esta misma tarjeta.</li>
+        </ol>
+        <p style="font-size:11px;color:#8A8E95;margin:8px 0 0">Versión preliminar · noviembre 2026</p>
+      </div>
+      <div class="quote">“Tus amigos confían en vos. Nosotros te lo agradecemos.”</div>
+    </section>
+    <!-- CARGAR REFERIDO -->
+    <section class="view" id="v-cargar">
+      <div class="ttl"><h2>Cargar un referido</h2></div>
+      <p class="sub">Pasanos los datos de quien recomendás y su asesor lo contacta.</p>
+      <form id="f-ref" class="block" style="margin-top:0" novalidate>
+        <div class="field"><label for="r-nom">Nombre y apellido</label><input id="r-nom" autocomplete="off" maxlength="80"></div>
+        <div class="field"><label for="r-tel">Teléfono (con código de área)</label><input id="r-tel" type="tel" inputmode="tel" placeholder="Ej.: 261 555 1234" maxlength="20"></div>
+        <div class="field"><label for="r-int">¿Qué está buscando?</label><select id="r-int"><option value="">Todavía no sabe</option><option>Auto</option><option>Moto</option><option>Camioneta</option></select></div>
+        <div class="field"><label for="r-not">Comentario (opcional)</label><textarea id="r-not" maxlength="300" placeholder="Ej.: quiere cambiar su auto, prefiere que lo llamen a la tarde"></textarea></div>
+        <label class="chk"><input type="checkbox" id="r-ok"> <span>Le avisé que lo va a contactar un asesor de Tu Agencia.</span></label>
+        <div id="r-err"></div>
+        <button class="btn red" id="r-env" type="submit">Enviar referido</button>
+        <button class="btn line" type="button" data-ir="pase">Cancelar</button>
+      </form>
+      <div id="r-listo" class="block ok-box" hidden>
+        <div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
+        <h2 style="margin:0 0 6px;font-size:18px;font-weight:800;text-transform:uppercase">¡Gracias!</h2>
+        <p style="margin:0 0 4px;color:var(--steel);font-size:14px" id="r-listo-t"></p>
+        <button class="btn red" type="button" id="r-otro">Cargar otro</button>
+        <button class="btn line" type="button" data-ir="referidos">Ver mis referidos</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="web">www.tuagencia.com.ar</div>
+    <div style="margin-top:6px">Desarrollado por <span class="dom-sign">The DOM Studio Web</span> · WhatsApp 261-3431216 · thedomstudioweb@gmail.com</div>
+  </footer>
+  <nav id="nav" hidden aria-label="Secciones">
+    <button class="on" data-ir="pase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Mi pase</button>
+    <button data-ir="referidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg>Referidos</button>
+    <button data-ir="premios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 9 8 12 8Zm0 0s2-5 4.5-4S15 8 12 8Z"/></svg>Premios</button>
+    <button data-ir="como"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Cómo sumo</button>
+  </nav>
+</div>
+
+<script src="padrinos-core.js"></script>
+<script>
+(() => {
+'use strict';
+const SCRIPT_URL = (window.HUB_SCRIPT_URL || '');
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const { R, PREMIOS, EST, EST_TXT, CANJE_TXT, calcular, motivoNoCanje, fechaLarga } = window.Padrinos;
+let ULT = null;
+const q = new URLSearchParams(location.search), codigo = q.get('c') || '', llave = q.get('k') || '';
+const CACHE = 'hd_pase_' + codigo;
+
+function error(t, p) { $('nav').hidden = true; $('cargando').hidden = true; $('pase').hidden = true; $('error').hidden = false; $('e-t').textContent = t; $('e-p').textContent = p; }
+
+async function cargar() {
+  if (!codigo || !llave) return error('Link incompleto', 'Pedile a tu asesor de Tu Agencia que te reenvíe el link de tu pase.');
+  let d = null, detalle = '';
+  const url = `${SCRIPT_URL}?action=pase&c=${encodeURIComponent(codigo)}&k=${encodeURIComponent(llave)}`;
+  for (let intento = 0; intento < 2 && !d; intento++) {
+    try {
+      const res = intento === 0
+        ? await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'pase', c: codigo, k: llave }) })
+        : await fetch(url, { cache: 'no-store' });
+      const txt = await res.text();
+      try { d = JSON.parse(txt); } catch (x) { detalle = 'Respuesta ' + res.status + ': ' + txt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140); }
+    } catch (e) { detalle = navigator.onLine ? 'No se pudo conectar con el servidor (' + (e && e.message || e) + ')' : 'El teléfono está sin internet'; }
+    if (!d && intento === 0) await new Promise(r => setTimeout(r, 1500));
+  }
+  if (!d) { try { d = JSON.parse(localStorage.getItem(CACHE)); if (d) d._offline = true; } catch (x) {} }
+  if (!d) { error('No pudimos cargar tu pase', 'Probá de nuevo en un momento.'); $('e-p').insertAdjacentHTML('afterend', `<button class="btn line" onclick="location.reload()">Reintentar</button><p style="font-size:11px;color:#8A8E95;margin-top:14px;word-break:break-word">${esc(detalle)}</p>`); return; }
+  if (!d.ok) {
+    try { localStorage.removeItem(CACHE); } catch (x) {}
+    if (d.error === 'pase_baja') return error('Pase inactivo', 'Este pase ya no está activo. Consultá con tu asesor de Tu Agencia.');
+    return error('Link no válido', 'Pedile a tu asesor de Tu Agencia que te reenvíe el link de tu pase.');
+  }
+  if (!d._offline) { try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (x) {} }
+  pintar(d);
+}
+
+let pintado = false;
+async function actualizar() {
+  try { const d = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'pase', c: codigo, k: llave }) })).json(); if (d && d.ok) { try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (x) {} pintar(d); } } catch (x) {}
+}
+function pintar(d) {
+  ULT = d; const p = d.padrino, c = calcular(p, d.referidos, d.canjes), lvl = R.niveles[c.li], next = R.niveles[c.li + 1];
+  const nombre = String(p.nombre).trim().split(/\s+/)[0];
+  $('hola').textContent = '¡Hola, ' + nombre + '!';
+  $('c-nom').textContent = p.nombre; $('c-lv').textContent = lvl.n; $('c-cod').textContent = p.codigo;
+  contar($('c-av'), c.av); contar($('c-pe'), c.pe);
+  let pct = 100;
+  if (next) {
+    const falta = Math.max(next.min - c.ok, 0);
+    pct = falta > 0 ? Math.max(5, Math.min(100, (c.ok - lvl.min) / (next.min - lvl.min) * 100)) : 100;
+    $('c-next').textContent = falta > 0 ? `Te ${falta === 1 ? 'falta 1 referido' : 'faltan ' + falta + ' referidos'} con la cuota 3 paga para ${next.n}.` : 'Ya alcanzaste el próximo nivel.';
+  } else $('c-next').textContent = 'Llegaste al nivel más alto del club. ¡Gracias por recomendarnos!';
+  $('c-vence').textContent = c.porVencer.pts ? `${c.porVencer.pts} puntos vencen el ${fechaLarga(c.porVencer.fecha)}. ¡Canjealos!` : '';
+  requestAnimationFrame(() => setTimeout(() => { $('c-bar').style.width = pct + '%'; }, 120));
+
+  const hoy = new Date(), mes = String(hoy.getMonth() + 1).padStart(2, '0');
+  if (p.cumple && p.cumple.slice(5, 7) === mes) {
+    const dia = Number(p.cumple.slice(8, 10)), faltan = dia - hoy.getDate();
+    $('bday').innerHTML = `<div class="bday"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 21h16M5 21v-7h14v7M12 14V9M12 6.5a1.5 1.5 0 0 0 0-3"/></svg><div><b>${faltan === 0 ? '¡Feliz cumpleaños!' : 'Es tu mes de cumpleaños'}</b>${faltan > 0 ? 'Faltan ' + faltan + ' días. ' : ''}Ese día te regalamos 50 puntos.</div></div>`;
+  }
+
+  const tel = String(p.asesor_tel || ''), ase = String(p.asesor || '').trim(), asePila = ase.split(/\s+/)[0];
+  const telVer = tel.length === 10 ? (tel.indexOf('11') === 0 ? `11 ${tel.slice(2, 6)}-${tel.slice(6)}` : `${tel.slice(0, 3)} ${tel.slice(3, 6)}-${tel.slice(6)}`) : '';
+  const contacto = tel.length === 10 && ase
+    ? `Te atiende ${ase}, asesor/a de Tu Agencia. Escribile directo desde acá y ya le llega mi código: https://wa.me/549${tel}?text=${encodeURIComponent(`Hola ${asePila}, vengo de parte de ${nombre} (código ${p.codigo}).`)}\n(WhatsApp de ${asePila}: ${telVer})`
+    : `Te atiende ${ase || 'un asesor de Tu Agencia'}.`;
+  const msg = `¡Hola! Te recomiendo Tu Agencia: yo saqué mi plan con ellos y me fue muy bien. Si estás pensando en un auto, una moto o una camioneta, deciles que vas de parte mía, con mi código *${p.codigo}*.\n\n${contacto}\n\nwww.tuagencia.com.ar`;
+  $('recomendar').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+
+  $('refs').innerHTML = c.refs.length ? c.refs.slice().sort((a, b) => String(b.alta).localeCompare(String(a.alta))).map(r => {
+    const i = EST.indexOf(r.estado);
+    const pts = r.estado === 'baja' ? '<span style="color:var(--steel)">Sin puntos</span>' : r._pend ? `<span style="color:var(--steel)">${r._pend} pendientes</span>` : r._pts ? `<span class="ok">+${r._pts}</span>` : '<span style="color:var(--steel)">En camino</span>';
+    return `<div class="ref ${r.estado === 'baja' ? 'baja' : ''}"><div class="t"><b>${esc(r.cliente)}</b>${pts}</div><div class="steps">${EST.map((e, k) => `<div class="${r.estado !== 'baja' && k <= i ? 'on' : ''}"><i></i>${EST_TXT[e]}</div>`).join('')}</div></div>`;
+  }).join('') : '<div class="empty">Todavía no tenés referidos. Cargá uno o tocá «Recomendar a un amigo» y empezá a sumar.</div>';
+
+  $('own').innerHTML = c.own.map(o => `<div class="row"><div>${esc(o.t)}<small>${esc(o.d)}</small></div><div class="v ${o.v ? 'ok' : ''}">${o.v ? '+' + o.v : '—'}</div></div>`).join('');
+  const desde = d.canjes_desde || R.canjesDesde, abiertos = (() => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; })() >= desde;
+  $('canje-nota').textContent = abiertos ? 'Elegí un premio y pedilo: Tu Agencia te confirma y coordina la entrega con tu asesor.' : 'Los canjes se habilitan el ' + fechaLarga(desde) + '. Mientras tanto, seguí sumando. Los premios pueden cambiar.';
+  $('pm-av').textContent = c.av.toLocaleString('es-AR');
+  $('pv-txt').textContent = c.porVencer.pts ? `${c.porVencer.pts} vencen el ${fechaLarga(c.porVencer.fecha)}` : (c.vencidos ? `${c.vencidos} ya vencieron` : 'Vencen a los 12 meses de ganados');
+  $('premios').innerHTML = PREMIOS.map(x => { const no = motivoNoCanje(x, c, p, desde); return `<div class="prize"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18"/></svg></span><span class="tx"><b>${esc(x.t)}</b><small>${esc(abiertos && no ? no : x.d)}</small></span><span class="p">${x.p} pts${abiertos ? `<br><button class="btn red" style="margin-top:6px;padding:7px 12px;font-size:11px;width:auto" data-pedir="${esc(x.id)}" ${no ? 'disabled' : ''}>Canjear</button>` : ''}</span></div>`; }).join('');
+  $('mis-canjes').innerHTML = c.canjes.length ? c.canjes.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).map(k => `<div class="row"><div>${esc(k.premio)}<small>${esc(CANJE_TXT[k.estado] || k.estado)} · ${fechaLarga(k.fecha)}</small></div><div class="v">${k.estado === 'rechazado' ? '' : '−' + k.puntos}</div></div>`).join('') : '<div class="empty">Todavía no canjeaste premios.</div>';
+
+  const vivos = c.refs.filter(r => r.estado !== 'baja'), firmados = vivos.filter(r => EST.indexOf(r.estado) >= 2).length;
+  $('a-n').textContent = vivos.length;
+  $('a-t').textContent = vivos.length ? `${firmados} con plan firmado · tocá para ver cómo avanzan` : 'Todavía no tenés: recomendá y empezá a sumar';
+  $('cargando').hidden = true; $('error').hidden = true; $('pase').hidden = false; $('nav').hidden = false; document.querySelector('.app').classList.add('con-nav');
+  if (!pintado) { pintado = true; ir((location.hash || '#pase').slice(1), false); }
+  if (d._offline) { const n = document.createElement('p'); n.className = 'note'; n.textContent = 'Sin conexión: estás viendo los últimos datos guardados.'; $('v-pase').prepend(n); }
+}
+const VISTAS = ['pase', 'referidos', 'premios', 'como', 'cargar'];
+function ir(v, empujar = true) {
+  if (!VISTAS.includes(v)) v = 'pase';
+  VISTAS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.ir === v || (v === 'cargar' && b.dataset.ir === 'referidos')));
+  if (v === 'cargar') { $('f-ref').hidden = false; $('r-listo').hidden = true; }
+  if (empujar && location.hash !== '#' + v) history.pushState(null, '', '#' + v);
+  window.scrollTo({ top: 0 });
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-ir]'); if (b) ir(b.dataset.ir); });
+window.addEventListener('popstate', () => ir((location.hash || '#pase').slice(1), false));
+
+const ERR_REF = { falta_nombre: 'Escribí el nombre de la persona.', falta_telefono: 'Revisá el teléfono: código de área y número (por ejemplo 261 555 1234).', autorreferido: 'Ese es tu propio número.',
+  referido_existe: 'Esa persona ya fue recomendada al club.', lead_existe: 'Esa persona ya está en contacto con Tu Agencia, así que no se puede cargar como referido.', demasiados: 'Ya cargaste 5 referidos hoy. Podés seguir mañana.',
+  falta_consentimiento: 'Confirmá que le avisaste que la va a contactar un asesor.', pase_invalido: 'Tu link no es válido. Pedile a tu asesor que te lo reenvíe.', pase_baja: 'Tu pase ya no está activo.' };
+$('f-ref').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nom = $('r-nom').value.trim(), tel = $('r-tel').value.trim(), btn = $('r-env');
+  const err = (t) => { $('r-err').innerHTML = t ? `<div class="msg-err">${esc(t)}</div>` : ''; };
+  if (!nom) return err(ERR_REF.falta_nombre);
+  if (tel.replace(/\D/g, '').length < 10) return err(ERR_REF.falta_telefono);
+  if (!$('r-ok').checked) return err(ERR_REF.falta_consentimiento);
+  err(''); btn.disabled = true; btn.textContent = 'Enviando…';
+  try {
+    const r = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'pase_referido', c: codigo, k: llave, cliente: nom, telefono: tel, interes: $('r-int').value, notas: $('r-not').value.trim(), acepta: true }) })).json();
+    if (!r.ok) { err(ERR_REF[r.error] || 'No se pudo enviar. Probá de nuevo.'); return; }
+    $('r-listo-t').textContent = `Ya le pasamos los datos de ${nom.split(/\s+/)[0]} a tu asesor. Cuando firme su plan, vas a sumar puntos.`;
+    $('f-ref').reset(); $('f-ref').hidden = true; $('r-listo').hidden = false; window.scrollTo({ top: 0 });
+    actualizar();
+  } catch (x) { err('Sin conexión: no se envió. Probá de nuevo.'); }
+  finally { btn.disabled = false; btn.textContent = 'Enviar referido'; }
+});
+$('f-ref').addEventListener('input', () => { $('r-err').innerHTML = ''; });
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-pedir]'); if (!b || !ULT) return;
+  const x = PREMIOS.find(q => q.id === b.dataset.pedir); if (!x) return;
+  if (!confirmarCanje(x)) return;
+  b.disabled = true; b.textContent = 'Enviando…';
+  try {
+    const r = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'pase_canje', c: codigo, k: llave, premio_id: x.id, premio: x.t, puntos: x.p }) })).json();
+    if (!r.ok) { b.textContent = ({ canjes_no_habilitados: 'Todavía no', demasiados_pendientes: 'Tenés pedidos pendientes', sin_puntos: 'Te faltan puntos', premio_no_disponible: 'No disponible' })[r.error] || 'No se pudo'; return; }
+    b.textContent = 'Pedido ✓'; actualizar();
+  } catch (x2) { b.disabled = false; b.textContent = 'Sin conexión'; }
+});
+let confirmando = null;
+function confirmarCanje(x) { if (confirmando === x.id) { confirmando = null; return true; } confirmando = x.id; const b = document.querySelector(`[data-pedir="${x.id}"]`); if (b) b.textContent = '¿Confirmás?'; setTimeout(() => { if (confirmando === x.id) { confirmando = null; if (b && !b.disabled) b.textContent = 'Canjear'; } }, 4000); return false; }
+$('r-otro').onclick = () => { $('f-ref').hidden = false; $('r-listo').hidden = true; $('r-nom').focus(); };
+
+function contar(el, to) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = to.toLocaleString('es-AR'); return; }
+  const t0 = performance.now(), dur = 700;
+  (function paso(t) { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e).toLocaleString('es-AR'); if (k < 1) requestAnimationFrame(paso); })(t0);
+}
+cargar();
+})();
+</script>
+</body>
+</html>

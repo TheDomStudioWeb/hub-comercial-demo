@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="marca.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#161618">
+<title>Gestor Documental · Tu Agencia</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="x5-theme.css">
+<script src="libs/pdf-lib.min.js"></script>
+<style>
+  .capture { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cap-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 22px 10px; border-radius: 16px; border: 1px dashed var(--line-strong); background: var(--surface-2); color: var(--text); font-weight: 700; font-size: .9rem; cursor: pointer; text-align: center; }
+  .cap-btn svg { width: 30px; height: 30px; stroke: var(--x5); fill: none; stroke-width: 1.7; }
+  .cap-btn.dom svg { stroke: var(--dom); }
+  .cap-btn small { font-weight: 500; color: var(--muted); font-size: .72rem; }
+  .pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 10px; }
+  .pg { position: relative; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 6px; }
+  .pg .thumb { aspect-ratio: 210 / 297; border-radius: 8px; background: #fff center/contain no-repeat; display: grid; place-items: center; color: #444; font-weight: 800; font-size: .8rem; }
+  .pg .thumb.pdf { background: linear-gradient(160deg, #fff, #eef1f4); }
+  .pg .n { position: absolute; top: 10px; left: 10px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--x5); color: var(--on-accent); font-size: .7rem; font-weight: 800; display: grid; place-items: center; padding: 0 6px; }
+  .pg .tools { display: flex; justify-content: space-between; margin-top: 6px; }
+  .pg .tools button { width: 28px; height: 28px; border-radius: 8px; border: 0; background: var(--surface-3); color: var(--text); font-size: .85rem; cursor: pointer; }
+  .pg .tools button.del { color: var(--bad); }
+  .result { display: none; }
+  .result.show { display: block; }
+  .tip-box { display: flex; gap: 10px; padding: 12px; border-radius: 12px; background: var(--x5-soft); color: var(--text); font-size: .8rem; line-height: 1.4; }
+  /* Archivo de legajos cargados */
+  .arch-q { width: 100%; height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--text); font: 500 .9rem var(--font); margin-bottom: 10px; }
+  .arch details { border-top: 1px solid var(--line); }
+  .arch details details { border: 0; margin-left: 8px; }
+  .arch summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 46px; padding: 4px 4px; cursor: pointer; list-style: none; font-weight: 800; font-size: 1rem; }
+  .arch details details > summary { font-weight: 700; font-size: .9rem; min-height: 42px; }
+  .arch summary::-webkit-details-marker { display: none; }
+  .arch summary::after { content: '›'; font-size: 1.3rem; color: var(--muted); transition: transform .2s; }
+  .arch details[open] > summary::after { transform: rotate(90deg); }
+  .arch summary small { margin-left: auto; color: var(--muted); font-weight: 600; font-size: .76rem; }
+  .arch-it { display: block; width: 100%; text-align: left; padding: 10px 12px; margin: 0 0 6px 8px; width: calc(100% - 8px); border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer; }
+  .arch-it:hover, .arch-it:focus-visible { border-color: var(--x5); outline: none; }
+  .arch-it b { display: block; font-size: .9rem; } .arch-it span { display: block; font-size: .76rem; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<header class="x5-top">
+  <a class="x5-back" href="index.html" aria-label="Volver al Hub"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a>
+  <img class="logo logo-mini" src="brand/x5-logo-blanco.png" alt="Tu Agencia">
+  <div><h1>Gestor Documental</h1><div class="sub">Escaneo y unificación de legajos en PDF</div></div>
+</header>
+
+<main class="x5-wrap">
+  <section class="card">
+    <div class="field"><label for="nombre">Nombre del legajo</label><input id="nombre" placeholder="Ej: Juan Pérez" autocomplete="off"></div>
+    <div class="capture">
+      <label class="cap-btn"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>Escanear<small>Abre la cámara</small>
+        <input type="file" id="in-cam" accept="image/*" capture="environment" hidden></label>
+      <label class="cap-btn dom"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>Agregar archivos<small>Fotos o PDFs</small>
+        <input type="file" id="in-files" accept="image/*,application/pdf" multiple hidden></label>
+    </div>
+    <label class="seguir" style="display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.88rem"><input type="checkbox" id="seguir" checked style="width:20px;height:20px;accent-color:var(--x5)"><span>Abrir la cámara de nuevo después de cada página. Para terminar, cerrá la cámara sin sacar foto.</span></label>
+    <div class="tip-box" style="margin-top:12px"><span>💡</span><span>Apoyá la hoja sobre una superficie oscura y con buena luz: el escáner detecta los bordes solo y endereza la página.</span></div>
+  </section>
+
+  <section class="card" id="sec-pages" hidden>
+    <div class="card-title"><span><span class="dot"></span>Páginas del legajo</span><span class="chip x5" id="count">0</span></div>
+    <div class="pages" id="pages"></div>
+    <div class="row x5-cta">
+      <button class="btn btn-ghost" id="btn-clear">Vaciar</button>
+      <button class="btn btn-dom" id="btn-make">Generar PDF</button>
+    </div>
+  </section>
+
+  <section class="card result" id="result">
+    <div class="card-title"><span><span class="dot" style="background:var(--ok)"></span>Legajo listo</span><span class="chip ok" id="size"></span></div>
+    <p class="muted" style="margin:0 0 12px;font-size:.86rem" id="res-name"></p>
+    <button class="btn" id="btn-drive" hidden style="width:100%;margin-bottom:10px">Guardar legajo de la venta</button>
+    <p class="muted" id="drive-msg" hidden style="margin:-2px 0 12px;font-size:.84rem"></p>
+    <div class="row"><button class="btn btn-ghost" id="btn-save">Guardar en el teléfono</button><button class="btn btn-ghost" id="btn-share">Compartir</button></div>
+  </section>
+  <section class="card" id="sec-archivo" hidden>
+    <div class="card-title"><span><span class="dot"></span>Legajos cargados</span><span class="chip x5" id="arch-n"></span></div>
+    <input type="search" class="arch-q" id="arch-q" placeholder="Buscar contrato, cliente o vendedor" aria-label="Buscar legajo" autocomplete="off">
+    <div class="arch" id="arch-lista"><p class="muted" style="font-size:.86rem">Cargando legajos…</p></div>
+  </section>
+</main>
+
+<script src="x5-core.js"></script>
+<script src="x5-scanner.js"></script>
+<script src="x5-visor.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const { PDFDocument } = PDFLib;
+let items = []; // { tipo: 'img'|'pdf', blob, url, w, h, nombre, paginas }
+let pdfFinal = null;
+
+const p = new URLSearchParams(location.search);
+if (p.get('cliente')) $('nombre').value = p.get('cliente');
+
+async function agregarImagen(file, desdeCamara) {
+  // alUsar corre en el mismo toque de "Usar": así el navegador deja reabrir la cámara sin otro toque
+  const canvas = await X5Scanner.abrir(file, { titulo: `Página ${items.length + 1}`, filtro: 'color',
+    alUsar: desdeCamara ? () => { if ($('seguir').checked) $('in-cam').click(); } : null });
+  if (!canvas) return false;
+  const { blob, width, height } = await X5.comprimir(canvas, 2000, 0.82);
+  items.push({ tipo: 'img', blob, url: URL.createObjectURL(blob), w: width, h: height });
+  render();
+  return true;
+}
+
+async function agregarPdf(file) {
+  try {
+    const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+    items.push({ tipo: 'pdf', blob: file, nombre: file.name, paginas: doc.getPageCount() });
+    render();
+  } catch (e) { X5.toast(`No se pudo leer ${file.name}`, 'bad'); }
+}
+
+async function procesar(files) {
+  for (const f of files) {
+    if (f.type === 'application/pdf') await agregarPdf(f);
+    else if (f.type.startsWith('image/')) await agregarImagen(f);
+  }
+}
+const SEGUIR_LS = 'hd_escaner_seguir';
+try { if (localStorage.getItem(SEGUIR_LS) === '0') $('seguir').checked = false; } catch (e) {}
+$('seguir').addEventListener('change', () => { try { localStorage.setItem(SEGUIR_LS, $('seguir').checked ? '1' : '0'); } catch (e) {} });
+// Varias páginas seguidas: tras guardar una página se vuelve a abrir la cámara. Si se cancela el escáner, se corta.
+let cola = Promise.resolve();
+$('in-cam').addEventListener('change', (e) => {
+  const f = [...e.target.files]; e.target.value = '';
+  cola = cola.then(async () => { for (const x of f) await agregarImagen(x, true); });
+});
+$('in-files').addEventListener('change', async (e) => { const f = [...e.target.files]; e.target.value = ''; await procesar(f); });
+
+function render() {
+  pdfFinal = null; $('result').classList.remove('show');
+  $('sec-pages').hidden = !items.length;
+  const total = items.reduce((s, it) => s + (it.tipo === 'pdf' ? it.paginas : 1), 0);
+  $('count').textContent = `${total} ${total === 1 ? 'página' : 'páginas'}`;
+  let n = 1;
+  $('pages').innerHTML = items.map((it, i) => {
+    const num = it.tipo === 'pdf' ? (it.paginas > 1 ? `${n}–${n + it.paginas - 1}` : n) : n;
+    n += it.tipo === 'pdf' ? it.paginas : 1;
+    return `<div class="pg">
+      <span class="n">${num}</span>
+      ${it.tipo === 'img' ? `<div class="thumb" style="background-image:url(${it.url})"></div>` : `<div class="thumb pdf">PDF<br><small style="font-weight:500">${it.paginas} pág.</small></div>`}
+      <div class="tools">
+        <button data-a="up" data-i="${i}" aria-label="Mover antes" ${i === 0 ? 'disabled' : ''}>◀</button>
+        <button data-a="del" data-i="${i}" class="del" aria-label="Quitar">✕</button>
+        <button data-a="down" data-i="${i}" aria-label="Mover después" ${i === items.length - 1 ? 'disabled' : ''}>▶</button>
+      </div></div>`;
+  }).join('');
+}
+
+$('pages').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const i = +b.dataset.i, a = b.dataset.a;
+  if (a === 'del') { const [x] = items.splice(i, 1); if (x.url) URL.revokeObjectURL(x.url); }
+  if (a === 'up' && i > 0) [items[i - 1], items[i]] = [items[i], items[i - 1]];
+  if (a === 'down' && i < items.length - 1) [items[i + 1], items[i]] = [items[i], items[i + 1]];
+  render();
+});
+$('btn-clear').addEventListener('click', () => { if (confirm('¿Quitar todas las páginas?')) { items.forEach(x => x.url && URL.revokeObjectURL(x.url)); items = []; render(); } });
+
+const A4 = [595.28, 841.89];
+$('btn-make').addEventListener('click', async () => {
+  const btn = $('btn-make'); btn.disabled = true; btn.textContent = 'Armando PDF…';
+  try {
+    const out = await PDFDocument.create();
+    for (const it of items) {
+      if (it.tipo === 'pdf') {
+        const src = await PDFDocument.load(await it.blob.arrayBuffer(), { ignoreEncryption: true });
+        (await out.copyPages(src, src.getPageIndices())).forEach(pg => out.addPage(pg));
+      } else {
+        const img = await out.embedJpg(await it.blob.arrayBuffer());
+        const apaisada = img.width > img.height;
+        const [W, H] = apaisada ? [A4[1], A4[0]] : A4;
+        const pg = out.addPage([W, H]);
+        const m = 18, d = img.scaleToFit(W - m * 2, H - m * 2);
+        pg.drawImage(img, { x: (W - d.width) / 2, y: (H - d.height) / 2, width: d.width, height: d.height });
+      }
+    }
+    out.setTitle(`Legajo ${$('nombre').value || ''}`.trim()); out.setProducer('Hub Comercial');
+    pdfFinal = new Blob([await out.save()], { type: 'application/pdf' });
+    const nombre = `Legajo_${X5.slug($('nombre').value || 'Tu Agencia')}_${X5.hoyISO()}.pdf`;
+    pdfFinal.nombre = nombre;
+    $('res-name').textContent = nombre;
+    $('size').textContent = (pdfFinal.size / 1048576).toFixed(1).replace('.', ',') + ' MB';
+    $('result').classList.add('show');
+    if (ventaId) { $('btn-drive').disabled = false; $('btn-drive').textContent = 'Guardar legajo de la venta'; }
+    $('result').scrollIntoView({ behavior: 'smooth' });
+  } catch (e) {
+    console.error(e); X5.toast('Error al armar el PDF', 'bad');
+  } finally { btn.disabled = false; btn.textContent = 'Generar PDF'; }
+});
+// Desde una venta del CRM (?venta=): el legajo se guarda en el Drive de Tu Agencia y queda enlazado a la entrevista
+const SCRIPT_URL = (window.HUB_SCRIPT_URL || '');
+const ventaId = p.get('venta'), contrato = p.get('contrato') || '';
+if (ventaId) { $('btn-drive').hidden = false; $('drive-msg').hidden = false; $('drive-msg').textContent = 'Se guarda en la carpeta de legajos de Tu Agencia' + (contrato ? ` (contrato ${contrato})` : '') + ' y le avisa a tu jefe.'; }
+const sesion = () => { try { return JSON.parse(localStorage.getItem('hd_session') || 'null'); } catch (e) { return null; } };
+const aBase64 = (blob) => new Promise((ok, mal) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1] || ''); fr.onerror = () => mal(fr.error); fr.readAsDataURL(blob); });
+$('btn-drive').addEventListener('click', async () => {
+  if (!pdfFinal) return;
+  const s = sesion(); if (!s || !s.token) return X5.toast('Ingresá primero al Mini CRM en este teléfono.', 'bad', 5000);
+  if (pdfFinal.size > 20 * 1048576) return X5.toast('El PDF supera los 20 MB. Sacá alguna página o volvé a escanear.', 'bad', 6000);
+  if (!navigator.onLine) return X5.toast('Sin señal: probá cuando haya conexión.', 'bad', 4000);
+  const b = $('btn-drive'); b.disabled = true; b.textContent = 'Guardando en Drive…';
+  try {
+    const r = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'legajo_subir', token: s.token, venta_id: ventaId, pdf: await aBase64(pdfFinal) }) })).json();
+    if (!r || !r.ok) {
+      const MSG = { sesion_vencida: 'Tu sesión venció: volvé a ingresar al Mini CRM.', no_es_venta: 'Primero guardá la venta en el CRM.', sin_permiso: 'No podés cargar el legajo de esta venta.', no_encontrado: 'No encontré la venta. Abrila desde el CRM.', accion_invalida: 'Falta publicar el Code.gs nuevo para guardar legajos.' };
+      throw new Error((r && MSG[r.error]) || 'No se pudo guardar' + (r && r.error ? ' (' + r.error + ')' : '') + '.');
+    }
+    // El CRM de este teléfono lo ve al instante (misma memoria local), sin esperar la próxima sincronización
+    try { const d = JSON.parse(localStorage.getItem('hd_db') || 'null'), v = d && (d.agenda || []).find(x => String(x.id) === String(ventaId)); if (v) { Object.assign(v, { legajo_url: r.url, legajo_fecha: r.fecha, legajo_por: r.por }); localStorage.setItem('hd_db', JSON.stringify(d)); } } catch (e) {}
+    b.textContent = 'Legajo guardado ✓'; $('drive-msg').innerHTML = `Listo: <a href="${r.url}" target="_blank" rel="noopener">ver en Drive</a> · <a href="crm.html">volver al CRM</a>`;
+    X5.toast('Legajo guardado en Drive ✓', 'ok', 4000);
+  } catch (e) { b.disabled = false; b.textContent = 'Guardar legajo de la venta'; X5.toast((e && e.message) || 'Se cortó la conexión. Probá de nuevo.', 'bad', 6000); }
+});
+$('btn-save').addEventListener('click', () => pdfFinal && X5.guardarArchivo(pdfFinal, pdfFinal.nombre).then(() => X5.toast('PDF guardado', 'ok')));
+$('btn-share').addEventListener('click', () => pdfFinal && X5.compartirArchivo(pdfFinal, pdfFinal.nombre, `Legajo ${$('nombre').value}`));
+})();
+
+/* ── Legajos cargados en Drive (v2.32): por año y mes, contratos en orden ──
+   Gerente y jefes: abrir y descargar (los jefes, los de su equipo). Supervisor y director: abrir sin descarga. */
+(() => {
+  const ROLES = ['Gerente Comercial', 'Jefe de Ventas', 'Referente', 'Supervisor', 'Director Comercial General'];
+  const SOLO_VER = ['Supervisor', 'Director Comercial General'];
+  const $ = (id) => document.getElementById(id);
+  const s = (() => { try { return JSON.parse(localStorage.getItem('hd_session') || 'null'); } catch (e) { return null; } })();
+  const rol = s && s.user && s.user.rol;
+  if (!s || !s.token || ROLES.indexOf(rol) < 0) return;
+  const sec = $('sec-archivo'); sec.hidden = false;
+  if (SOLO_VER.indexOf(rol) > -1) sec.parentNode.insertBefore(sec, sec.parentNode.firstElementChild); // primero, para quien solo consulta
+  const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = (v) => String(v == null ? '' : v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const URL_S = (window.HUB_SCRIPT_URL || '');
+  const post = async (b) => (await fetch(URL_S, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ token: s.token }, b)) })).json();
+  const ERR = { sesion_vencida: 'Tu sesión venció: volvé a ingresar al Hub.', sin_permiso: 'No tenés acceso a este legajo.', no_encontrado: 'Ese legajo ya no está en Drive.', accion_invalida: 'Falta publicar el Code.gs nuevo (v2.32).' };
+  let lista = [];
+  const numC = (c) => { const n = parseInt(String(c).replace(/\D/g, ''), 10); return isNaN(n) ? Infinity : n; };
+
+  function pintar() {
+    const q = norm($('arch-q').value.trim());
+    const v = q ? lista.filter(l => norm([l.contrato, l.cliente, l.asesor].join(' ')).includes(q)) : lista;
+    $('arch-n').textContent = v.length + (v.length === 1 ? ' legajo' : ' legajos');
+    if (!v.length) { $('arch-lista').innerHTML = `<p class="muted" style="font-size:.86rem">${lista.length ? 'No hay legajos con esa búsqueda.' : 'Todavía no hay legajos cargados en Drive.'}</p>`; return; }
+    const anios = {};
+    v.forEach(l => { const [a, m] = l.mes.split('-'); ((anios[a] = anios[a] || {})[m] = anios[a][m] || []).push(l); });
+    const ultA = Object.keys(anios).sort().pop(), ultM = Object.keys(anios[ultA]).sort().pop();
+    $('arch-lista').innerHTML = Object.keys(anios).sort().map(a => {
+      const ms = anios[a], tot = Object.values(ms).reduce((n, x) => n + x.length, 0);
+      return `<details${q || a === ultA ? ' open' : ''}><summary>${a}<small>${tot}</small></summary>` + Object.keys(ms).sort().map(m => {
+        const it = ms[m].sort((x, y) => numC(x.contrato) - numC(y.contrato) || String(x.cliente).localeCompare(y.cliente));
+        return `<details${q || (a === ultA && m === ultM) ? ' open' : ''}><summary>${MESES[+m - 1]}<small>${it.length}</small></summary>` + it.map(l =>
+          `<button type="button" class="arch-it" data-id="${esc(l.id)}"><b>${l.contrato ? 'Contrato ' + esc(l.contrato) : 'Sin número'} · ${esc(l.cliente)}</b><span>${[l.asesor, l.fecha.slice(8, 10) + '/' + l.fecha.slice(5, 7), l.mb ? String(l.mb).replace('.', ',') + ' MB' : ''].filter(Boolean).map(esc).join(' · ')}</span></button>`).join('') + '</details>';
+      }).join('') + '</details>';
+    }).join('');
+  }
+
+  async function cargar() {
+    try {
+      const r = await post({ action: 'legajos_lista' });
+      if (!r || !r.ok) throw new Error((r && ERR[r.error]) || 'No se pudo traer la lista de legajos.');
+      lista = r.legajos || []; pintar();
+    } catch (e) { $('arch-lista').innerHTML = `<p class="muted" style="font-size:.86rem">${esc(navigator.onLine === false ? 'Sin conexión: los legajos se ven con señal.' : e.message || 'Se cortó la conexión.')}</p>`; }
+  }
+  let tm; $('arch-q').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(pintar, 150); });
+
+  // Al tocar un legajo se abre en el visor del Hub (x5-visor.js); la descarga solo si el servidor la habilita
+  $('arch-lista').addEventListener('click', (e) => {
+    const b = e.target.closest('.arch-it'); if (!b) return;
+    const l = lista.find(x => x.id === b.dataset.id);
+    X5Visor.abrir(l ? (l.contrato ? 'Contrato ' + l.contrato + ' · ' : '') + l.cliente : 'Legajo', async () => {
+      const r = await post({ action: 'legajo_archivo', id: b.dataset.id });
+      if (r && !r.ok) r.mensaje = ERR[r.error] || 'No se pudo abrir el legajo.';
+      return r;
+    });
+  });
+  cargar();
+})();
+</script>
+<script src="x5-nav.js"></script>
+</body>
+</html>
