@@ -915,7 +915,7 @@
       case 'llamar': case 'whatsapp': return contactar(d.intent, texto);
       case 'abrir_hub': {
         const s = d.s;
-        const ruta = /radar/.test(s) ? 'radar/' : /armador/.test(s) ? 'hd_armador.html' : /contrato/.test(s) ? 'contratos.html' : /padrino/.test(s) ? 'padrinos.html' : /lead/.test(s) ? 'crm.html?tab=leads' : /agenda|crm/.test(s) ? 'crm.html?tab=agenda' : '';
+        const ruta = /radar/.test(s) ? 'radar/' : /armador/.test(s) ? 'armador.html' : /contrato/.test(s) ? 'contratos.html' : /padrino/.test(s) ? 'padrinos.html' : /lead/.test(s) ? 'crm.html?tab=leads' : /agenda|crm/.test(s) ? 'crm.html?tab=agenda' : '';
         return ok('Te lo abro.', { accion: { tipo: 'hub', ruta } });
       }
     }

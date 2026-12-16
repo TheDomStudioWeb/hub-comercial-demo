@@ -48,18 +48,18 @@
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const HERR = [
-    ['Mini CRM', 'crm.html', 'crm'], ['Armador de Plan', 'hd_armador.html', 'armador'], ['Radar de Usados', 'radar/index.html', 'radar'],
+    ['Mini CRM', 'crm.html', 'crm'], ['Armador de Plan', 'armador.html', 'armador'], ['Radar de Usados', 'radar/index.html', 'radar'],
     ['Auditoría', 'simulador.html', 'auditoria'], ['Objeciones', 'entrenador.html', 'objeciones'], ['Contratos', 'contratos.html', 'contratos'],
     ['Padrinos', 'padrinos.html', 'padrinos'], ['Legajos', 'unificador.html', 'legajo'], ['Validador DNI', 'dni.html', 'dni'],
-    ['Check de Unidades', 'x5check.html', 'check'], ['Ingreso y egreso', 'asistencia.html', 'asistencia'], ['Mi tarjeta', 'mi-tarjeta.html', 'tarjeta']
+    ['Check de Unidades', 'check-unidades.html', 'check'], ['Ingreso y egreso', 'asistencia.html', 'asistencia'], ['Mi tarjeta', 'mi-tarjeta.html', 'tarjeta']
   ].concat(['Gerente Comercial', 'Gestoría', 'Supervisor', 'Director Comercial General'].indexOf(rol) >= 0 ? [['Gestoría', 'gestoria.html', 'gestoria']] : []);
   // [texto, enlace, ícono, pestaña del CRM que lo enciende]
   // Rol «Gestoría»: solo su módulo y las herramientas de documentos
   const gestor = rol === 'Gestoría';
-  if (gestor) HERR.splice(0, HERR.length, ['Gestoría', 'gestoria.html', 'gestoria'], ['Legajos', 'unificador.html', 'legajo'], ['Validador DNI', 'dni.html', 'dni'], ['Check de Unidades', 'x5check.html', 'check']);
+  if (gestor) HERR.splice(0, HERR.length, ['Gestoría', 'gestoria.html', 'gestoria'], ['Legajos', 'unificador.html', 'legajo'], ['Validador DNI', 'dni.html', 'dni'], ['Check de Unidades', 'check-unidades.html', 'check']);
   const BARRA = gestor ? HERR.map(h => h.slice()) : jefe
     ? [['Inicio', 'index.html', 'inicio'], ['CRM', 'crm.html', 'crm', ['agenda', 'leads', 'resumen']], ['Contratos', 'contratos.html', 'contratos'], ['Métricas', 'crm.html?tab=dashboard', 'metricas', ['dashboard']], ['Más', '#mas', 'mas']]
-    : [['Inicio', 'index.html', 'inicio'], ['Agenda', 'crm.html?tab=agenda&ver=hoy', 'agenda', ['agenda', 'resumen', 'dashboard']], ['Leads', 'crm.html?tab=leads&ver=hoy', 'leads', ['leads']], ['Armador', 'hd_armador.html', 'armador'], ['Más', '#mas', 'mas']];
+    : [['Inicio', 'index.html', 'inicio'], ['Agenda', 'crm.html?tab=agenda&ver=hoy', 'agenda', ['agenda', 'resumen', 'dashboard']], ['Leads', 'crm.html?tab=leads&ver=hoy', 'leads', ['leads']], ['Armador', 'armador.html', 'armador'], ['Más', '#mas', 'mas']];
   const LATERAL = gestor ? [] : [['Inicio', 'index.html', 'inicio'], ['Agenda', 'crm.html?tab=agenda&ver=hoy', 'agenda', ['agenda', 'resumen']], ['Leads', 'crm.html?tab=leads&ver=hoy', 'leads', ['leads']]]
     .concat(jefe ? [['Métricas', 'crm.html?tab=dashboard', 'metricas', ['dashboard']]] : []);
 

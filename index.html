@@ -210,7 +210,7 @@ const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k] || ''}</
 
 const HERR = [
   { id: 'crm', t: 'Mini CRM', href: 'crm.html', ic: 'crm' },
-  { id: 'armador', t: 'Armador de Plan', href: 'hd_armador.html', ic: 'armador' },
+  { id: 'armador', t: 'Armador de Plan', href: 'armador.html', ic: 'armador' },
   { id: 'radar', t: 'Radar de Usados', href: 'radar/index.html', ic: 'radar' },
   { id: 'auditoria', t: 'Auditoría', href: 'simulador.html', ic: 'auditoria' },
   { id: 'objeciones', t: 'Objeciones', href: 'entrenador.html', ic: 'objeciones' },
@@ -218,7 +218,7 @@ const HERR = [
   { id: 'padrinos', t: 'Padrinos', href: 'padrinos.html', ic: 'padrinos' },
   { id: 'legajo', t: 'Legajos', href: 'unificador.html', ic: 'legajo' },
   { id: 'dni', t: 'Validador DNI', href: 'dni.html', ic: 'dni' },
-  { id: 'check', t: 'Check de Unidades', href: 'x5check.html', ic: 'check' },
+  { id: 'check', t: 'Check de Unidades', href: 'check-unidades.html', ic: 'check' },
   { id: 'asistencia', t: 'Ingreso y egreso', href: 'asistencia.html', ic: 'asistencia' },
   { id: 'gestoria', t: 'Gestoría', href: 'gestoria.html', ic: 'gestoria' },
   { id: 'tarjeta', t: 'Mi tarjeta', href: 'mi-tarjeta.html', ic: 'tarjeta' }
@@ -304,13 +304,13 @@ function pintarRuta(c) {
     { t: 'Contactar', alerta: c.vencidos.length ? `${c.vencidos.length} vencido${c.vencidos.length === 1 ? '' : 's'}` : '', info: c.aContactar.length || c.vencidos.length ? `${c.aContactar.length + c.vencidos.length} lead${c.aContactar.length + c.vencidos.length === 1 ? '' : 's'} para llamar hoy` : 'Sin leads pendientes',
       pend: c.aContactar.length + c.vencidos.length, acc: [['Mis leads', 'crm.html?tab=leads&ver=hoy', 1], ['Padrinos', 'padrinos.html']] },
     { t: 'Calificar', alerta: c.recor.length ? `${c.recor.length} recordatorio${c.recor.length === 1 ? '' : 's'}` : '', info: c.esperando.length ? `${c.esperando.length} esperando horario` : 'Armá el plan y mostrale a qué llega',
-      pend: c.recor.length, acc: [['Armador de Plan', 'hd_armador.html', !!c.recor.length ? 0 : 0], ['Radar', 'radar/index.html']].concat(c.recor.length ? [['Enviar recordatorios', 'crm.html?tab=leads&ver=abiertos', 1]] : []) },
+      pend: c.recor.length, acc: [['Armador de Plan', 'armador.html', !!c.recor.length ? 0 : 0], ['Radar', 'radar/index.html']].concat(c.recor.length ? [['Enviar recordatorios', 'crm.html?tab=leads&ver=abiertos', 1]] : []) },
     { t: 'Entrevistar', alerta: '', info: c.proxima ? `Próxima ${hhmm(c.proxima.hora)} · ${c.proxima.cliente}` : c.pendHoy.length ? `${c.pendHoy.length} pendientes hoy` : 'Sin entrevistas pendientes hoy',
       pend: c.pendHoy.length, acc: [['Mi agenda', 'crm.html?tab=agenda&ver=hoy', 1], ['Auditoría', 'simulador.html'], ['Objeciones', 'entrenador.html']] },
     { t: 'Cerrar', alerta: c.sinLegajo.length ? `${c.sinLegajo.length} sin legajo` : '', info: 'Contrato, DNI y legajo en Drive',
       pend: c.sinLegajo.length, acc: [['Escanear legajo', 'unificador.html', c.sinLegajo.length ? 1 : 0], ['Validador DNI', 'dni.html'], ['Mis contratos', 'contratos.html']] },
     { t: 'Entregar', alerta: c.saludar ? `${c.saludar} padrino${c.saludar === 1 ? '' : 's'} para saludar` : '', info: c.ventasMes.length ? `${c.ventasMes.length} venta${c.ventasMes.length === 1 ? '' : 's'} este mes` : 'Recepción de la unidad y club de padrinos',
-      pend: c.saludar, acc: (c.saludar ? [['Saludar padrinos', 'padrinos.html#saludar', true]] : []).concat([['Check de Unidades', 'x5check.html'], ['Sumar padrino', 'padrinos.html']]) }
+      pend: c.saludar, acc: (c.saludar ? [['Saludar padrinos', 'padrinos.html#saludar', true]] : []).concat([['Check de Unidades', 'check-unidades.html'], ['Sumar padrino', 'padrinos.html']]) }
   ];
   const activo = pasos.findIndex(p => p.pend > 0);
   $('ruta').innerHTML = pasos.map((p, i) => `<div class="paso ${i === activo ? 'activo' : ''}"><span class="n" aria-hidden="true">${i + 1}</span><div class="caja">
@@ -349,7 +349,7 @@ function pintarAcciones(rol) {
   if (ro) { $('s-acc').hidden = true; return; }
   $('s-acc').hidden = false;
   const a = (t, href, ic) => `<a class="accion" href="${href}">${svg(ic)}${t}</a>`;
-  $('acc').innerHTML = a('Nueva entrevista', 'crm.html?tab=agenda&accion=entrevista', 'nueva') + a('Calificar cliente', 'hd_armador.html', 'armador')
+  $('acc').innerHTML = a('Nueva entrevista', 'crm.html?tab=agenda&accion=entrevista', 'nueva') + a('Calificar cliente', 'armador.html', 'armador')
     + a(JEFES.includes(rol) && rol !== 'Referente' ? 'Asignar lead' : 'Cargar lead', 'crm.html?tab=leads&accion=lead', 'lead') + a('Escanear legajo', 'unificador.html', 'legajo');
 }
 
@@ -362,7 +362,7 @@ function pintarNav(rol, badges) {
   const jefe = JEFES.includes(rol) && rol !== 'Referente';
   const items = solo ? [] : jefe
     ? [['Inicio', 'index.html', 'inicio'], ['CRM', 'crm.html', 'crm', badges.vencidos], ['Contratos', 'contratos.html', 'contratos'], ['Métricas', 'crm.html?tab=dashboard', 'metricas'], ['Más', '#s-herr2', 'mas']]
-    : [['Inicio', 'index.html', 'inicio'], ['Agenda', 'crm.html?tab=agenda&ver=hoy', 'agenda'], ['Leads', 'crm.html?tab=leads&ver=hoy', 'leads', badges.vencidos], ['Armador', 'hd_armador.html', 'armador'], ['Más', '#s-herr2', 'mas']];
+    : [['Inicio', 'index.html', 'inicio'], ['Agenda', 'crm.html?tab=agenda&ver=hoy', 'agenda'], ['Leads', 'crm.html?tab=leads&ver=hoy', 'leads', badges.vencidos], ['Armador', 'armador.html', 'armador'], ['Más', '#s-herr2', 'mas']];
   $('tabbar').hidden = !items.length;
   $('tabbar').innerHTML = items.map(([t, h, ic, b], i) => `<a href="${h}" ${i === 0 ? 'aria-current="page"' : ''}>${svg(ic)}${t}${b ? `<i>${b}</i>` : ''}</a>`).join('');
   // Menú lateral (PC)

@@ -2274,7 +2274,7 @@ function motorPadrinos_() {
   };
   // req: null (todos) · 'retiro' (ya retiró su vehículo) · 'padrino' (nivel Padrino o más)
   const PREMIOS = [
-    { id: 'gangas', t: 'Voucher de Gangas Club', d: 'En un comercio aliado', p: 50, req: null },
+    { id: 'gangas', t: 'Voucher descuento negocios', d: 'En un comercio aliado', p: 50, req: null },
     { id: 'lavado', t: 'Lavado completo', d: 'Para quien ya retiró su vehículo', p: 80, req: 'retiro' },
     { id: 'kit', t: 'Kit de seguridad', d: 'Matafuego, balizas y botiquín · quien ya retiró', p: 120, req: 'retiro' },
     { id: 'cuota', t: 'Bonificación en una cuota', d: 'Desde nivel Padrino', p: 150, req: 'padrino' },

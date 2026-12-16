@@ -5,7 +5,7 @@
    Al publicar cambios grandes, subí el número de VERSION. */
 const VERSION = 'hd-os-v103';
 const PRECACHE = [
-  './', './index.html', './radar/index.html', './crm.html', './contratos.html', './simulador.html', './armador.html', './x5check.html', './dni.html', './unificador.html', './asistencia.html', './gestoria.html', './gestoria-docs.js', './fd-control.js', './padrinos.html', './pase.html', './padrinos-core.js', './entrenador.html', './objeciones-x5.js',
+  './', './index.html', './radar/index.html', './crm.html', './contratos.html', './simulador.html', './armador.html', './check-unidades.html', './dni.html', './unificador.html', './asistencia.html', './gestoria.html', './gestoria-docs.js', './fd-control.js', './padrinos.html', './pase.html', './padrinos-core.js', './entrenador.html', './objeciones-x5.js',
   './marca.js', './x5-theme.css', './x5-core.js', './x5-nav.js', './x5-buscar.js', './x5-datos.js', './x5-metas.js', './dom-login.js', './x5-scanner.js', './manifest.json', './icon-192.png', './icon-512.png', './brand/x5-logo-blanco.png', './brand/x5-logo-rojo.png', './brand/motorplan-logo.png', './brand/x5-marcas.png',
   './mi-tarjeta.html', './libs/qrcode.js', './libs/pdf-lib.min.js', './libs/html2canvas.min.js', './libs/docx.min.js'
 ];

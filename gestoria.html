@@ -578,7 +578,7 @@ function pintarOperacion() {
           ${o.legajo_url ? `<div class="legajo-ok"><span>✓</span><div><b>${esc(GDocs.nombreLegajo(o))}.pdf</b><br><span class="muted">${esc(o.legajo_por)} · ${esc(GDocs.fechaNum(o.legajo_fecha))}</span><br><button type="button" class="link-btn" id="o-legajo-ver">Abrir legajo</button></div></div>` : '<div class="legajo-falta">Todavía no se subió el legajo firmado.</div>'}
           ${ro ? '' : `<label class="btn ${o.legajo_url ? 'btn-ghost' : ''}" style="margin-top:10px">${o.legajo_url ? 'Reemplazar legajo' : 'Subir legajo firmado'}<input type="file" id="o-legajo" accept="application/pdf,image/*" multiple hidden></label>
           <span class="hint">Un PDF o fotos de las hojas firmadas (se enderezan con el escáner y se unen en un PDF). Se guarda en Drive como <b>Titular-Auto-Sucursal</b>.</span>`}
-          ${o.tipo === 'entrega' ? '<a class="btn btn-ghost" href="x5check.html" style="margin-top:10px">Checklist de la unidad (Check de Unidades)</a>' : ''}
+          ${o.tipo === 'entrega' ? '<a class="btn btn-ghost" href="check-unidades.html" style="margin-top:10px">Checklist de la unidad (Check de Unidades)</a>' : ''}
         </div>
         ${ro || o.anulada ? '' : '<button class="btn btn-danger" id="o-anular">Anular operación</button>'}
       </div>
