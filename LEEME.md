@@ -44,3 +44,11 @@ Copia todo, cambia textos, logos y colores, apunta al backend de la demo y regen
 - Nada de X5: ni marca, ni stock de agencias, ni clientes, ni la URL de su backend.
 - Las claves que guarda en el teléfono usan otro prefijo (`hd_`), así no se mezclan con el Hub de X5 (los dos viven en thedomstudioweb.github.io).
 - El Radar de Usados arranca siempre en modo demo (autos y agencias inventados) y sin la pestaña Compra. La Guía CCA sí está (es pública).
+
+## Conexión con DOMino Vida
+
+En el CRM, dentro de Agenda, cada vendedor tiene «Verlas en DOMino Vida»: sus entrevistas aparecen como tareas en su agenda personal. Pasan solo el nombre, el día, la hora y el lugar. Nunca leads, teléfonos, vehículos, montos ni notas.
+
+- **Activarla:** pegar el `apps-script/Code.gs` nuevo en el Apps Script de la demo y publicar en Implementar, Administrar implementaciones, editar, Versión nueva. Hasta entonces el botón no aparece.
+- **Cortarla:** la de una persona, pasándola a inactiva en Personal; la de todos, cambiando la propiedad `VIDA_SERIE` del script (por ejemplo, a 2).
+- **Atención:** esto se agregó directo en la demo (final de `Code.gs`, `doPost`, `armarDatos_` y `crm.html`). El Hub de X5 no lo tiene, así que la próxima sincronización lo borra si antes no se suma allá.
