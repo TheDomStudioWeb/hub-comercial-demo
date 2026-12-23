@@ -33,3 +33,6 @@ Usuarios de prueba, todos con la clave **demo**:
 - **¿La Guía CCA es real?** Sí: es la guía de precios pública de la CCA, la misma del Hub. Sirve para mostrar que la agencia consulta valores sin pagar un servicio aparte.
 
 **Dirección de arte usada:** la del Hub de X5 sin la marca: fondo carbón neutro, un solo color de acento elegido por el cliente (4 paletas) y un logo genérico de ruta en perspectiva, sin texto, para que el nombre de la agencia vaya al lado.
+
+## Entrevistas en DOMino Vida
+Cada asesor puede ver sus entrevistas en DOMino Vida, la app para organizar el día. En el CRM, Agenda, toca «Verlas en DOMino Vida» y confirma. Pasan solo el nombre, el día, la hora y el lugar; los leads, teléfonos y montos no. Los cambios del Hub llegan solos a Vida en unos 10 minutos con la app abierta; lo que se toca en Vida no cambia el Hub.
