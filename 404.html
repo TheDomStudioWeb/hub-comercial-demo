@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>La demo se mudó</title>
+<script>
+(function () {
+  var base = '/hub-comercial-demo/', p = location.pathname, resto = p.indexOf(base) === 0 ? p.slice(base.length) : '';
+  var ir = function () { location.replace('https://hub-comercial-neutro.web.app/' + resto.replace(/^\/+/, '') + location.search + location.hash); };
+  var limpiar = navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (l) { return Promise.all(l.filter(function (r) { return r.scope.indexOf(location.origin + base) === 0; }).map(function (r) { return r.unregister(); })); }) : Promise.resolve();
+  Promise.race([limpiar, new Promise(function (r) { setTimeout(r, 1500); })]).then(ir, ir);
+})();
+</script>
+<style>body{font:17px/1.5 system-ui,sans-serif;margin:15vh auto;max-width:28rem;padding:0 1.25rem;color:#1c1f24}a{color:#2563eb}</style></head>
+<body><p>La demo del Hub Comercial se mudó. Si no te lleva sola, entrá en <a href="https://hub-comercial-neutro.web.app/">hub-comercial-neutro.web.app</a>.</p><p>The DOM Studio Web</p></body></html>
